@@ -3,14 +3,18 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
-import { MathUtils, Vector3 } from "three";
+import { ExtrudeGeometry, MathUtils, Shape, Vector2, Vector3 } from "three";
 import { hash } from "@/lib/hash";
 import { C } from "./palette";
-import { useActive } from "./Station";
+import { useReady } from "./Station";
 
 const LABEL =
   "absolute left-0 top-0 max-w-[220px] truncate pointer-events-none select-none rounded-full px-2.5 py-1 font-third text-xs font-bold shadow-sm";
-const LABEL_LOOK = { plain: "bg-white/90 text-slate-800", strong: "bg-neutral-900 text-white" };
+const LABEL_LOOK = {
+  plain: "bg-white/90 text-slate-800",
+  strong: "z-10 bg-neutral-900 text-white",
+  quiet: "bg-cyan-900/90 text-cyan-100",
+};
 
 /** Boxes taken by labels in the current frame, per canvas, so that later labels can move out of the way. */
 const taken = new WeakMap();
@@ -31,12 +35,12 @@ function placeLabel(box, frame, { x, y, width, height }) {
   return [left, top];
 }
 
-/** Text pinned to a point in the scene. It stays inside the canvas and clear of other labels, and hides off stage. */
-export function Label({ position, text, strong = false }) {
+/** Text pinned to a point in the scene. It stays inside the canvas and clear of other labels, and shows once its station is ready. */
+export function Label({ position, text, strong = false, quiet = false }) {
   const anchorRef = useRef(null);
   const label = useRef({ element: null, width: 0, height: 0 });
   const box = useThree((state) => state.gl.domElement.parentElement);
-  const active = useActive();
+  const ready = useReady();
   const point = useMemo(() => new Vector3(), []);
 
   useLayoutEffect(() => {
@@ -50,14 +54,14 @@ export function Label({ position, text, strong = false }) {
   useLayoutEffect(() => {
     const { element } = label.current;
     element.textContent = text;
-    element.className = `${LABEL} ${strong ? `z-10 ${LABEL_LOOK.strong}` : LABEL_LOOK.plain}`;
+    element.className = `${LABEL} ${LABEL_LOOK[strong ? "strong" : quiet ? "quiet" : "plain"]}`;
     label.current.width = element.offsetWidth;
     label.current.height = element.offsetHeight;
-  }, [box, text, strong]);
+  }, [box, text, strong, quiet]);
 
   useFrame(({ camera, size, gl }) => {
     const { element, width, height } = label.current;
-    if (!active) {
+    if (!ready) {
       element.style.visibility = "hidden";
       return;
     }
@@ -100,6 +104,14 @@ export function usePick(onPick) {
 export const HitBox = ({ args }) => (
   <mesh visible={false}>
     <boxGeometry args={args} />
+  </mesh>
+);
+
+/** A round, flat stand. */
+export const Plate = ({ radius, height, color, lit }) => (
+  <mesh position={[0, height / 2, 0]}>
+    <cylinderGeometry args={[radius, radius, height, 64]} />
+    <meshStandardMaterial color={color} emissive={C.rose500} emissiveIntensity={lit ? 0.3 : 0} roughness={0.5} />
   </mesh>
 );
 
@@ -162,10 +174,16 @@ export function Person({ name, muted = false }) {
   );
 }
 
-export function Star({ size = 0.13, ...props }) {
+const starOutline = Array.from({ length: 10 }, (_, i) => {
+  const angle = ((i + 2.5) * Math.PI) / 5;
+  const radius = i % 2 ? 0.08 : 0.17;
+  return new Vector2(Math.cos(angle) * radius, Math.sin(angle) * radius);
+});
+const starGeometry = new ExtrudeGeometry(new Shape(starOutline), { depth: 0.06, bevelEnabled: false });
+
+export function Star(props) {
   return (
-    <mesh {...props}>
-      <octahedronGeometry args={[size]} />
+    <mesh geometry={starGeometry} {...props}>
       <meshStandardMaterial color={C.amber500} emissive={C.amber500} emissiveIntensity={0.5} roughness={0.3} />
     </mesh>
   );

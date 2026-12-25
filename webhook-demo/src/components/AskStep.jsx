@@ -2,16 +2,43 @@
 
 import { useId, useState } from "react";
 import { Loader2, Send, Shuffle, X } from "lucide-react";
-import { roundFor } from "@/lib/filters";
+import { inWords, roundFor } from "@/lib/filters";
 import { Button, Field, Panel, Problem, Select } from "./ui";
 
-const FIRST_FILTERS = 6; // the ones that also stand on the stage
+const FIRST_FILTERS = 6;
 
 function FilterControl({ filter, value, onChange }) {
   const set = value !== undefined;
+  if (filter.type === "list") {
+    const chosen = value || [];
+    const change = (next) => onChange(next.length ? next : undefined);
+    return (
+      <div className="min-w-0">
+        <Select label={filter.label} value="" onChange={(e) => change([...chosen, e.target.value])}>
+          <option value="">{set ? "Add another…" : "Any"}</option>
+          {filter.values
+            .filter((v) => !chosen.includes(v))
+            .map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+        </Select>
+        {chosen.map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-label={`Remove ${v}`}
+            onClick={() => change(chosen.filter((c) => c !== v))}
+            className="inline-flex items-center gap-1 mt-2 mr-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-xs font-bold text-rose-900 cursor-pointer"
+          >
+            {v} <X className="w-3 h-3" />
+          </button>
+        ))}
+      </div>
+    );
+  }
   if (filter.type === "choice") {
     return (
-      <Select label={filter.name} value={value ?? ""} onChange={(e) => onChange(e.target.value || undefined)}>
+      <Select label={filter.label} value={value ?? ""} onChange={(e) => onChange(e.target.value || undefined)}>
         <option value="">Any</option>
         {filter.values.map((v) => (
           <option key={v}>{v}</option>
@@ -22,13 +49,13 @@ function FilterControl({ filter, value, onChange }) {
   return (
     <div>
       <div className="flex items-center justify-between h-6 mb-1.5 text-sm">
-        <span className="font-bold text-slate-800 truncate">{filter.name}</span>
-        <span className="flex items-center gap-1 text-slate-600">
-          {set ? value : "Any"}
+        <span className="font-bold text-slate-800 truncate">{filter.label}</span>
+        <span className="flex items-center gap-1 text-slate-600 whitespace-nowrap">
+          {inWords(filter, value)}
           {set && (
             <button
               type="button"
-              aria-label={`Clear ${filter.name}`}
+              aria-label={`Clear ${filter.label}`}
               onClick={() => onChange(undefined)}
               className="p-1 rounded-lg hover:bg-slate-100 cursor-pointer"
             >
@@ -39,8 +66,8 @@ function FilterControl({ filter, value, onChange }) {
       </div>
       <input
         type="range"
-        aria-label={filter.name}
-        aria-valuetext={set ? String(value) : "Any"}
+        aria-label={filter.label}
+        aria-valuetext={inWords(filter, value)}
         min={filter.min}
         max={filter.max}
         step={(filter.max - filter.min) / 100}
@@ -145,7 +172,13 @@ export default function AskStep({ kind, inputs, inputsError, query, onQuery, onS
 
         {error && <Problem>{error}</Problem>}
         <Button type="submit" Icon={Send} loading={busy} disabled={!ready}>
-          {ready ? "Get recommendations" : byPerson ? "Pick a person" : filters.length ? "Pick a value or an item" : "Pick an item"}
+          {ready
+            ? "Get recommendations"
+            : byPerson
+              ? "Pick a person"
+              : filters.length
+                ? "Pick a value or an item"
+                : "Pick an item"}
         </Button>
       </form>
     </Panel>

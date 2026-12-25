@@ -9,9 +9,10 @@ import { UsageTowers } from "@/scenes";
 const TOWERS = 8;
 
 export default function Analytics() {
-  const { apps, usage, totalRequests, loading, error } = useWorkspaceSummary();
-  const ranked = usage
-    .map((u) => ({ name: u.app_name, count: Number(u.usage_count) || 0 }))
+  const { apps, totalRequests, loading, error } = useWorkspaceSummary();
+  const ranked = apps
+    .filter((app) => app.request_count > 0)
+    .map((app) => ({ id: app.id, name: app.app_name, count: app.request_count }))
     .sort((a, b) => b.count - a.count);
   const average = apps.length ? Math.round(totalRequests / apps.length) : 0;
   const [active, setActive] = useState(null);
@@ -55,10 +56,10 @@ export default function Analytics() {
               <UsageTowers rows={ranked.slice(0, TOWERS)} active={active} onActive={setActive} className="h-full" />
             </div>
             <ol className="space-y-5">
-              {ranked.map(({ name, count }) => {
+              {ranked.map(({ id, name, count }) => {
                 const share = totalRequests ? (count / totalRequests) * 100 : 0;
                 return (
-                  <li key={name} onPointerEnter={() => setActive(name)} onPointerLeave={() => setActive(null)}>
+                  <li key={id} onPointerEnter={() => setActive(id)} onPointerLeave={() => setActive(null)}>
                     <div className="flex justify-between gap-4 text-sm mb-2">
                       <span className="font-bold text-slate-900 truncate">{name}</span>
                       <span className="text-slate-600 whitespace-nowrap">
@@ -67,7 +68,7 @@ export default function Analytics() {
                     </div>
                     <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className={`h-full rounded-full transition-colors ${name === active ? "bg-rose-500" : "bg-cyan-700"}`}
+                        className={`h-full rounded-full transition-colors ${id === active ? "bg-rose-500" : "bg-cyan-700"}`}
                         style={{ width: `${share}%` }}
                       />
                     </div>

@@ -5,16 +5,15 @@ import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { MathUtils } from "three";
 import { C } from "./palette";
-import { Label } from "./parts";
+import { Ground, Label } from "./parts";
 import Rig from "./Rig";
 import Scene from "./Scene";
 
 const MAX_HEIGHT = 3.4;
-const BASE = -1.6;
-
+const BASE = -1.9;
 const GAP = 1.25;
 
-function Tower({ x, height, name, count, active, onActive }) {
+function Tower({ x, height, id, name, count, active, onActive }) {
   const ref = useRef(null);
   useFrame((_, delta) => {
     const h = MathUtils.damp(ref.current.scale.y, height, 5, delta);
@@ -28,7 +27,7 @@ function Tower({ x, height, name, count, active, onActive }) {
         scale={[1, 0.01, 1]}
         onPointerOver={(e) => {
           e.stopPropagation();
-          onActive(name);
+          onActive(id);
         }}
         onPointerOut={() => onActive(null)}
       >
@@ -51,22 +50,24 @@ export default function UsageTowers({ rows, active, onActive, className }) {
   return (
     <Scene
       label="Requests by application, busiest first"
-      fit={[rows.length * GAP + 2, 5.4]}
+      fit={[rows.length * GAP + 1.4, 5.6]}
       from={[0, 0.2, 1]}
       className={className}
     >
       <Rig sway={0.3} speed={0.08} tilt={0.12}>
-        {rows.map(({ name, count }, i) => (
+        {rows.map(({ id, name, count }, i) => (
           <Tower
-            key={name}
+            key={id}
+            id={id}
             x={(i - (rows.length - 1) / 2) * GAP}
             height={Math.max((count / most) * MAX_HEIGHT, 0.05)}
             name={name}
             count={count}
-            active={name === active}
+            active={id === active}
             onActive={onActive}
           />
         ))}
+        <Ground y={BASE - 0.1} />
         <RoundedBox args={[rows.length * GAP + 0.6, 0.1, 1.8]} radius={0.05} position={[0, BASE - 0.05, 0]}>
           <meshStandardMaterial color={C.slate200} roughness={0.6} />
         </RoundedBox>

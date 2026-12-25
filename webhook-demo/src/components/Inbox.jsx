@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Trash2 } from "lucide-react";
-import { deliveryKind, KIND_LABELS, matchingCall } from "@/lib/delivery";
+import { eventOf, EVENTS, matchingCall } from "@/lib/delivery";
 import { Button, Panel } from "./ui";
 
 const MODES = [
@@ -11,15 +11,16 @@ const MODES = [
   { id: "slow", label: "Too slow", text: "Your app takes 12 seconds. AiREC stops waiting after 10." },
 ];
 const ANSWERS = {
-  200: "You answered 200",
+  200: "Signed by AiREC, you answered 200",
   400: "Not valid JSON, answered 400",
+  401: "Not signed with your API key, answered 401",
   500: "You answered 500",
   slow: "You answered too late",
 };
 
 function Details({ delivery, calls }) {
   const call = matchingCall(delivery, calls);
-  const isResult = deliveryKind(delivery) === "recommendations";
+  const isResult = eventOf(delivery) === "recommendations";
   return (
     <div className="px-4 pb-4 space-y-3">
       {isResult && (
@@ -30,7 +31,7 @@ function Details({ delivery, calls }) {
         </p>
       )}
       <pre className="max-h-72 overflow-auto rounded-2xl bg-neutral-950 text-cyan-100 text-xs leading-relaxed p-4">
-        {delivery.valid ? JSON.stringify(delivery.body, null, 2) : delivery.body}
+        {typeof delivery.body === "string" ? delivery.body : JSON.stringify(delivery.body, null, 2)}
       </pre>
     </div>
   );
@@ -91,7 +92,7 @@ export default function Inbox({ mode, deliveries, calls, selectedId, onSelect, o
                   className="w-full px-4 py-3 text-left cursor-pointer"
                 >
                   <span className="flex justify-between gap-3 text-sm font-bold text-slate-900">
-                    {KIND_LABELS[deliveryKind(delivery)]}
+                    {EVENTS[eventOf(delivery)] || "Other payload"}
                     <span className="font-normal text-slate-600">
                       {new Date(delivery.receivedAt).toLocaleTimeString()}
                     </span>

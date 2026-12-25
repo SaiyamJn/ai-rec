@@ -1,23 +1,21 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { backend, webhooks } from "@/api";
 
-/** Projects, registered apps and request counts. A service that is down leaves its list empty. */
+/** The user's projects, registered apps and total requests. A service that is down leaves its list empty. */
 export default function useWorkspaceSummary() {
-  const [state, setState] = useState({ projects: [], apps: [], usage: [], loading: true, error: "" });
+  const [state, setState] = useState({ projects: [], apps: [], loading: true, error: "" });
 
   const reload = useCallback(async () => {
-    const results = await Promise.allSettled([backend("/projects/"), webhooks("/apps"), webhooks("/apps/usage")]);
-    const [projects, apps, usage] = results.map((r) => (r.status === "fulfilled" ? r.value : []));
+    const [projects, apps] = await Promise.allSettled([backend("/projects/"), webhooks("/apps")]);
     const failed = [
-      results[0].status === "rejected" && "projects",
-      (results[1].status === "rejected" || results[2].status === "rejected") && "apps and usage",
-    ].filter(Boolean);
+      projects.status === "rejected" && `Could not load projects. ${projects.reason.message}`,
+      apps.status === "rejected" && `Could not load apps. ${apps.reason.message}`,
+    ];
     setState({
-      projects,
-      apps,
-      usage,
+      projects: projects.value || [],
+      apps: apps.value || [],
       loading: false,
-      error: failed.length ? `Could not load ${failed.join(" or ")}.` : "",
+      error: failed.filter(Boolean).join(" "),
     });
   }, []);
 
@@ -25,10 +23,5 @@ export default function useWorkspaceSummary() {
     reload();
   }, [reload]);
 
-  const totalRequests = useMemo(
-    () => state.usage.reduce((sum, u) => sum + (Number(u.usage_count) || 0), 0),
-    [state.usage],
-  );
-
-  return { ...state, totalRequests, reload };
+  return { ...state, totalRequests: state.apps.reduce((sum, app) => sum + app.request_count, 0), reload };
 }

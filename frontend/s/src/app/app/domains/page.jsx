@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Loader2, Package, Play, RefreshCw, Sparkles, Truck } from "lucide-react";
 import { toast } from "react-toastify";
 import { backend } from "@/api";
-import ConstraintFields from "@/components/ConstraintFields";
-import RecommendationList from "@/components/RecommendationList";
+import ConstraintFields, { toContext } from "@/components/ConstraintFields";
+import { ResultsWithMap } from "@/components/RecommendationList";
 import SearchableSelect from "@/components/SearchableSelect";
 import { Button, Card, ErrorNote, Field, Input, PageShell, StatusBadge } from "@/components/ui";
 import { DOMAIN_GROUPS } from "@/domains";
@@ -64,8 +64,8 @@ function RecommendForm({ domain, onTrain }) {
 
   const run = async (e) => {
     e.preventDefault();
-    const context = Object.fromEntries(Object.entries(constraints).filter(([, v]) => String(v).trim()));
-    if (!item && !Object.keys(context).length) return setError("Pick at least one constraint or an item.");
+    const context = toContext(constraints);
+    if (!item && !Object.keys(context).length) return setError("Set at least one value, or pick an item.");
     setRunning(true);
     setError("");
     setResults(null);
@@ -74,7 +74,7 @@ function RecommendForm({ domain, onTrain }) {
         method: "POST",
         json: { target_domain: domain.id, context, item_title: item || undefined, n: Number(count) || 10 },
       });
-      setResults(data.results?.[0]?.recommendations || []);
+      setResults(data.results[0].recommendations);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -109,14 +109,10 @@ function RecommendForm({ domain, onTrain }) {
   return (
     <form onSubmit={run} className="space-y-6 font-third">
       <div>
-        <p className="text-sm font-bold text-slate-700 mb-2">Constraints</p>
-        <ConstraintFields
-          columns={options.feature_columns.filter((c) => c.name !== "mean_rating")}
-          value={constraints}
-          onChange={setConstraints}
-        />
+        <p className="text-sm font-bold text-slate-700 mb-2">What matters</p>
+        <ConstraintFields columns={options.feature_columns} value={constraints} onChange={setConstraints} />
       </div>
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <p className="text-sm font-bold text-slate-700 mb-2">Similar to (optional)</p>
           <SearchableSelect label="Similar to" value={item} onChange={setItem} options={options.target_values || []} />
@@ -132,7 +128,7 @@ function RecommendForm({ domain, onTrain }) {
         </Button>
         <span className="text-xs text-slate-500">Using project #{options.project_id}</span>
       </div>
-      {results && <RecommendationList map items={results} />}
+      {results && <ResultsWithMap items={results} />}
     </form>
   );
 }
@@ -192,7 +188,7 @@ function TrainForm({ group, domain, onStarted }) {
       <Field label={together ? "Project name prefix (optional)" : "Project name (optional)"}>
         <Input value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
-      <div className="grid md:grid-cols-2 gap-4 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         <div className="p-5 rounded-2xl border border-slate-200 space-y-4 font-third">
           <h3 className="font-bold text-slate-900">Sample data</h3>
           <p className="text-sm text-slate-600">Train {what} on the bundled example datasets.</p>
@@ -311,12 +307,7 @@ export default function DomainAgents() {
           ]}
         />
         {(mode === "recommend" || group === "supply") && (
-          <Segmented
-            label="Domain"
-            value={domain.id}
-            onChange={chooseDomain}
-            options={domains}
-          />
+          <Segmented label="Domain" value={domain.id} onChange={chooseDomain} options={domains} />
         )}
         {mode === "recommend" ? (
           <RecommendForm key={domain.id} domain={domain} onTrain={() => setMode("train")} />

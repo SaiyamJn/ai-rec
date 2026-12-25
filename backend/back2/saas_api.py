@@ -1,10 +1,7 @@
-import asyncio
 import io
 import json
 import os
-import pickle
 import random
-import re
 import shutil
 import tempfile
 import time
@@ -12,8 +9,9 @@ import traceback
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from functools import lru_cache
 from threading import RLock
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from dotenv import load_dotenv
 
@@ -23,14 +21,12 @@ import aiofiles
 import httpx
 import jwt
 import mlflow
-import numpy as np
 import pandas as pd
-from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
-from scipy.sparse import issparse, save_npz
+from pydantic import BaseModel, Field
 from sqlalchemy import desc, or_
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
@@ -39,13 +35,13 @@ import database
 import experiment_service as exp_svc
 import models
 import schemas
-from Collaborative import CollaborativeFilteringRecommender
-from Content import ContentBasedRecommender
-from dynamic_recommender import MLflowRecommenderWrapper
+import superagent
+from columns import concept_of, is_blank, label_and_unit, snake
+from dynamic_recommender import MLflowRecommenderWrapper, fit_model, join_ratings, name_columns
 from feature_store import FeatureStore
 from kafka.producer import emit_event, emit_event_bg, get_kafka_status, get_recent_events, shutdown_producer
-from ParameterDriven import ParameterDrivenRecommender
-from superagent import InMemorySessionStore, SuperAgent, infer_top_k_from_text
+from ParameterDriven import RATING_COUNT, ParameterDrivenRecommender
+from understanding import Table, count_for, read
 from vector_store import FAISS_AVAILABLE, ProjectVectorStore, evict_vector_store, get_vector_store, to_dense_for_index
 
 _BACK2_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -86,63 +82,6 @@ class InProcessTTLCache:
             self._data.clear()
 
 
-class PersistentSuperAgentSessionStore:
-    """DB-backed session persistence with in-memory fallback."""
-
-    def __init__(self):
-        self._fallback = InMemorySessionStore()
-
-    def get(self, session_id: str) -> Dict[str, Any]:
-        sid = str(session_id or "").strip()
-        if not sid:
-            return {}
-        db = database.SessionLocal()
-        try:
-            row = db.query(models.SuperAgentSession).filter(models.SuperAgentSession.session_id == sid).first()
-            if not row:
-                return self._fallback.get(sid)
-            payload = json.loads(row.payload_json or "{}")
-            return payload if isinstance(payload, dict) else {}
-        except Exception:
-            return self._fallback.get(sid)
-        finally:
-            db.close()
-
-    def upsert(self, session_id: str, data: Dict[str, Any]) -> None:
-        sid = str(session_id or "").strip()
-        if not sid:
-            return
-        incoming = dict(data or {})
-        db = database.SessionLocal()
-        try:
-            row = db.query(models.SuperAgentSession).filter(models.SuperAgentSession.session_id == sid).first()
-            prev: Dict[str, Any] = {}
-            if row and row.payload_json:
-                try:
-                    loaded = json.loads(row.payload_json)
-                    if isinstance(loaded, dict):
-                        prev = loaded
-                except Exception:
-                    prev = {}
-            merged = {**prev, **incoming}
-            encoded = json.dumps(merged)
-            if row:
-                row.payload_json = encoded
-            else:
-                db.add(models.SuperAgentSession(session_id=sid, payload_json=encoded))
-            db.commit()
-        except Exception:
-            db.rollback()
-            self._fallback.upsert(sid, incoming)
-        finally:
-            db.close()
-
-    def new_session(self) -> str:
-        sid = self._fallback.new_session()
-        self.upsert(sid, {"created_at_ms": int(time.time() * 1000)})
-        return sid
-
-
 def _path_to_file_uri(path: str) -> str:
     path = os.path.abspath(path)
     if os.name == "nt":
@@ -151,88 +90,21 @@ def _path_to_file_uri(path: str) -> str:
     return "file://" + path
 
 
-def _webhook_service_url():
-    return (os.getenv("WEBHOOK_SERVICE_URL") or "http://localhost:3001").rstrip("/")
-
-
-_webhook_breaker_state = {"failures": 0, "open_until_ts": 0.0}
-WEBHOOK_RETRY_ATTEMPTS = int(os.getenv("WEBHOOK_RETRY_ATTEMPTS", "2"))
-WEBHOOK_TIMEOUT_SECONDS = float(os.getenv("WEBHOOK_TIMEOUT_SECONDS", "10"))
-WEBHOOK_BREAKER_FAILURE_THRESHOLD = int(os.getenv("WEBHOOK_BREAKER_FAILURE_THRESHOLD", "5"))
-WEBHOOK_BREAKER_COOLDOWN_SECONDS = int(os.getenv("WEBHOOK_BREAKER_COOLDOWN_SECONDS", "30"))
-
-
-def _webhook_breaker_open() -> bool:
-    return _webhook_breaker_state["open_until_ts"] > time.time()
-
-
-def _webhook_record_success() -> None:
-    _webhook_breaker_state["failures"] = 0
-    _webhook_breaker_state["open_until_ts"] = 0.0
-
-
-def _webhook_record_failure() -> None:
-    failures = int(_webhook_breaker_state.get("failures", 0)) + 1
-    _webhook_breaker_state["failures"] = failures
-    if failures >= WEBHOOK_BREAKER_FAILURE_THRESHOLD:
-        _webhook_breaker_state["open_until_ts"] = time.time() + WEBHOOK_BREAKER_COOLDOWN_SECONDS
-        _webhook_breaker_state["failures"] = 0
-
-
-async def _post_with_resilience(client: httpx.AsyncClient, webhook_url: str, payload: Dict[str, Any]) -> bool:
-    if _webhook_breaker_open():
-        return False
-    for attempt in range(1, WEBHOOK_RETRY_ATTEMPTS + 1):
-        try:
-            res = await client.post(webhook_url, json=payload, timeout=WEBHOOK_TIMEOUT_SECONDS)
-            if 200 <= int(res.status_code) < 300:
-                _webhook_record_success()
-                return True
-        except Exception:
-            pass
-        _webhook_record_failure()
-        if attempt < WEBHOOK_RETRY_ATTEMPTS:
-            await asyncio.sleep(0.2 * attempt)
-    return False
-
-
 async def notify_webhooks(event_type: str, payload: dict):
-    """Send event payload to all registered external apps via the Node webhook service."""
+    """Has the webhooks service send an event to every registered app. A failure is only logged."""
+    base = (os.getenv("WEBHOOK_SERVICE_URL") or "http://localhost:3001").rstrip("/")
     try:
-        base = _webhook_service_url()
-        if _webhook_breaker_open():
-            print("WARN: webhook circuit breaker open, skipping notify_webhooks")
-            return
-        async with httpx.AsyncClient() as client:
-            res = await client.get(f"{base}/api/apps", timeout=WEBHOOK_TIMEOUT_SECONDS)
-            if res.status_code != 200:
-                print("WARN: Could not fetch registered apps from webhook service")
-                _webhook_record_failure()
-                return
-            apps = res.json()
-            _webhook_record_success()
+        async with httpx.AsyncClient(timeout=10) as client:
+            res = await client.post(
+                f"{base}/api/notify",
+                json={"event": event_type, "data": payload},
+                headers={"X-Internal-Key": os.getenv("BACK2_INTERNAL_KEY", "")},
+            )
+            res.raise_for_status()
+    except httpx.HTTPError as e:
+        print(f"WARN: no webhooks sent for {event_type}: {e}")
 
-            for app in apps:
-                try:
-                    ok = await _post_with_resilience(
-                        client,
-                        app["webhook_url"],
-                        {
-                            "event": event_type,
-                            "data": payload,
-                            "api_key": app["api_key"],
-                        },
-                    )
-                    if ok:
-                        print(f"INFO: Notified {app['app_name']} at {app['webhook_url']}")
-                    else:
-                        print(f"WARN: Skipped {app['app_name']} due to retry/circuit policy")
-                except Exception as e:
-                    _webhook_record_failure()
-                    print(f"ERROR: Failed to send to {app['app_name']}: {e}")
-    except Exception as e:
-        _webhook_record_failure()
-        print(f"ERROR: notify_webhooks failed: {e}")
+
 # --- App Setup & Model Storage ---
 # Override with USER_UPLOADS_DIR in .env when deploying (e.g. Docker volume path).
 USER_UPLOADS_DIR = os.path.normpath(os.getenv("USER_UPLOADS_DIR") or os.path.join(_BACK2_DIR, "user_uploads"))
@@ -241,171 +113,32 @@ os.makedirs(USER_UPLOADS_DIR, exist_ok=True)
 # Bundled CSVs for domain agents (parameter-driven training). Repo layout: backend/agent_datasets/
 AGENT_DATASETS_DIR = os.path.normpath(os.path.join(os.path.dirname(_BACK2_DIR), "agent_datasets"))
 
-# Preset id -> dataset templates for domain agents.
-# If `interaction_csv` is provided, we train HYBRID (content + interactions).
-AGENT_PRESETS: Dict[str, Dict[str, Any]] = {
+# The prebuilt domains, and the column each of them recommends from. The bundled CSVs are {domain}_content.csv and
+# {domain}_interactions.csv; every other column in them can be asked for.
+AGENT_PRESETS: Dict[str, Dict[str, str]] = {
     "logistics_carriers": {
-        "content_csv": "logistics_carriers_content.csv",
-        "interaction_csv": "logistics_carriers_interactions.csv",
-        "domain_slug": "logistics_carriers",
-        "description": "Rank carriers from logistics constraints (mode, region, transit, cost, reliability, …).",
-        "content_schema": {
-            "item_id": "item_id",
-            "item_title": "carrier_name",
-            "target_column": "carrier_name",
-            "feature_cols": [
-                "mode",
-                "region",
-                "country",
-                "capacity_type",
-                "capacity_unit",
-                "avg_transit_days",
-                "max_transit_days",
-                "min_transit_days",
-                "service_level",
-                "temperature_controlled",
-                "hazardous_capable",
-                "tracking_available",
-                "carrier_type",
-                "certifications",
-                "cost_per_kg",
-                "cost_per_shipment_base",
-                "currency",
-                "reliability_score",
-                "on_time_pct_typical",
-            ],
-        },
-        "interaction_schema": {"user_id": "user_id", "item_id": "item_id", "rating": "rating"},
+        "target": "carrier_name",
+        "description": "Carriers by mode, cities served, transit time, cost and reliability.",
     },
     "logistics_lanes": {
-        "content_csv": "logistics_lanes_content.csv",
-        "interaction_csv": "logistics_lanes_interactions.csv",
-        "domain_slug": "logistics_lanes",
-        "description": "Rank lanes from origin/destination constraints (mode, distance, transit, customs, …).",
-        "content_schema": {
-            "item_id": "item_id",
-            "item_title": "lane_id",
-            "target_column": "lane_id",
-            "feature_cols": [
-                "origin_region",
-                "origin_country",
-                "dest_region",
-                "dest_country",
-                "mode",
-                "distance_km",
-                "typical_volume_teu",
-                "transit_days_typical",
-                "avg_cost_per_shipment",
-                "customs_required",
-            ],
-        },
-        "interaction_schema": {"user_id": "user_id", "item_id": "item_id", "rating": "rating"},
+        "target": "lane_id",
+        "description": "Lanes by origin, destination, mode, transit time and cost.",
     },
     "logistics_warehouses": {
-        "content_csv": "logistics_warehouses_content.csv",
-        "interaction_csv": "logistics_warehouses_interactions.csv",
-        "domain_slug": "logistics_warehouses",
-        "description": "Rank warehouses from capacity + lead-time + capability constraints.",
-        "content_schema": {
-            "item_id": "item_id",
-            "item_title": "warehouse_id",
-            "target_column": "warehouse_id",
-            "feature_cols": [
-                "country",
-                "region",
-                "city",
-                "capacity_volume_cbm",
-                "capacity_pallets",
-                "capacity_sqft",
-                "temperature_zone",
-                "hazmat_capable",
-                "lead_time_days_receipt",
-                "lead_time_days_ship",
-                "last_mile_radius_km",
-                "automation_level",
-                "capabilities",
-            ],
-        },
-        "interaction_schema": {"user_id": "user_id", "item_id": "item_id", "rating": "rating"},
+        "target": "warehouse_id",
+        "description": "Warehouses by place, capacity, temperature, lead time and capabilities.",
     },
     "supply_chain_suppliers": {
-        "content_csv": "supply_chain_suppliers_content.csv",
-        "interaction_csv": "supply_chain_suppliers_interactions.csv",
-        "domain_slug": "supply_chain_suppliers",
-        "description": "Rank suppliers from supply constraints (category, region, lead time, MOQ, risk, …).",
-        "content_schema": {
-            "item_id": "item_id",
-            "item_title": "supplier_name",
-            "target_column": "supplier_name",
-            "feature_cols": [
-                "category",
-                "region",
-                "country",
-                "lead_time_days",
-                "min_order_value",
-                "min_order_qty",
-                "payment_terms",
-                "quality_score",
-                "reliability_score",
-                "risk_rating",
-            ],
-        },
-        "interaction_schema": {"user_id": "user_id", "item_id": "item_id", "rating": "rating"},
+        "target": "supplier_name",
+        "description": "Suppliers by category, place, lead time, order size, quality and risk.",
     },
     "supply_chain_materials": {
-        "content_csv": "supply_chain_materials_content.csv",
-        "interaction_csv": "supply_chain_materials_interactions.csv",
-        "domain_slug": "supply_chain_materials",
-        "description": "Rank materials from supply constraints (type, grade, lead time, cost, shelf life, …).",
-        "content_schema": {
-            "item_id": "item_id",
-            "item_title": "material_id",
-            "target_column": "material_id",
-            "feature_cols": [
-                "material_type",
-                "spec_grade",
-                "unit",
-                "supplier_id",
-                "category",
-                "lead_time_days",
-                "min_order_qty",
-                "price_per_unit",
-                "shelf_life_days",
-                "substitute_ids",
-                "bom_parent_sku",
-            ],
-        },
-        "interaction_schema": {"user_id": "user_id", "item_id": "item_id", "rating": "rating"},
+        "target": "material_id",
+        "description": "Materials by type, grade, lead time, price and shelf life.",
     },
     "supply_chain_skus": {
-        "content_csv": "supply_chain_skus_content.csv",
-        "interaction_csv": "supply_chain_skus_interactions.csv",
-        "domain_slug": "supply_chain_skus",
-        "description": "Rank SKUs from inventory constraints (lead time, reorder policy, demand class, cost, …).",
-        "content_schema": {
-            "item_id": "item_id",
-            "item_title": "sku_id",
-            "target_column": "sku_id",
-            "feature_cols": [
-                "category",
-                "brand",
-                "subcategory",
-                "unit",
-                "lead_time_days",
-                "min_order_qty",
-                "reorder_point",
-                "safety_stock",
-                "weight_kg",
-                "volume_cbm",
-                "supplier_id",
-                "material_ids",
-                "abc_class",
-                "demand_volatility",
-                "price",
-                "cost",
-            ],
-        },
-        "interaction_schema": {"user_id": "user_id", "item_id": "item_id", "rating": "rating"},
+        "target": "sku_id",
+        "description": "SKUs by product, brand, lead time, stock levels, demand and price.",
     },
 }
 
@@ -560,289 +293,6 @@ def get_current_user_id(
         raise HTTPException(status_code=401, detail="Invalid token")
 
 
-# =========================
-# SuperAgent (MVP) – define AFTER auth dependency
-# =========================
-_superagent_sessions = PersistentSuperAgentSessionStore()
-_superagent = SuperAgent()
-
-
-class SuperAgentChatRequest(BaseModel):
-    session_id: Optional[str] = None
-    message: str
-    target_domain: Optional[str] = None
-    context: Dict[str, Any] = {}
-    n: int = 10
-
-
-class SuperAgentChatResponse(BaseModel):
-    session_id: str
-    status: str  # "clarify" | "ok"
-    target_domain: Optional[str] = None
-    used_context: Dict[str, Any] = {}
-    response_mode: str = "recommendation"  # "recommendation" | "analytics"
-    answer_text: Optional[str] = None
-    question: Optional[Dict[str, Any]] = None
-    results: Optional[List[Dict[str, Any]]] = None
-
-
-def _tokenize_text(raw: str) -> List[str]:
-    return [t for t in re.split(r"[^a-z0-9]+", str(raw or "").lower()) if t]
-
-
-def _normalize_token(token: str) -> str:
-    t = str(token or "").lower().strip()
-    if not t:
-        return ""
-    synonym_map = {
-        "reliable": "reliability",
-        "reliability": "reliability",
-        "trustworthy": "reliability",
-        "faster": "speed",
-        "fast": "speed",
-        "quick": "speed",
-        "slow": "speed",
-        "slower": "speed",
-        "cheap": "cost",
-        "cheapest": "cost",
-        "expensive": "cost",
-        "price": "cost",
-        "priced": "cost",
-        "timely": "time",
-        "ontime": "on_time",
-        "late": "delay",
-        "delayed": "delay",
-        "safe": "safety",
-        "safest": "safety",
-        "quality": "quality",
-        "accurate": "accuracy",
-    }
-    if t in synonym_map:
-        return synonym_map[t]
-    for suffix in ("ability", "ibility", "ingly", "edly", "ness", "ment", "tion", "sion", "ing", "ed", "ly", "es", "s"):
-        if len(t) > 4 and t.endswith(suffix):
-            t = t[: -len(suffix)]
-            break
-    return t
-
-
-def _normalized_token_set(raw: str) -> set[str]:
-    return {nt for nt in (_normalize_token(tok) for tok in _tokenize_text(raw)) if nt}
-
-
-def _infer_superagent_intent(message: str) -> str:
-    t = str(message or "").lower()
-    if any(k in t for k in ("average", "avg", "mean")):
-        return "average"
-    if any(k in t for k in ("worst", "lowest", "least", "bottom")):
-        return "worst"
-    if any(k in t for k in ("best", "highest", "top", "most")):
-        return "best"
-    return "recommendation"
-
-
-def _pick_numeric_metric_column(message: str, df: pd.DataFrame, target_col: Optional[str]) -> Optional[str]:
-    numeric_cols = [c for c in df.columns if c != target_col and pd.api.types.is_numeric_dtype(df[c])]
-    if not numeric_cols:
-        return None
-    by_match = re.search(r"\bby\s+([a-zA-Z0-9_ ]{2,60})", str(message or ""), flags=re.IGNORECASE)
-    if by_match:
-        hint_raw = by_match.group(1).strip()
-        hint = re.split(r"\b(where|with|for|in|on)\b", hint_raw, flags=re.IGNORECASE)[0].strip()
-        hint_l = hint.lower().replace(" ", "_")
-        direct_map = {str(c).lower(): c for c in numeric_cols}
-        if hint_l in direct_map:
-            return direct_map[hint_l]
-        # token-overlap fallback for hints like "on time percentage"
-        hint_tokens = _normalized_token_set(hint)
-        best_hint_col = None
-        best_hint_score = -1
-        for col in numeric_cols:
-            c_tokens = _normalized_token_set(str(col))
-            score = len(hint_tokens.intersection(c_tokens))
-            if score > best_hint_score:
-                best_hint_score = score
-                best_hint_col = col
-        if best_hint_col and best_hint_score > 0:
-            return best_hint_col
-    msg_tokens = _normalized_token_set(message)
-    if not msg_tokens:
-        return numeric_cols[0]
-    ranked: List[tuple[int, str]] = []
-    for col in numeric_cols:
-        col_tokens = _normalized_token_set(col.replace("_", " "))
-        score = len(msg_tokens.intersection(col_tokens))
-        if any(x in str(col).lower() for x in ("score", "rating", "pct", "accuracy", "reliability")):
-            score += 1
-        ranked.append((score, col))
-    ranked.sort(key=lambda x: (-x[0], x[1]))
-    return ranked[0][1]
-
-
-def _infer_context_from_message_values(message: str, df: pd.DataFrame, base_context: Dict[str, Any]) -> Dict[str, Any]:
-    out = dict(base_context or {})
-    t = str(message or "").lower()
-    # Auto-detect categorical value mentions (e.g., "air mode") when user didn't type key=value.
-    for col in df.columns:
-        if col in out:
-            continue
-        series = df[col]
-        if pd.api.types.is_numeric_dtype(series):
-            continue
-        # Prefer most frequent values first to improve hit-rate for real-world phrasing.
-        value_counts = (
-            series.dropna()
-            .astype(str)
-            .str.strip()
-            .value_counts(dropna=True)
-        )
-        unique_vals = value_counts.index.tolist()
-        # Keep bounded for perf, but much larger than before for better generalization.
-        for val in unique_vals[:400]:
-            vv = str(val).strip().lower()
-            if not vv or len(vv) < 2:
-                continue
-            if re.search(rf"\b{re.escape(vv)}\b", t):
-                out[col] = val
-                break
-    return out
-
-
-def _message_has_attribute_signal(
-    message: str,
-    df: pd.DataFrame,
-    target_col: Optional[str],
-    before_context: Dict[str, Any],
-    after_context: Dict[str, Any],
-) -> bool:
-    t = str(message or "").lower()
-    if re.search(r"[a-zA-Z_][a-zA-Z0-9_]*\s*[:=]\s*[^,\n;]+", t):
-        return True
-    if re.search(r"\bby\s+[a-zA-Z0-9_ ]{2,60}", t):
-        return True
-    if len(after_context or {}) > len(before_context or {}):
-        return True
-
-    generic_tokens = {
-        "give", "me", "the", "best", "worst", "top", "most", "least", "highest", "lowest",
-        "carrier", "carriers", "warehouse", "warehouses", "supplier", "suppliers",
-        "material", "materials", "sku", "skus", "lane", "lanes", "logistics", "supply", "chain",
-    }
-    msg_tokens = {_normalize_token(tok) for tok in _tokenize_text(t) if tok not in generic_tokens}
-    msg_tokens.discard("")
-    if not msg_tokens:
-        return False
-
-    feature_cols = [c for c in df.columns if c != target_col]
-    for col in feature_cols:
-        col_tokens = _normalized_token_set(str(col))
-        if msg_tokens.intersection(col_tokens):
-            return True
-    return False
-
-
-def _apply_context_filters(df: pd.DataFrame, context: Dict[str, Any]) -> pd.DataFrame:
-    filtered = df
-    for k, v in (context or {}).items():
-        if k not in filtered.columns:
-            continue
-        col = filtered[k]
-        if pd.api.types.is_numeric_dtype(col):
-            try:
-                num_v = float(v)
-                filtered = filtered[pd.to_numeric(filtered[k], errors="coerce") == num_v]
-            except Exception:
-                continue
-        else:
-            filtered = filtered[filtered[k].astype(str).str.strip().str.lower() == str(v).strip().lower()]
-    return filtered
-
-
-def _build_analytics_response(
-    *,
-    message: str,
-    target_domain: str,
-    project_id: int,
-    df: pd.DataFrame,
-    target_col: str,
-    context: Dict[str, Any],
-    n: int,
-) -> Optional[Dict[str, Any]]:
-    intent = _infer_superagent_intent(message)
-    if intent == "recommendation":
-        return None
-
-    scoped_df = _apply_context_filters(df, context)
-    if scoped_df.empty:
-        return {
-            "response_mode": "analytics",
-            "answer_text": "No rows match the requested constraints.",
-            "results": [{
-                "domain_slug": target_domain,
-                "project_id": project_id,
-                "model_type": "analytics",
-                "recommendations": [],
-            }],
-        }
-
-    metric_col = _pick_numeric_metric_column(message, scoped_df, target_col)
-    if not metric_col:
-        return {
-            "response_mode": "analytics",
-            "answer_text": "I couldn't find a numeric metric column for best/worst/average analysis in this dataset.",
-            "results": [{
-                "domain_slug": target_domain,
-                "project_id": project_id,
-                "model_type": "analytics",
-                "recommendations": [],
-            }],
-        }
-
-    metric_series = pd.to_numeric(scoped_df[metric_col], errors="coerce")
-    scoped_df = scoped_df.assign(__metric__=metric_series).dropna(subset=["__metric__"])
-    if scoped_df.empty:
-        return {
-            "response_mode": "analytics",
-            "answer_text": f"Column '{metric_col}' has no valid numeric values after filtering.",
-            "results": [{
-                "domain_slug": target_domain,
-                "project_id": project_id,
-                "model_type": "analytics",
-                "recommendations": [],
-            }],
-        }
-
-    if intent == "average":
-        mean_val = float(scoped_df["__metric__"].mean())
-        answer_text = f"Average {metric_col} is {mean_val:.4f} across {len(scoped_df)} matching rows."
-        recs = [{"value": "average", "score": mean_val}]
-    else:
-        grouped = (
-            scoped_df.groupby(target_col, dropna=False)["__metric__"]
-            .mean()
-            .reset_index()
-            .rename(columns={"__metric__": "score"})
-        )
-        ascending = intent == "worst"
-        ranked = grouped.sort_values("score", ascending=ascending).head(max(1, int(n or 10)))
-        recs = []
-        for _, row in ranked.iterrows():
-            recs.append({"value": str(row[target_col]), "score": float(row["score"])})
-        direction = "lowest" if intent == "worst" else "highest"
-        answer_text = f"Showing {len(recs)} {target_col} entries with {direction} average {metric_col}."
-
-    return {
-        "response_mode": "analytics",
-        "answer_text": answer_text,
-        "results": [{
-            "domain_slug": target_domain,
-            "project_id": project_id,
-            "model_type": "analytics",
-            "recommendations": recs,
-        }],
-    }
-
-
 def _queue_recommendation_event(
     background_tasks: BackgroundTasks,
     *,
@@ -868,6 +318,26 @@ def _queue_recommendation_event(
     })
 
 
+# =========================
+# Super agent
+# =========================
+
+class SuperAgentChatRequest(BaseModel):
+    session_id: Optional[str] = None
+    message: str = Field(min_length=1, max_length=2000)
+    target_domain: Optional[str] = None  # overrules what the message is about
+    n: int = Field(10, ge=1, le=50)  # results per domain, unless the message asks for a number
+
+
+class SuperAgentChatResponse(BaseModel):
+    session_id: str
+    status: str  # "ok", or "clarify" when the answer_text is a question
+    answer_text: str
+    notes: List[str] = []  # what did not count or was read differently; a result has the notes only it needs
+    options: List[str] = []  # domains to choose from when asked what this is about
+    results: List[Dict[str, Any]] = []  # one entry per domain
+
+
 @app.post("/superagent/v1/chat", response_model=SuperAgentChatResponse)
 def superagent_chat(
     req: SuperAgentChatRequest,
@@ -875,146 +345,79 @@ def superagent_chat(
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    session_id = (req.session_id or "").strip() or _superagent_sessions.new_session()
-    prev = _superagent_sessions.get(session_id)
-    explicit_domain = req.target_domain or prev.get("target_domain")
-    # Persisted constraints from earlier turns + optional JSON body from client; message overrides keys.
-    base_ctx: Dict[str, Any] = {**(prev.get("context") or {}), **(req.context or {})}
+    """Answers a request in plain words with the user's trained domain models, and remembers the conversation."""
+    if req.target_domain:
+        _get_preset(req.target_domain)
+    session_id = req.session_id or uuid.uuid4().hex
+    session = db.query(models.SuperAgentSession).filter(models.SuperAgentSession.session_id == session_id).first()
+    if not session:
+        session = models.SuperAgentSession(session_id=session_id, payload_json="{}")
+        db.add(session)
+    memory = json.loads(session.payload_json)
 
-    target_domain, merged_context = _superagent.parse(req.message, explicit_domain, base_ctx)
-    inferred_k = infer_top_k_from_text(req.message)
-    n = int(inferred_k) if inferred_k and 1 <= int(inferred_k) <= 50 else int(req.n or 10)
-    clarify = _superagent.need_clarification(target_domain)
-    if clarify:
-        _superagent_sessions.upsert(
-            session_id, {"last_user_message": req.message, "context": merged_context}
-        )
-        return SuperAgentChatResponse(
-            session_id=session_id,
-            status="clarify",
-            target_domain=None,
-            used_context=merged_context,
-            response_mode="recommendation",
-            answer_text=None,
-            question={"key": clarify.key, "prompt": clarify.prompt, "options": clarify.options},
-            results=None,
-        )
+    project_ids = _pick_projects_for_domains(db=db, current_user_id=current_user_id, domains=list(AGENT_PRESETS))
 
-    # Persist domain; context is saved after we normalise (below) once we have a concrete project.
-    _superagent_sessions.upsert(session_id, {"target_domain": target_domain})
+    @lru_cache(maxsize=None)
+    def model_for(domain: str) -> Optional[ParameterDrivenRecommender]:
+        return _load_model(_serving_path(db, project_ids[domain])).model if domain in project_ids else None
 
-    picked_sa = _auto_pick_projects_for_domains(
-        db=db,
-        current_user_id=current_user_id,
-        domains=[str(target_domain)],
+    @lru_cache(maxsize=None)
+    def table_for(domain: str) -> Optional[Table]:
+        model = model_for(domain)
+        return model and superagent.table_of(model)
+
+    plan = superagent.make_plan(
+        req.message, memory.get("messages", []), memory.get("domains", []), req.target_domain, table_for
     )
-    pid_sa = picked_sa.get(str(target_domain))
-    if pid_sa:
-        merged_context = normalize_context_to_project_columns(
-            db=db,
-            current_user_id=current_user_id,
-            project_id=int(pid_sa),
-            context=merged_context,
-        )
-        db_project = get_project_for_user(int(pid_sa), current_user_id, db)
-        content_file = next((f for f in db_project.uploaded_files if f.file_type == models.FileType.CONTENT), None)
-        if content_file:
-            cpath = _resolve_uploaded_file_path(content_file, db)
-            if cpath:
-                df_content = pd.read_csv(cpath, low_memory=False)
-                content_schema = {s.app_schema_key: s.user_csv_column for s in content_file.schema_mappings}
-                target_col = content_schema.get("target_column") or content_schema.get("item_title") or content_schema.get("item_id")
-                if target_col and target_col in df_content.columns:
-                    before_infer_context = dict(merged_context or {})
-                    merged_context = _infer_context_from_message_values(req.message, df_content, merged_context)
-                    has_attribute_signal = _message_has_attribute_signal(
-                        req.message,
-                        df_content,
-                        target_col,
-                        before_infer_context,
-                        merged_context,
-                    )
+    if plan.question:
+        db.commit()
+        options = list(AGENT_PRESETS) if plan.question == superagent.ASK_DOMAIN else []
+        return SuperAgentChatResponse(session_id=session_id, status="clarify", answer_text=plan.question, options=options)
 
-                    # Case 1: generic "best/worst X" with no constraints/attribute hints -> ask constraints.
-                    if not merged_context and not has_attribute_signal:
-                        suggestions: List[str] = []
-                        try:
-                            inner = get_project_context_options(project_id=int(pid_sa), current_user_id=current_user_id, db=db)
-                            suggestions = [
-                                fc.name
-                                for fc in (inner.feature_columns or [])
-                                if fc and getattr(fc, "name", None) and str(fc.name) != "mean_rating"
-                            ][:12]
-                        except Exception:
-                            suggestions = []
-                        _superagent_sessions.upsert(session_id, {"target_domain": str(target_domain)})
-                        return SuperAgentChatResponse(
-                            session_id=session_id,
-                            status="clarify",
-                            target_domain=str(target_domain),
-                            used_context={},
-                            response_mode="recommendation",
-                            answer_text=None,
-                            question={
-                                "key": "constraints",
-                                "prompt": (
-                                    f"To recommend {target_domain}, tell me what constraints matter (key=value). "
-                                    "Pick a constraint to start, or type something like: mode=road, region=North"
-                                ),
-                                "options": suggestions or None,
-                            },
-                            results=None,
-                        )
+    session.payload_json = json.dumps({"messages": plan.messages, "domains": plan.domains})
+    db.commit()
 
-                    analytics_payload = _build_analytics_response(
-                        message=req.message,
-                        target_domain=str(target_domain),
-                        project_id=int(pid_sa),
-                        df=df_content,
-                        target_col=target_col,
-                        context=merged_context,
-                        n=n,
-                    )
-                    if analytics_payload:
-                        _superagent_sessions.upsert(
-                            session_id,
-                            {"target_domain": str(target_domain), "context": merged_context},
-                        )
-                        return SuperAgentChatResponse(
-                            session_id=session_id,
-                            status="ok",
-                            target_domain=str(target_domain),
-                            used_context=merged_context,
-                            response_mode=str(analytics_payload.get("response_mode") or "analytics"),
-                            answer_text=analytics_payload.get("answer_text"),
-                            question=None,
-                            results=analytics_payload.get("results"),
-                        )
-    _superagent_sessions.upsert(session_id, {"target_domain": str(target_domain), "context": merged_context})
+    readings = {domain: read(plan.messages, table) for domain in plan.domains if (table := table_for(domain))}
+    notes = superagent.shared_notes(list(readings.values()))
+    results = []
+    for domain in plan.domains:
+        answer = {"domain_slug": domain, "project_id": project_ids.get(domain), "criteria": [], "notes": [], "recommendations": []}
+        results.append(answer)
+        if domain not in readings:
+            answer["summary"] = f"There is no trained model for {superagent.NOUNS[domain][1]} yet."
+            continue
+        reading, model = readings[domain], model_for(domain)
+        answer["criteria"] = superagent.criteria(reading, table_for(domain))
+        answer["notes"] = [note for note in reading.notes if note not in notes]
+        if reading.asks_average:
+            answer["summary"] = superagent.average(domain, reading, model)
+        elif reading.asks_count:
+            answer["summary"] = superagent.count(domain, reading, model)
+        else:
+            found = _predict_project(
+                db=db,
+                current_user_id=current_user_id,
+                project_id=project_ids[domain],
+                request={
+                    "wanted": reading.wanted,
+                    "prefer": reading.prefer,
+                    "item_title": reading.like,
+                    "worst": reading.worst,
+                    "n": count_for(domain, plan.messages, req.n),
+                },
+            )["recommendations"]
+            answer.update(summary=superagent.summary(domain, reading, found), recommendations=found)
+            _queue_recommendation_event(
+                background_tasks,
+                api_route="/superagent/v1/chat",
+                project_id=project_ids[domain],
+                user_id=None,
+                recommendations=found,
+                metadata={"domain_slug": domain, "session_id": session_id},
+            )
+    text = " ".join(answer["summary"] for answer in results)
+    return SuperAgentChatResponse(session_id=session_id, status="ok", answer_text=text, notes=notes, results=results)
 
-    # agent_single_recommend also logs the recommendation_served event for this chat turn.
-    pred = agent_single_recommend(
-        req=AgentSingleRecommendRequest(
-            correlation_id=f"superagent-{session_id}",
-            context=merged_context,
-            n=n,
-            target_domain=str(target_domain),
-        ),
-        background_tasks=background_tasks,
-        current_user_id=current_user_id,
-        db=db,
-    )
-
-    return SuperAgentChatResponse(
-        session_id=session_id,
-        status="ok",
-        target_domain=str(target_domain),
-        used_context=merged_context,
-        response_mode="recommendation",
-        answer_text=None,
-        question=None,
-        results=pred["results"],
-    )
 
 def get_next_project_id(db: Session) -> int:
     """Return the smallest positive integer not used as project id (reuse deleted ids)."""
@@ -1125,51 +528,42 @@ def _sync_live_model_path_from_entry(project_id: int, entry: models.ModelRegistr
     _api_cache.clear()
 
 
-def _run_prediction_for_model(
-    *,
-    model_path: str,
-    model_type: Any,
-    context: Dict[str, Any],
-    item_title: Optional[str],
-    user_id: Optional[str],
-    n: int,
-) -> Dict[str, Any]:
-    if not os.path.isdir(model_path):
+@lru_cache(maxsize=8)
+def _load_saved_model(model_path: str, saved_at: int) -> MLflowRecommenderWrapper:
+    return mlflow.pyfunc.load_model(_path_to_file_uri(model_path)).unwrap_python_model()
+
+
+def _load_model(model_path: str) -> MLflowRecommenderWrapper:
+    """The model saved at a path. The last few stay in memory until they are trained again."""
+    try:
+        saved_at = os.stat(os.path.join(model_path, "MLmodel")).st_mtime_ns
+    except OSError:
         raise HTTPException(status_code=404, detail="Model not found. Re-train the project.")
+    return _load_saved_model(model_path, saved_at)
 
-    reserved = {"user_id", "item_title", "n"}
-    feature_context = {k: v for k, v in (context or {}).items() if k not in reserved and v is not None and str(v).strip()}
-    model_uri = _path_to_file_uri(model_path)
 
+def _serving_path(db: Session, project_id: int) -> str:
+    """Where the model that answers for a project is saved."""
+    champion = _get_champion_entry(db, project_id)
+    if champion and os.path.isdir(champion.model_path):
+        return champion.model_path
+    return os.path.join(PROJECT_MODELS_DIR, f"project_{project_id}")
+
+
+def _has_model(project_id: int) -> bool:
+    """Whether a project's trained model is on this server. The database can also list models trained elsewhere."""
+    return os.path.isfile(os.path.join(PROJECT_MODELS_DIR, f"project_{project_id}", "MLmodel"))
+
+
+def _timed_recommend(model_path: str, request: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], float]:
+    """What a saved model recommends, and how many milliseconds that took."""
+    model = _load_model(model_path)
     started = time.perf_counter()
-    model = mlflow.pyfunc.load_model(model_uri)
-
-    if model_type in (models.ModelType.PARAMETER_DRIVEN, models.ModelType.HYBRID):
-        row: Dict[str, Any] = {**feature_context, "n": n}
-        if item_title:
-            row["item_title"] = item_title
-        model_input = pd.DataFrame([row])
-    else:
-        if model_type == models.ModelType.CONTENT and not item_title:
-            raise HTTPException(status_code=400, detail="item_title is required for this content-based model.")
-        if model_type == models.ModelType.COLLABORATIVE and not user_id:
-            raise HTTPException(status_code=400, detail="user_id is required for this collaborative model.")
-        model_input = pd.DataFrame([{"user_id": user_id, "item_title": item_title, "n": n}])
-
-    result_json = model.predict(model_input)[0]
-    latency_ms = (time.perf_counter() - started) * 1000.0
-    result = json.loads(result_json)
-    if result.get("error"):
-        raise HTTPException(status_code=400, detail=result["error"])
-
-    recs = result.get("recommendations")
-    if recs is None or not isinstance(recs, list):
-        recs = []
-
-    return {
-        "recommendations": recs,
-        "latency_ms": round(float(latency_ms), 3),
-    }
+    try:
+        found = model.recommend(**request)
+    except ValueError as e:  # the request does not fit the model
+        raise HTTPException(status_code=400, detail=str(e))
+    return found, round((time.perf_counter() - started) * 1000, 3)
 
 
 async def save_file_and_schema(
@@ -1251,47 +645,135 @@ async def _create_project_from_uploads(
             await save_file_and_schema(
                 db, db_project.id, interaction_file, interaction_schema_json, models.FileType.INTERACTION
             )
+        await run_in_threadpool(_training_table, db, db_project)  # tells the user now when a file does not fit
     except Exception as e:
         db.rollback()
-        db_project.status = models.ProjectStatus.ERROR
-        db.commit()
-        if isinstance(e, HTTPException):
-            raise
-        raise HTTPException(status_code=500, detail=f"Error processing files: {e}")
+        delete_project(db_project.id, current_user_id, db)
+        raise HTTPException(status_code=400 if isinstance(e, ValueError) else 500, detail=str(e))
 
     background_tasks.add_task(process_project, db_project.id)
     db.refresh(db_project)
     return db_project
 
 
-# --- Background Task for Model Training (Updated) ---
+# --- Training ---
 
-def _save_parameter_driven_artifacts(rec: ParameterDrivenRecommender, tmpdir: str) -> Dict[str, str]:
-    artifacts = {
-        "pd_transformer": os.path.join(tmpdir, "pd_transformer.pkl"),
-        "pd_data": os.path.join(tmpdir, "pd_data.csv"),
-    }
-    with open(artifacts["pd_transformer"], "wb") as f:
-        pickle.dump(rec.column_transformer, f)
-    rec.df.to_csv(artifacts["pd_data"], index=False)
-    if issparse(rec.feature_matrix_):
-        artifacts["pd_feature_matrix"] = os.path.join(tmpdir, "pd_feature_matrix.npz")
-        save_npz(artifacts["pd_feature_matrix"], rec.feature_matrix_)
-    else:
-        artifacts["pd_feature_matrix"] = os.path.join(tmpdir, "pd_feature_matrix.npy")
-        np.save(artifacts["pd_feature_matrix"], rec.feature_matrix_)
-    return artifacts
+# What each model type needs to know about its files.
+REQUIRED_COLUMNS = {
+    "content": {"content": ["item_id", "item_title"]},
+    "parameter_driven": {"content": ["target_column"]},
+    "collaborative": {"interaction": ["user_id", "item_id", "rating"]},
+    "hybrid": {"content": ["item_id"], "interaction": ["item_id", "rating"]},
+}
+MODEL_CODE = ("dynamic_recommender.py", "columns.py", "Content.py", "Collaborative.py", "ParameterDriven.py")
 
 
-def _item_feature_rows(df: pd.DataFrame, id_col: str, feature_cols: List[str]) -> List[Dict[str, Any]]:
-    """Feature-store rows: the non-empty features of each item, keyed by id_col."""
-    cols = [c for c in feature_cols if c in df.columns]
-    rows = []
-    for record in df[[id_col] + [c for c in cols if c != id_col]].to_dict("records"):
-        feats = {c: str(record[c]) for c in cols if str(record[c]) not in ("", "nan", "None")}
-        feats["item_id"] = str(record[id_col])
-        rows.append(feats)
-    return rows
+def _read_csv(path: str, text_columns: List[str]) -> pd.DataFrame:
+    """A CSV whose ids and names stay text: "001" is not 1."""
+    options = {"dtype": {column: str for column in text_columns}, "low_memory": False}
+    try:
+        return pd.read_csv(path, **options)
+    except UnicodeDecodeError:
+        return pd.read_csv(path, encoding="cp1252", encoding_errors="replace", **options)  # saved by Excel
+
+
+def _read_upload(db: Session, db_project: models.RecommenderProject, file_type: str) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+    """
+    An uploaded CSV of a project and what its columns are for: {"item_id": column, ..., "feature_cols": [columns]}.
+    Raises ValueError when the file or a column the project's model needs is missing.
+    """
+    file = next((f for f in db_project.uploaded_files if f.file_type == file_type), None)
+    if not file:
+        raise ValueError(f"The project has no {file_type} file.")
+    path = _resolve_uploaded_file_path(file, db)
+    if not path:
+        name = os.path.basename(str(file.storage_path).replace("\\", "/"))
+        raise ValueError(f"{name!r} is not in {USER_UPLOADS_DIR!r} on this server. Upload the file again.")
+
+    mapped = [(m.app_schema_key, m.user_csv_column) for m in file.schema_mappings if (m.user_csv_column or "").strip()]
+    schema = {key: column for key, column in mapped if key != "feature_col"}
+    table = _read_csv(path, name_columns({file_type: schema}))
+    schema = {key: column for key, column in schema.items() if column in table.columns}
+    schema["feature_cols"] = [column for key, column in mapped if key == "feature_col" and column in table.columns]
+    missing = [key for key in REQUIRED_COLUMNS[db_project.model_type][file_type] if key not in schema]
+    if missing:
+        wanted = dict(mapped)
+        names = ", ".join(f"{wanted[key]!r} ({key})" if key in wanted else key for key in missing)
+        raise ValueError(f"{file.original_filename} has no column for: {names}. It has: {', '.join(map(str, table.columns))}.")
+    return table, schema
+
+
+def _training_table(db: Session, db_project: models.RecommenderProject) -> Tuple[pd.DataFrame, Dict[str, dict]]:
+    """The one table a project's model learns from, and what its columns are for."""
+    tables, schemas_by_file = {}, {}
+    for file_type in REQUIRED_COLUMNS[db_project.model_type]:
+        tables[file_type], schemas_by_file[file_type] = _read_upload(db, db_project, file_type)
+
+    if "interaction" not in tables:
+        return tables["content"], schemas_by_file
+    schema = schemas_by_file["interaction"]
+    keys = [schema[key] for key in ("user_id", "item_id", "rating") if key in schema]
+    ratings = tables["interaction"][keys]
+    ratings = ratings.assign(**{schema["rating"]: pd.to_numeric(ratings[schema["rating"]], errors="coerce")}).dropna()
+    if ratings.empty:
+        raise ValueError(f"The ratings file has no numbers in the column {schema['rating']!r}.")
+    schema["rating_range"] = [float(ratings[schema["rating"]].min()), float(ratings[schema["rating"]].max())]
+    if "content" not in tables:
+        return ratings, schemas_by_file
+    joined = join_ratings(tables["content"], schemas_by_file["content"], ratings, schema)
+    if not joined[RATING_COUNT].any():
+        raise ValueError("No item in the ratings file is in the items file. Check that both use the same item ids.")
+    return joined, schemas_by_file
+
+
+def _save_model(path: str, model_type: str, table: pd.DataFrame, schemas_by_file: Dict[str, dict]) -> None:
+    """Saves a model in MLflow's format. dynamic_recommender.py says what it consists of."""
+    with tempfile.TemporaryDirectory() as folder:
+        artifacts = {"table": os.path.join(folder, "table.csv"), "model_type_config": os.path.join(folder, "model_type.json")}
+        table.to_csv(artifacts["table"], index=False)
+        with open(artifacts["model_type_config"], "w") as f:
+            json.dump({"model_type": model_type, "schemas": schemas_by_file}, f)
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+        mlflow.pyfunc.save_model(
+            path=path,
+            python_model=MLflowRecommenderWrapper(),
+            artifacts=artifacts,
+            code_paths=[os.path.join(_BACK2_DIR, name) for name in MODEL_CODE],
+            pip_requirements=os.path.join(_BACK2_DIR, "requirements.txt"),
+        )
+
+
+def _build_vector_index(path: str, model_type: str, model: Any) -> None:
+    """Stores the model's vectors next to it, for the similar-items and similar-users endpoints."""
+    store = ProjectVectorStore(os.path.join(path, "vector_index"))
+    if model_type == "collaborative":
+        store.build_users_index(list(model.user_ids), model.user_features)
+        store.build_items_index(list(model.item_ids), model.item_features.T)
+        return
+    rows, column = (
+        (model.embeddings(), model.schema_map["item_id"]) if model_type == "content" else (model.feature_matrix_, model.target_col)
+    )
+    vectors = to_dense_for_index(rows)
+    if vectors is not None:
+        store.build_items_index(model.df[column].tolist(), vectors)
+
+
+def _fill_feature_store(db: Session, project_id: int, model_type: str, model: Any) -> None:
+    """Stores what the model knows about each item, or about each user."""
+    FeatureStore.delete_project_features(db, project_id)
+    if model_type == "collaborative":
+        rows = [{"user_id": user, "mean_rating": float(mean)} for user, mean in model.ratings.mean(axis=1).items()]
+        FeatureStore.bulk_upsert_user_features(db, project_id, rows)
+        return
+    id_col, features = (
+        (model.schema_map["item_id"], model.features) if model_type == "content" else (model.target_col, model.askable)
+    )
+    records = model.df[[id_col, *(c for c in features if c != id_col)]].to_dict("records")
+    rows = [
+        {**{c: str(record[c]) for c in features if not is_blank(record[c])}, "item_id": str(record[id_col])} for record in records
+    ]
+    FeatureStore.bulk_upsert_item_features(db, project_id, rows)
 
 
 async def process_project(project_id: int):
@@ -1326,271 +808,43 @@ def _train_project(project_id: int) -> Optional[Dict[str, Any]]:
     try:
         db_project = db.query(models.RecommenderProject).filter(models.RecommenderProject.id == project_id).first()
         if not db_project:
-            raise Exception("Project not found in DB.")
-
+            raise ValueError("Project not found.")
         db_project.status = models.ProjectStatus.PROCESSING
         db.commit()
 
-        files = db_project.uploaded_files
-        content_file = next((f for f in files if f.file_type == models.FileType.CONTENT), None)
-        interaction_file = next((f for f in files if f.file_type == models.FileType.INTERACTION), None)
-
-        df_content, df_interaction = None, None
-        content_schema, interaction_schema = {}, {}
-        all_schemas_map = {}
-
-        if content_file:
-            cpath = _resolve_uploaded_file_path(content_file, db)
-            if not cpath:
-                raise Exception(
-                    f"Content CSV not found on disk (stored {content_file.storage_path!r}). "
-                    f"Copy the file to {USER_UPLOADS_DIR!r} as {os.path.basename(str(content_file.storage_path))!r} or re-upload."
-                )
-            df_content = pd.read_csv(cpath, low_memory=False)
-            content_schema = {s.app_schema_key: s.user_csv_column for s in content_file.schema_mappings if s.app_schema_key != 'feature_col' and (s.user_csv_column or '').strip()}
-            content_schema['feature_cols'] = [s.user_csv_column for s in content_file.schema_mappings if s.app_schema_key == 'feature_col' and (s.user_csv_column or '').strip()]
-            if 'target_column' not in content_schema:
-                content_schema['target_column'] = next((s.user_csv_column for s in content_file.schema_mappings if s.app_schema_key == 'target_column' and (s.user_csv_column or '').strip()), None)
-            # No feature columns chosen: use every column that isn't the target (or, without a target, the ID and title)
-            if not content_schema.get('feature_cols'):
-                target_column = content_schema.get('target_column')
-                skip = {target_column} if target_column else {content_schema.get('item_id'), content_schema.get('item_title')}
-                content_schema['feature_cols'] = [c for c in df_content.columns if c not in skip]
-            all_schemas_map['content'] = content_schema
-
-        if interaction_file:
-            ipath = _resolve_uploaded_file_path(interaction_file, db)
-            if not ipath:
-                raise Exception(
-                    f"Interaction CSV not found on disk (stored {interaction_file.storage_path!r}). "
-                    f"Copy the file to {USER_UPLOADS_DIR!r} as {os.path.basename(str(interaction_file.storage_path))!r} or re-upload."
-                )
-            df_interaction = pd.read_csv(ipath)
-            schema_map = {s.app_schema_key: s.user_csv_column for s in interaction_file.schema_mappings}
-            if schema_map.get('user_id'):
-                df_interaction[schema_map['user_id']] = df_interaction[schema_map['user_id']].astype(str)
-            if schema_map.get('item_id'):
-                df_interaction[schema_map['item_id']] = df_interaction[schema_map['item_id']].astype(str)
-            interaction_schema = schema_map
-            all_schemas_map['interaction'] = interaction_schema
-
-        # Ensure content item_ids are strings if they exist
-        if df_content is not None and 'item_id' in content_schema:
-            df_content[content_schema['item_id']] = df_content[content_schema['item_id']].astype(str)
-
-
         model_type = db_project.model_type
-        print(f"[Task {project_id}]: Building model of type: {model_type}")
-
-        # --- Placeholders for vector-store + feature-store materialisation ---
-        _vec_items_ids: List[Any] = []
-        _vec_items_mat = None
-        _vec_users_ids: List[Any] = []
-        _vec_users_mat = None
-        _fs_item_rows: List[Dict[str, Any]] = []
-        _fs_user_rows: List[Dict[str, Any]] = []
-
-        # --- Artifacts will be saved here ---
-        with tempfile.TemporaryDirectory() as tmpdir:
-            artifacts = {}
-
-            model_type_config_path = os.path.join(tmpdir, "model_type.json")
-            with open(model_type_config_path, 'w') as f:
-                json.dump({"model_type": model_type, "schemas": all_schemas_map}, f)
-            artifacts["model_type_config"] = model_type_config_path
-
-            # --- Train Parameter-Driven Model (single dataset, target + feature columns) ---
-            if model_type == models.ModelType.PARAMETER_DRIVEN:
-                if not content_schema.get("target_column"):
-                    raise ValueError("Parameter-driven model requires target_column in the content schema.")
-                if not content_schema.get("feature_cols"):
-                    content_schema["feature_cols"] = [c for c in df_content.columns if c != content_schema["target_column"]]
-                if not content_schema.get("feature_cols"):
-                    raise ValueError("Dataset has no columns besides the target. Add at least one other column.")
-                print(f"[Task {project_id}]: Fitting ParameterDrivenRecommender...")
-                pd_recommender = ParameterDrivenRecommender()
-                pd_recommender.fit(df_content, content_schema)
-                artifacts.update(_save_parameter_driven_artifacts(pd_recommender, tmpdir))
-                _dense = to_dense_for_index(pd_recommender.feature_matrix_)
-                if _dense is not None:
-                    _vec_items_ids = pd_recommender.df[pd_recommender.target_col].astype(str).tolist()
-                    _vec_items_mat = _dense
-                _fs_item_rows = _item_feature_rows(
-                    pd_recommender.df, pd_recommender.target_col, pd_recommender.feature_cols
-                )
-
-            # --- Train Content-Based Model (content-only; hybrid uses ParameterDriven) ---
-            if model_type == models.ModelType.CONTENT:
-                if not content_schema.get('feature_cols'):
-                    raise ValueError("Content model requires at least one feature column mapped in the content file schema.")
-                if not content_schema.get('item_id') or not content_schema.get('item_title'):
-                    raise ValueError("Content schema must have both item_id and item_title mapped.")
-                print(f"[Task {project_id}]: Fitting ContentBasedRecommender...")
-                cb_recommender = ContentBasedRecommender()
-                cb_recommender.fit(df_content, content_schema)
-                artifacts["cb_cosine_sim"] = os.path.join(tmpdir, "cb_cosine_sim.pkl")
-                artifacts["cb_indices"] = os.path.join(tmpdir, "cb_indices.pkl")
-                artifacts["cb_data"] = os.path.join(tmpdir, "cb_data.csv")
-                with open(artifacts["cb_cosine_sim"], 'wb') as f: pickle.dump(cb_recommender.cosine_sim, f)
-                with open(artifacts["cb_indices"], 'wb') as f: pickle.dump(cb_recommender.indices, f)
-                cb_recommender.df.to_csv(artifacts["cb_data"], index=False)
-                print(f"[Task {project_id}]: Saved Content model artifacts.")
-                _dense = to_dense_for_index(cb_recommender.tfidf_matrix)
-                if _dense is not None:
-                    _vec_items_ids = cb_recommender.df[content_schema["item_id"]].astype(str).tolist()
-                    _vec_items_mat = _dense
-                _fs_item_rows = _item_feature_rows(
-                    cb_recommender.df, content_schema["item_id"], content_schema["feature_cols"]
-                )
-
-            # --- Train Hybrid: join Dataset1 (content) + Dataset2 (ratings) on common key, then ParameterDriven ---
-            # Hybrid = recommendations by selected features from dataset 1 + selected rating from dataset 2.
-            if model_type == models.ModelType.HYBRID:
-                if not content_schema.get("item_id") or content_schema["item_id"] not in df_content.columns:
-                    raise ValueError("Hybrid content schema must have item_id (the common key to link both datasets).")
-                if "item_id" not in interaction_schema or "rating" not in interaction_schema:
-                    raise ValueError("Hybrid ratings file schema must have item_id and rating.")
-                if interaction_schema["item_id"] not in df_interaction.columns or interaction_schema["rating"] not in df_interaction.columns:
-                    raise ValueError("Ratings file must contain the item_id and rating columns.")
-                # Align types for join
-                content_key = content_schema["item_id"]
-                ratings_key = interaction_schema["item_id"]
-                rating_col = interaction_schema["rating"]
-                df_content[content_key] = df_content[content_key].astype(str)
-                df_interaction[ratings_key] = df_interaction[ratings_key].astype(str)
-                # Aggregate ratings per item (mean)
-                ratings_agg = df_interaction.groupby(ratings_key)[rating_col].mean().reset_index()
-                ratings_agg = ratings_agg.rename(columns={rating_col: "mean_rating", ratings_key: content_key})
-                # Join: every content row gets mean_rating (left join)
-                df_joined = df_content.merge(ratings_agg, on=content_key, how="left")
-                df_joined["mean_rating"] = df_joined["mean_rating"].fillna(df_joined["mean_rating"].mean() if df_joined["mean_rating"].notna().any() else 0)
-                # Target: what to recommend (e.g. item title or item_id)
-                target_col = content_schema.get("target_column") or content_schema.get("item_title") or content_schema.get("item_id")
-                content_feature_cols = content_schema.get("feature_cols") or [c for c in df_content.columns if c != target_col and c != content_key]
-                if not content_feature_cols:
-                    content_feature_cols = [c for c in df_content.columns if c != target_col]
-                hybrid_feature_cols = [c for c in content_feature_cols if c in df_joined.columns] + ["mean_rating"]
-                if not hybrid_feature_cols:
-                    raise ValueError("Hybrid needs at least one feature from content or mean_rating.")
-                hybrid_schema = {
-                    "target_column": target_col,
-                    "feature_cols": hybrid_feature_cols,
-                    "item_id": content_key,
-                    "item_title": content_schema.get("item_title") or target_col,
-                }
-                print(f"[Task {project_id}]: Fitting Hybrid (joined data + ParameterDriven)...")
-                pd_recommender = ParameterDrivenRecommender()
-                pd_recommender.fit(df_joined, hybrid_schema)
-                artifacts.update(_save_parameter_driven_artifacts(pd_recommender, tmpdir))
-                artifacts["cb_data"] = os.path.join(tmpdir, "cb_data.csv")
-                df_joined.to_csv(artifacts["cb_data"], index=False)
-                _dense = to_dense_for_index(pd_recommender.feature_matrix_)
-                if _dense is not None:
-                    _vec_items_ids = pd_recommender.df[pd_recommender.target_col].astype(str).tolist()
-                    _vec_items_mat = _dense
-                _fs_item_rows = _item_feature_rows(
-                    pd_recommender.df, pd_recommender.target_col, pd_recommender.feature_cols
-                )
-
-            # --- Train Collaborative Filtering Model ---
-            if model_type == models.ModelType.COLLABORATIVE:
-                print(f"[Task {project_id}]: Fitting CollaborativeFilteringRecommender...")
-                cf_recommender = CollaborativeFilteringRecommender(n_components=50)
-                cf_recommender.fit(df_interaction, interaction_schema)
-
-                # Define and save CF artifacts
-                artifacts["cf_user_features"] = os.path.join(tmpdir, "cf_user_features.npy")
-                artifacts["cf_item_features"] = os.path.join(tmpdir, "cf_item_features.npy")
-                artifacts["cf_user_means"] = os.path.join(tmpdir, "cf_user_means.pkl")
-                artifacts["cf_item_ids"] = os.path.join(tmpdir, "cf_item_ids.pkl")
-                artifacts["cf_user_ids"] = os.path.join(tmpdir, "cf_user_ids.pkl")
-                artifacts["cf_pivot"] = os.path.join(tmpdir, "cf_pivot.pkl")
-
-                np.save(artifacts["cf_user_features"], cf_recommender.user_features)
-                np.save(artifacts["cf_item_features"], cf_recommender.item_features)
-                with open(artifacts["cf_user_means"], 'wb') as f: pickle.dump(cf_recommender.user_means, f)
-                with open(artifacts["cf_item_ids"], 'wb') as f: pickle.dump(cf_recommender.item_ids, f)
-                with open(artifacts["cf_user_ids"], 'wb') as f: pickle.dump(cf_recommender.user_ids, f)
-                with open(artifacts["cf_pivot"], 'wb') as f: pickle.dump(cf_recommender.original_ratings_pivot, f)
-                print(f"[Task {project_id}]: Saved Collaborative model artifacts.")
-                # Collect for vector-store + feature-store
-                _vec_users_ids = [str(u) for u in cf_recommender.user_ids.tolist()]
-                _vec_users_mat = cf_recommender.user_features.astype("float32")
-                _vec_items_ids = [str(i) for i in cf_recommender.item_ids.tolist()]
-                _vec_items_mat = cf_recommender.item_features.T.astype("float32")
-                for _uid, _mean in cf_recommender.user_means.items():
-                    _fs_user_rows.append({"user_id": str(_uid), "mean_rating": float(_mean)})
-
-            # --- Save content data for pure collaborative model (for lookups) ---
-            if model_type == models.ModelType.COLLABORATIVE and df_content is not None:
-                 artifacts["cb_data"] = os.path.join(tmpdir, "cb_data.csv")
-                 df_content.to_csv(artifacts["cb_data"], index=False)
-                 print(f"[Task {project_id}]: Saved Content data for Collaborative title lookups.")
-
-
-            model_name = f"project-{project_id}-recommender"
-            # Save model to local directory (avoids MLflow artifact store / Windows path issues).
-            saved_model_path = os.path.join(PROJECT_MODELS_DIR, f"project_{project_id}")
-            if os.path.isdir(saved_model_path):
-                shutil.rmtree(saved_model_path)
-            # Use absolute code_paths so training works when PM2/uvicorn runs from a different cwd (e.g. on server).
-            _code_paths = [
-                os.path.join(_BACK2_DIR, "dynamic_recommender.py"),
-                os.path.join(_BACK2_DIR, "Content.py"),
-                os.path.join(_BACK2_DIR, "Collaborative.py"),
-                os.path.join(_BACK2_DIR, "ParameterDriven.py"),
-            ]
-            mlflow.pyfunc.save_model(
-                path=saved_model_path,
-                python_model=MLflowRecommenderWrapper(),
-                artifacts=artifacts,
-                code_paths=_code_paths,
-            )
-            print(f"[Task {project_id}]: Model saved to {saved_model_path}")
-
-            # --- Build Vector Store indexes ---
+        table, schemas_by_file = _training_table(db, db_project)
+        model = fit_model(model_type, table, schemas_by_file)
+        saved_model_path = os.path.join(PROJECT_MODELS_DIR, f"project_{project_id}")
+        _save_model(saved_model_path, model_type, table, schemas_by_file)
+        print(f"[Task {project_id}]: {model_type} model fitted on {len(table)} rows and saved to {saved_model_path}")
+        for name, step in (
+            ("vector index", lambda: _build_vector_index(saved_model_path, model_type, model)),
+            ("feature store", lambda: _fill_feature_store(db, project_id, model_type, model)),
+        ):
             try:
-                vec_index_dir = os.path.join(saved_model_path, "vector_index")
-                vstore = ProjectVectorStore(vec_index_dir)
-                if _vec_items_ids and _vec_items_mat is not None:
-                    ok = vstore.build_items_index(_vec_items_ids, _vec_items_mat)
-                    print(f"[Task {project_id}]: Vector store items index built ({len(_vec_items_ids)} items). ok={ok}")
-                if _vec_users_ids and _vec_users_mat is not None:
-                    ok = vstore.build_users_index(_vec_users_ids, _vec_users_mat)
-                    print(f"[Task {project_id}]: Vector store users index built ({len(_vec_users_ids)} users). ok={ok}")
-            except Exception as _ve:
-                print(f"[Task {project_id}]: Vector store build error (non-fatal): {_ve}")
+                step()
+            except Exception as e:  # recommendations work without these
+                db.rollback()
+                print(f"[Task {project_id}]: Could not fill the {name}: {e}")
 
-            # Snapshot the model and its vector index as an immutable registry version.
-            registry_project_dir = os.path.join(PROJECT_MODELS_DIR, "registry", f"project_{project_id}")
-            os.makedirs(registry_project_dir, exist_ok=True)
-            last_reg = (
-                db.query(models.ModelRegistryEntry)
-                .filter(models.ModelRegistryEntry.project_id == project_id)
-                .order_by(desc(models.ModelRegistryEntry.version))
-                .first()
-            )
-            snapshot_version = int(last_reg.version) + 1 if last_reg else 1
-            snapshot_path = os.path.join(registry_project_dir, f"v{snapshot_version}")
-            if os.path.isdir(snapshot_path):
-                shutil.rmtree(snapshot_path)
-            shutil.copytree(saved_model_path, snapshot_path)
-
-            # --- Materialise Feature Store (delete first so bulk insert is idempotent) ---
-            try:
-                if _fs_item_rows or _fs_user_rows:
-                    FeatureStore.delete_project_features(db, project_id)
-                if _fs_item_rows:
-                    _written = FeatureStore.bulk_upsert_item_features(db, project_id, _fs_item_rows)
-                    print(f"[Task {project_id}]: Feature store materialised {_written} item rows.")
-                if _fs_user_rows:
-                    _written = FeatureStore.bulk_upsert_user_features(db, project_id, _fs_user_rows)
-                    print(f"[Task {project_id}]: Feature store materialised {_written} user rows.")
-            except Exception as _fe:
-                print(f"[Task {project_id}]: Feature store materialisation error (non-fatal): {_fe}")
+        # Snapshot the model and its vector index as an immutable registry version.
+        registry_project_dir = os.path.join(PROJECT_MODELS_DIR, "registry", f"project_{project_id}")
+        os.makedirs(registry_project_dir, exist_ok=True)
+        last_reg = (
+            db.query(models.ModelRegistryEntry)
+            .filter(models.ModelRegistryEntry.project_id == project_id)
+            .order_by(desc(models.ModelRegistryEntry.version))
+            .first()
+        )
+        snapshot_version = int(last_reg.version) + 1 if last_reg else 1
+        snapshot_path = os.path.join(registry_project_dir, f"v{snapshot_version}")
+        if os.path.isdir(snapshot_path):
+            shutil.rmtree(snapshot_path)
+        shutil.copytree(saved_model_path, snapshot_path)
 
         # --- Update Project in DB ---
-        db_project.mlflow_model_name = model_name
+        db_project.mlflow_model_name = f"project-{project_id}-recommender"
         db_project.mlflow_model_version = snapshot_version
         db_project.status = models.ProjectStatus.READY
         db.commit()
@@ -1741,7 +995,7 @@ def list_ready_models(
         .order_by(desc(project.id))
         .all()
     )
-    return [{"id": r.id, "name": r.project_name, "model_type": r.model_type} for r in rows]
+    return [{"id": r.id, "name": r.project_name, "model_type": r.model_type} for r in rows if _has_model(r.id)]
 
 
 @app.get("/kafka/status")
@@ -2103,35 +1357,15 @@ def feature_store_update_user(
     return {"project_id": project_id, "user_id": user_id, "status": "updated"}
 
 
-def get_project_data(project_id: int, user_id: int, db: Session, file_type: models.FileType):
+def _ready_model(project_id: int, user_id: int, db: Session) -> Tuple[models.RecommenderProject, MLflowRecommenderWrapper]:
+    """A trained project this user may use, and the model that answers for it."""
     db_project = get_project_for_user(project_id, user_id, db)
     if db_project.status != models.ProjectStatus.READY:
-        raise HTTPException(status_code=400, detail="Project is not ready.")
+        raise HTTPException(status_code=400, detail=f"Project status is {db_project.status}.")
+    return db_project, _load_model(_serving_path(db, project_id))
 
-    file = next((f for f in db_project.uploaded_files if f.file_type == file_type), None)
-    if not file:
-        raise HTTPException(status_code=404, detail=f"{file_type} file not found for this project.")
 
-    path = _resolve_uploaded_file_path(file, db)
-    if not path:
-        raise HTTPException(
-            status_code=404,
-            detail=(
-                "Uploaded CSV file is missing from disk for this project. "
-                "The database may point to another machine (shared Neon DB) or an old folder. "
-                f"Stored path: {file.storage_path!r}. "
-                f"Expected CSV basename: {os.path.basename(os.path.normpath(str(file.storage_path or '')))!r} "
-                f"under {USER_UPLOADS_DIR!r}, or set USER_UPLOADS_DIR / USER_UPLOADS_FALLBACK_DIRS in .env. "
-                "Otherwise re-upload the project or create a new project with the same CSVs."
-            ),
-        )
-
-    df = pd.read_csv(path, low_memory=False)
-    schema = {s.app_schema_key: s.user_csv_column for s in file.schema_mappings}
-    return df, schema
-
-# Max items/users returned for dropdowns (keeps response and UI fast)
-ITEMS_USERS_LIMIT = 2000
+MAX_OPTIONS = 2000  # values offered per dropdown (keeps response and UI fast)
 API_CACHE_TTL_SECONDS = int(os.getenv("API_CACHE_TTL_SECONDS", "45"))
 _api_cache = InProcessTTLCache(default_ttl_seconds=API_CACHE_TTL_SECONDS, max_entries=1500)
 
@@ -2141,77 +1375,18 @@ def _cache_key(namespace: str, payload: Dict[str, Any]) -> str:
     return f"{namespace}:{json.dumps(safe_payload, sort_keys=True, default=str)}"
 
 
-def _resolve_target_column_and_values(df: pd.DataFrame, content_schema: dict) -> tuple:
-    """Return (target_column_name, list of distinct values) for the column the model recommends. Handles column name mismatch (case-insensitive)."""
-    target_col = content_schema.get("target_column") or content_schema.get("item_title") or content_schema.get("item_id")
-    if not target_col or not isinstance(target_col, str):
-        return ("", [])
-    target_col = target_col.strip()
-    # Resolve column: exact match, then case-insensitive
-    if target_col in df.columns:
-        col = target_col
-    else:
-        lower_map = {c.strip().lower(): c for c in df.columns if isinstance(c, str)}
-        col = lower_map.get(target_col.lower()) if target_col else None
-    if not col or col not in df.columns:
-        return (target_col, [])
-    _invalid = {"", "nan", "none", "null"}
-    values = df[col].dropna().astype(str).str.strip().unique().tolist()
-    values = [v for v in values if v and v.lower() not in _invalid]
-    values = sorted(set(values))[:ITEMS_USERS_LIMIT]
-    return (target_col, values)
-
-
 @app.get("/project/{project_id}/target-values", response_model=schemas.TargetValuesResponse)
 def get_project_target_values(
     project_id: int,
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    """Returns the list of values for the column the model recommends (for 'similar to' dropdown). Works for content, parameter_driven, and hybrid."""
-    db_project = get_project_for_user(project_id, current_user_id, db)
-    if db_project.status != models.ProjectStatus.READY:
-        raise HTTPException(status_code=400, detail="Project is not ready.")
-    if db_project.model_type not in (models.ModelType.CONTENT, models.ModelType.PARAMETER_DRIVEN, models.ModelType.HYBRID):
-        raise HTTPException(status_code=400, detail="Target values are only for content, parameter_driven, or hybrid projects.")
-    content_file = next((f for f in db_project.uploaded_files if f.file_type == models.FileType.CONTENT), None)
-    if not content_file:
-        raise HTTPException(status_code=404, detail="Content file not found.")
-    content_schema = {s.app_schema_key: s.user_csv_column for s in content_file.schema_mappings}
-    cpath = _resolve_uploaded_file_path(content_file, db)
-    if not cpath:
-        raise HTTPException(
-            status_code=404,
-            detail=(
-                "Uploaded CSV file is missing from disk for this project. "
-                f"Look for basename {os.path.basename(str(content_file.storage_path or ''))!r} under {USER_UPLOADS_DIR!r} "
-                "or re-upload / retrain."
-            ),
-        )
-    df = pd.read_csv(cpath, low_memory=False)
-    target_col, target_values = _resolve_target_column_and_values(df, content_schema)
-    if not target_col:
-        raise HTTPException(status_code=400, detail="Schema is missing target_column or item_title.")
-    return schemas.TargetValuesResponse(target_column=target_col, target_values=target_values)
+    """The items a request can ask similar ones for. For content, parameter_driven and hybrid projects."""
+    _, model = _ready_model(project_id, current_user_id, db)
+    if model.model_type == "collaborative":
+        raise HTTPException(status_code=400, detail="This project recommends to users, not from items.")
+    return schemas.TargetValuesResponse(target_column=model.title_column, target_values=model.titles()[:MAX_OPTIONS])
 
-
-@app.get("/project/{project_id}/items", response_model=List[schemas.ProjectItemResponse])
-def get_project_items(
-    project_id: int,
-    current_user_id: int = Depends(get_current_user_id),
-    db: Session = Depends(database.get_db),
-):
-    try:
-        df, schema = get_project_data(project_id, current_user_id, db, models.FileType.CONTENT)
-        id_col, title_col = schema['item_id'], schema['item_title']
-        df[id_col] = df[id_col].astype(str)
-        items_df = df[[id_col, title_col]].drop_duplicates().head(ITEMS_USERS_LIMIT)
-        items = [{"id": str(row[id_col]), "title": str(row[title_col])} for row in items_df.to_dict("records")]
-        return items
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error loading items: {e}")
 
 @app.get("/project/{project_id}/users", response_model=List[schemas.ProjectUserResponse])
 def get_project_users(
@@ -2219,15 +1394,28 @@ def get_project_users(
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    try:
-        df, schema = get_project_data(project_id, current_user_id, db, models.FileType.INTERACTION)
-        user_col = schema['user_id']
-        users_series = df[user_col].drop_duplicates().astype(str).head(ITEMS_USERS_LIMIT)
-        return [{"id": u} for u in users_series.tolist()]
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error loading users: {e}")
+    """The users a collaborative project knows."""
+    _, model = _ready_model(project_id, current_user_id, db)
+    if model.model_type != "collaborative":
+        raise HTTPException(status_code=400, detail="Only collaborative projects recommend to users.")
+    return [{"id": str(user)} for user in model.model.user_ids[:MAX_OPTIONS]]
+
+
+def _describe_column(model: ParameterDrivenRecommender, column: str) -> schemas.ContextOptionColumn:
+    """A column a request can filter by, and what it can be set to."""
+    label, unit = label_and_unit(column)
+    kind, concept = model.kinds[column], concept_of(column)
+    described = {"name": column, "label": label, "unit": unit, "column_type": COLUMN_TYPES[kind]}
+    if kind == "number":
+        low, high = model.span(column) or (0, 0)
+        described["numeric_range"] = {"min": low, "max": high if high > low else low + 1}
+        described["better"] = concept.better if concept else None
+    else:
+        described["values"] = model.choices(column)[:MAX_OPTIONS]
+    return schemas.ContextOptionColumn(**described)
+
+
+COLUMN_TYPES = {"number": "numeric", "choice": "categorical", "list": "list"}
 
 
 @app.get("/project/{project_id}/context-options", response_model=schemas.ContextOptionsResponse)
@@ -2236,150 +1424,36 @@ def get_project_context_options(
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    """For parameter_driven and hybrid projects: returns target_column and feature columns with sample values. Hybrid uses joined (content + ratings) data so Rating is included."""
-    db_project = get_project_for_user(project_id, current_user_id, db)
-    if db_project.status != models.ProjectStatus.READY:
-        raise HTTPException(status_code=400, detail="Project is not ready.")
-    if db_project.model_type not in (models.ModelType.PARAMETER_DRIVEN, models.ModelType.HYBRID):
-        raise HTTPException(status_code=400, detail="Context options are only available for parameter_driven or hybrid projects.")
-    cache_key = _cache_key("project_context_options", {"project_id": int(project_id), "user_id": int(current_user_id)})
-    cached = _api_cache.get(cache_key)
-    if isinstance(cached, dict):
-        return schemas.ContextOptionsResponse(**cached)
-    content_file = next((f for f in db_project.uploaded_files if f.file_type == models.FileType.CONTENT), None)
-    if not content_file:
-        raise HTTPException(status_code=404, detail="Content file not found.")
-    content_schema = {s.app_schema_key: s.user_csv_column for s in content_file.schema_mappings}
-    target_col = content_schema.get("target_column") or content_schema.get("item_title") or content_schema.get("item_id")
-    content_feature_cols = [s.user_csv_column for s in content_file.schema_mappings if s.app_schema_key == "feature_col" and (s.user_csv_column or "").strip()]
-
-    if db_project.model_type == models.ModelType.HYBRID:
-        interaction_file = next((f for f in db_project.uploaded_files if f.file_type == models.FileType.INTERACTION), None)
-        if not interaction_file:
-            raise HTTPException(status_code=404, detail="Hybrid project requires both content and ratings files.")
-        cpath = _resolve_uploaded_file_path(content_file, db)
-        ipath = _resolve_uploaded_file_path(interaction_file, db)
-        if not cpath:
-            raise HTTPException(
-                status_code=404,
-                detail=f"Content CSV missing on disk (stored {content_file.storage_path!r}). Place file under {USER_UPLOADS_DIR!r} or retrain.",
-            )
-        if not ipath:
-            raise HTTPException(
-                status_code=404,
-                detail=f"Interaction CSV missing on disk (stored {interaction_file.storage_path!r}). Place file under {USER_UPLOADS_DIR!r} or retrain.",
-            )
-        df_content = pd.read_csv(cpath, low_memory=False)
-        df_interaction = pd.read_csv(ipath, low_memory=False)
-        interaction_schema = {s.app_schema_key: s.user_csv_column for s in interaction_file.schema_mappings}
-        if "item_id" not in interaction_schema or "rating" not in interaction_schema:
-            raise HTTPException(status_code=400, detail="Ratings file must have item_id and rating mapped.")
-        content_key = content_schema["item_id"]
-        ratings_key = interaction_schema["item_id"]
-        rating_col = interaction_schema["rating"]
-        df_content[content_key] = df_content[content_key].astype(str)
-        df_interaction[ratings_key] = df_interaction[ratings_key].astype(str)
-        ratings_agg = df_interaction.groupby(ratings_key)[rating_col].mean().reset_index()
-        ratings_agg = ratings_agg.rename(columns={rating_col: "mean_rating", ratings_key: content_key})
-        df = df_content.merge(ratings_agg, on=content_key, how="left")
-        df["mean_rating"] = df["mean_rating"].fillna(df["mean_rating"].mean() if df["mean_rating"].notna().any() else 0)
-        if not content_feature_cols:
-            content_feature_cols = [c for c in df_content.columns if c != target_col and c != content_key]
-        feature_cols = [c for c in content_feature_cols if c in df.columns] + ["mean_rating"]
-    else:
-        cpath = _resolve_uploaded_file_path(content_file, db)
-        if not cpath:
-            raise HTTPException(
-                status_code=404,
-                detail=f"Content CSV missing on disk (stored {content_file.storage_path!r}). Place file under {USER_UPLOADS_DIR!r} or retrain.",
-            )
-        df = pd.read_csv(cpath, low_memory=False)
-        feature_cols = content_feature_cols
-        if not feature_cols:
-            feature_cols = [c for c in df.columns if c != target_col]
-
-    if not target_col:
-        raise HTTPException(status_code=400, detail="Content schema is missing target_column (or item_title/item_id).")
-    if not feature_cols:
-        raise HTTPException(status_code=400, detail="No feature columns available.")
-    feature_columns = []
-    _invalid = {"", "nan", "none", "null"}
-    for col in feature_cols:
-        if col not in df.columns:
-            continue
-        series = df[col].dropna()
-        if len(series) == 0:
-            continue
-        numeric_series = pd.to_numeric(series, errors="coerce")
-        valid_numeric = numeric_series.notna()
-        if valid_numeric.sum() >= 0.5 * len(series):
-            min_val = float(numeric_series.min())
-            max_val = float(numeric_series.max())
-            if min_val == max_val:
-                max_val = min_val + 1.0
-            feature_columns.append(
-                schemas.ContextOptionColumn(
-                    name=col,
-                    values=[],
-                    column_type="numeric",
-                    numeric_range={"min": min_val, "max": max_val},
-                )
-            )
-        else:
-            values = series.astype(str).str.strip().unique().tolist()
-            values = [v for v in values if v and v.lower() not in _invalid]
-            values = sorted(set(values))
-            feature_columns.append(
-                schemas.ContextOptionColumn(name=col, values=values, column_type="categorical")
-            )
-    # Distinct values of the target column (same resolution as /target-values: handles case-insensitive column match)
-    _resolved_col, target_values = _resolve_target_column_and_values(df, content_schema)
-    if _resolved_col:
-        target_col = _resolved_col
-    payload = {
-        "target_column": target_col,
-        "feature_columns": [fc.model_dump() for fc in feature_columns],
-        "target_values": target_values,
-    }
-    _api_cache.set(cache_key, payload)
-    return schemas.ContextOptionsResponse(**payload)
+    """What a request to a parameter_driven or hybrid project can contain: its filters, and items to start from."""
+    _, wrapper = _ready_model(project_id, current_user_id, db)
+    if wrapper.model_type not in ("parameter_driven", "hybrid"):
+        raise HTTPException(status_code=400, detail="Only parameter_driven and hybrid projects have filters.")
+    model = wrapper.model
+    return schemas.ContextOptionsResponse(
+        target_column=model.target_col,
+        feature_columns=[_describe_column(model, column) for column in model.askable],
+        target_values=model.target_values()[:MAX_OPTIONS],
+    )
 
 
-def normalize_context_to_project_columns(
-    *,
-    db: Session,
-    current_user_id: int,
-    project_id: int,
-    context: Dict[str, Any],
-) -> Dict[str, Any]:
+def _filters_from_query(request: Request) -> Dict[str, Any]:
     """
-    Map client context keys onto the project's real feature column names (case-insensitive)
-    and drop unknown keys so the sklearn encoder does not see stray DataFrame columns.
+    Filters given as query parameters: a text or a number, or JSON for several values or a range.
+    For example ?mode=air&cities_served=["Delhi","Mumbai"]&cost_per_kg={"max":4}
     """
-    raw = dict(context or {})
-    db_project = get_project_for_user(project_id, current_user_id, db)
-    if db_project.model_type not in (models.ModelType.PARAMETER_DRIVEN, models.ModelType.HYBRID):
-        return raw
-    try:
-        opts = get_project_context_options(project_id=project_id, current_user_id=current_user_id, db=db)
-    except Exception:
-        return raw
-    names = [fc.name for fc in (opts.feature_columns or []) if fc and getattr(fc, "name", None)]
-    if not names:
-        return raw
-    lower_map = {str(n).lower(): n for n in names}
-    reserved = {"user_id", "item_title", "n", "target_domain"}
-    out: Dict[str, Any] = {}
-    for k, v in raw.items():
-        kk = str(k).strip()
-        if not kk or kk.lower() in reserved:
+    filters = {}
+    for name in dict.fromkeys(request.query_params):
+        if name in ("user_id", "item_title", "n"):
             continue
-        if v is None or str(v).strip() == "":
-            continue
-        canon = lower_map.get(kk.lower())
-        if canon is not None:
-            out[canon] = v
-    return out
+        values = [v for v in request.query_params.getlist(name) if v.strip()]
+        if len(values) == 1 and values[0].lstrip()[:1] in ("[", "{"):
+            try:
+                values = [json.loads(values[0])]
+            except json.JSONDecodeError:
+                raise HTTPException(status_code=400, detail=f"The filter “{name}” is not valid JSON.")
+        if values:
+            filters[name] = values if len(values) > 1 else values[0]
+    return filters
 
 
 @app.get("/project/{project_id}/recommendations", response_model=schemas.RecommendationResponse)
@@ -2389,59 +1463,35 @@ def get_recommendations(
     background_tasks: BackgroundTasks,
     user_id: Optional[str] = None,
     item_title: Optional[str] = None,
-    n: int = 10,
+    n: int = Query(10, ge=1, le=100),
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    """Get recommendations. For parameter_driven projects, pass context as query params (feature column names = keys, chosen values = values). Works for any dataset."""
+    """
+    Recommendations from a trained project. Content projects need an item_title and collaborative projects a
+    user_id. The others take an item_title, filters, or both; filters are query parameters named after a column.
+    """
     db_project = get_project_for_user(project_id, current_user_id, db)
-    if db_project.status != models.ProjectStatus.READY:
-        raise HTTPException(status_code=400, detail=f"Project status is {db_project.status}.")
-    if not db_project.mlflow_model_name:
-         raise HTTPException(status_code=404, detail="Model not found in registry.")
-
-    model_type = db_project.model_type
-    context = {}
-    if model_type in (models.ModelType.PARAMETER_DRIVEN, models.ModelType.HYBRID):
-        reserved = {"user_id", "item_title", "n"}
-        context = {k: v for k, v in request.query_params.items() if k not in reserved and v}
-    if model_type == models.ModelType.CONTENT and not item_title:
-        raise HTTPException(status_code=400, detail="item_title is required for this content-based model.")
-    elif model_type == models.ModelType.COLLABORATIVE and not user_id:
-        raise HTTPException(status_code=400, detail="user_id is required for this collaborative model.")
-    # parameter_driven and hybrid: either context (filter by) or item_title (recommend similar to this item) or both
-
+    filters = _filters_from_query(request) if db_project.model_type in ("parameter_driven", "hybrid") else {}
     cache_key = _cache_key(
         "project_recommendations",
-        {
-            "project_id": int(project_id),
-            "user_scope": int(current_user_id),
-            "model_type": str(model_type),
-            "context": context,
-            "item_title": item_title,
-            "user_id": user_id,
-            "n": int(n),
-        },
+        {"project_id": project_id, "filters": filters, "item_title": item_title, "user_id": user_id, "n": n},
     )
-    cached_resp = _api_cache.get(cache_key)
-    if isinstance(cached_resp, dict):
-        return schemas.RecommendationResponse(**cached_resp)
-
-    try:
-        recs = _predict_project(
+    response = _api_cache.get(cache_key)
+    if response is None:
+        found = _predict_project(
             db=db,
             current_user_id=current_user_id,
             project_id=project_id,
-            context=context,
-            item_title=item_title,
-            user_id=user_id,
-            n=n,
+            request={"wanted": filters, "item_title": item_title, "user_id": user_id, "n": n},
         )["recommendations"]
-    except HTTPException:
-        raise
-    except Exception as e:
-        print(f"Error loading model or predicting: {e}")
-        raise HTTPException(status_code=500, detail=f"Error generating recommendations: {e}")
+        response = {
+            "input_item_title": item_title,
+            "input_user_id": user_id,
+            "model_type": db_project.model_type,
+            "recommendations": found,
+        }
+        _api_cache.set(cache_key, response)
 
     # The webhooks service logs its own event (with the app name) for calls it proxies here.
     if current_user_id != -1:
@@ -2450,244 +1500,105 @@ def get_recommendations(
             api_route=f"/project/{project_id}/recommendations",
             project_id=project_id,
             user_id=user_id,
-            recommendations=recs,
+            recommendations=response["recommendations"],
             metadata={},
         )
-
-    response_payload = {
-        "input_item_title": item_title if model_type == models.ModelType.CONTENT else None,
-        "input_user_id": user_id if model_type == models.ModelType.COLLABORATIVE else None,
-        "model_type": model_type,
-        "recommendations": recs,
-    }
-    _api_cache.set(cache_key, response_payload)
-    return schemas.RecommendationResponse(**response_payload)
+    return response
 
 
 # =========================
-# Agent layer (no extra ports)
+# Domain agents
 # =========================
 
-class AgentDomainRecommendRequest(BaseModel):
+class AgentRequest(BaseModel):
+    """`context` holds filters: {column: value}, with the same values as `filters` in the recommend API."""
+
+    correlation_id: Optional[str] = None
+    context: Dict[str, Any] = {}
+    item_title: Optional[str] = None
+    n: int = Field(10, ge=1, le=50)
+
+
+class AgentSingleRecommendRequest(AgentRequest):
+    target_domain: Optional[str] = None  # worked out from the columns in `context` when left out
+
+
+class AgentDomainRecommendRequest(AgentRequest):
     project_id: int
-    context: Dict[str, Any] = {}
-    item_title: Optional[str] = None
-    user_id: Optional[str] = None
-    n: int = 10
 
 
-class AgentOrchestrateRequest(BaseModel):
-    correlation_id: Optional[str] = None
-    goal: Optional[str] = None
-    context: Dict[str, Any] = {}
-    n: int = 10
-    # Explicit ordering/selection; if omitted we'll infer from `context`
-    domains: List[str] = []
-    # Optional: domain_slug -> backend/back2 project_id
-    # If omitted, we auto-pick READY projects whose `project_name` contains the domain slug.
-    project_id_map: Dict[str, int] = {}
+class AgentOrchestrateRequest(AgentRequest):
+    domains: List[str] = []  # worked out from the columns in `context` when left out
+    project_id_map: Dict[str, int] = {}  # domain -> project, for domains that should not use the newest one
 
 
-class AgentSingleRecommendRequest(BaseModel):
+@lru_cache(maxsize=None)
+def _domain_columns(domain: str) -> frozenset:
+    """The columns the bundled dataset of a domain has."""
+    path = os.path.join(AGENT_DATASETS_DIR, f"{domain}_content.csv")
+    return frozenset(pd.read_csv(path, nrows=0).columns) if os.path.isfile(path) else frozenset()
+
+
+def _domains_for_context(context: Dict[str, Any]) -> List[str]:
+    """The domain that knows most of these columns. Empty when none or more than one fits best."""
+    known = {domain: len(_domain_columns(domain) & {snake(name) for name in context}) for domain in AGENT_PRESETS}
+    best = [domain for domain, count in known.items() if count and count == max(known.values())]
+    return best if len(best) == 1 else []
+
+
+def _pick_projects_for_domains(*, db: Session, current_user_id: int, domains: List[str]) -> Dict[str, int]:
     """
-    User-facing recommendation endpoint:
-    - User provides `context` attributes
-    - Backend infers relevant domain(s) (or uses `target_domain` if provided)
-    - Backend auto-picks the best READY project per domain (no project selection needed)
+    The trained project that answers for each domain: one whose name contains the domain, or else one that
+    recommends the domain's column. Hybrid projects come first, then the newest. Domains without a
+    trained project are left out.
     """
-
-    correlation_id: Optional[str] = None
-    context: Dict[str, Any] = {}
-    n: int = 10
-    target_domain: Optional[str] = None
-    item_title: Optional[str] = None
-    user_id: Optional[str] = None
-
-
-def _infer_domains_from_context(context: Dict[str, Any]) -> List[str]:
-    keys = {str(k) for k in (context or {}).keys()}
-    # If user provides explicit canonical IDs, trust those.
-    if "material_id" in keys:
-        return ["supply_chain_materials"]
-    if "sku_id" in keys:
-        return ["supply_chain_skus"]
-    if "supplier_id" in keys or "supplier_name" in keys:
-        return ["supply_chain_suppliers"]
-    if "warehouse_id" in keys:
-        return ["logistics_warehouses"]
-    if "lane_id" in keys:
-        return ["logistics_lanes"]
-
-    # Lanes: origin/dest geography pair.
-    if ("origin_region" in keys and "dest_region" in keys) or ("origin_country" in keys and "dest_country" in keys):
-        return ["logistics_lanes"]
-
-    # Warehouses: lead time + capacity variants tend to be warehouse-specific.
-    if "lead_time_days_receipt" in keys or "lead_time_days_ship" in keys or "capacity_volume_cbm" in keys:
-        return ["logistics_warehouses"]
-
-    # Carriers: mode + cost/reliability features.
-    carrier_signals = {
-        "carrier_type",
-        "capacity_type",
-        "tracking_available",
-        "temperature_controlled",
-        "hazardous_capable",
-        "avg_transit_days",
-        "reliability_score",
-        "on_time_pct_typical",
-        "cost_per_shipment_base",
-        "mode",
-        "region",
-        "country",
-        "certifications",
-    }
-    if len(keys.intersection(carrier_signals)) >= 2:
-        return ["logistics_carriers"]
-
-    # Suppliers: quality/reliability + risk.
-    supplier_signals = {"quality_score", "reliability_score", "risk_rating", "on_time_delivery_pct", "payment_terms"}
-    if len(keys.intersection(supplier_signals)) >= 2:
-        return ["supply_chain_suppliers"]
-
-    # Materials: spec/grade + shelf life + substitute IDs.
-    material_signals = {"material_type", "spec_grade", "shelf_life_days", "substitute_ids", "price_per_unit", "bom_parent_sku"}
-    if len(keys.intersection(material_signals)) >= 2:
-        return ["supply_chain_materials"]
-
-    # SKUs: demand/order/fill-rate type features.
-    sku_signals = {"abc_class", "demand_volatility", "reorder_point", "safety_stock", "demand_qty", "forecast_accuracy"}
-    if len(keys.intersection(sku_signals)) >= 2:
-        return ["supply_chain_skus"]
-
-    return []
-
-
-def _auto_pick_projects_for_domains(
-    *,
-    db: Session,
-    current_user_id: int,
-    domains: List[str],
-) -> Dict[str, int]:
-    """
-    Pick READY projects per domain.
-
-    Selection strategy (in order):
-    1) If project_name contains the domain slug, use it.
-    2) Otherwise, inspect the trained content schema mapping (`target_column`) and pick a
-       READY PARAMETER_DRIVEN/HYBRID project whose `target_column` matches the domain's expected target.
-
-    Prefers HYBRID -> PARAMETER_DRIVEN -> CONTENT -> COLLABORATIVE. Domains without a match are left
-    out rather than answered from an unrelated project.
-    """
-    if not domains:
-        return {}
-
-    candidates = db.query(models.RecommenderProject).filter(
+    ready = db.query(models.RecommenderProject).filter(
         models.RecommenderProject.status == models.ProjectStatus.READY,
+        models.RecommenderProject.model_type.in_(["hybrid", "parameter_driven"]),  # the types that take requirements
         or_(
             models.RecommenderProject.owner_id == current_user_id,
             models.RecommenderProject.owner_id.is_(None),
             models.RecommenderProject.owner_id == 0,
         ),
-    ).all()
-
-    preference = {
-        models.ModelType.HYBRID.value: 0,
-        models.ModelType.PARAMETER_DRIVEN.value: 1,
-        models.ModelType.CONTENT.value: 2,
-        models.ModelType.COLLABORATIVE.value: 3,
-    }
-
-    desired_target_by_domain = {
-        "logistics_carriers": "carrier_name",
-        "logistics_lanes": "lane_id",
-        "logistics_warehouses": "warehouse_id",
-        "supply_chain_suppliers": "supplier_name",
-        "supply_chain_materials": "material_id",
-        "supply_chain_skus": "sku_id",
-    }
-
-    # Precompute project -> target_columns (from uploaded content schema mapping)
-    candidate_ids = [int(p.id) for p in candidates]
-    project_target_columns: Dict[int, set[str]] = {pid: set() for pid in candidate_ids}
-    if candidate_ids:
-        target_rows = (
-            db.query(models.UploadedFile.project_id, models.SchemaMapping.user_csv_column)
-            .join(models.SchemaMapping, models.SchemaMapping.file_id == models.UploadedFile.id)
-            .filter(
-                models.UploadedFile.project_id.in_(candidate_ids),
-                models.UploadedFile.file_type == models.FileType.CONTENT,
-                models.SchemaMapping.app_schema_key == "target_column",
-            )
-            .all()
+    ).order_by(models.RecommenderProject.model_type, desc(models.RecommenderProject.id))
+    candidates = [p for p in ready if _has_model(p.id)]
+    targets = dict(
+        db.query(models.UploadedFile.project_id, models.SchemaMapping.user_csv_column)
+        .join(models.SchemaMapping, models.SchemaMapping.file_id == models.UploadedFile.id)
+        .filter(
+            models.UploadedFile.project_id.in_([p.id for p in candidates]),
+            models.UploadedFile.file_type == models.FileType.CONTENT,
+            models.SchemaMapping.app_schema_key == "target_column",
         )
-        for pid, user_csv_column in target_rows:
-            try:
-                project_target_columns[int(pid)].add(str(user_csv_column))
-            except Exception:
-                continue
-
-    out: Dict[str, int] = {}
-    for domain_slug in domains:
-        domain_slug_l = str(domain_slug).lower()
-
-        # 1) Name match
-        domain_candidates = [p for p in candidates if domain_slug_l in str(p.project_name or "").lower()]
-
-        # 2) Target-column match
-        if not domain_candidates:
-            desired_target = desired_target_by_domain.get(domain_slug_l)
-            if desired_target:
-                domain_candidates = [
-                    p
-                    for p in candidates
-                    if desired_target in project_target_columns.get(int(p.id), set())
-                    and p.model_type in (models.ModelType.PARAMETER_DRIVEN, models.ModelType.HYBRID)
-                ]
-
-        if not domain_candidates:
-            continue
-
-        domain_candidates.sort(key=lambda p: (preference.get(p.model_type, 10), -int(p.id)))
-        out[str(domain_slug)] = int(domain_candidates[0].id)
-
-    return out
+        .all()
+    )
+    picked = {}
+    for domain in domains:
+        target = AGENT_PRESETS.get(domain, {}).get("target")
+        named = [p.id for p in candidates if domain.lower() in str(p.project_name or "").lower()]
+        found = named or [p.id for p in candidates if target and targets.get(p.id) == target]
+        if found:
+            picked[domain] = found[0]
+    return picked
 
 
-def _predict_project(
-    *,
-    db: Session,
-    current_user_id: int,
-    project_id: int,
-    context: Dict[str, Any],
-    item_title: Optional[str],
-    user_id: Optional[str],
-    n: int,
-) -> Dict[str, Any]:
-    db_project = get_project_for_user(project_id, current_user_id, db)
-    if db_project.status != models.ProjectStatus.READY:
-        raise HTTPException(status_code=400, detail=f"Project status is {db_project.status}.")
-    if not db_project.mlflow_model_name:
-        raise HTTPException(status_code=404, detail="Model not found in registry.")
-
-    model_type = db_project.model_type
+def _predict_project(*, db: Session, current_user_id: int, project_id: int, request: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Answers a request, given as the arguments of MLflowRecommenderWrapper.recommend, with the project's
+    champion model. A share of the traffic also runs the challenger, to compare latency and errors.
+    """
+    db_project, model = _ready_model(project_id, current_user_id, db)
+    unknown = model.unknown_filters(request.get("wanted"))
+    if unknown:
+        names = ", ".join(f"“{name}”" for name in unknown)
+        raise HTTPException(status_code=400, detail=f"This project has no column {names} to filter by.")
 
     champion = _get_champion_entry(db, project_id)
-    champion_path = champion.model_path if champion and champion.model_path else os.path.join(PROJECT_MODELS_DIR, f"project_{project_id}")
-
-    champion_pred = _run_prediction_for_model(
-        model_path=champion_path,
-        model_type=model_type,
-        context=context,
-        item_title=item_title,
-        user_id=user_id,
-        n=n,
-    )
+    found, latency_ms = _timed_recommend(_serving_path(db, project_id), request)
 
     serving_ctrl = _ensure_serving_control(db, project_id)
     serving_ctrl.last_request_at = datetime.now(timezone.utc)
-    serving_ctrl.champion_latency_ms = champion_pred["latency_ms"]
+    serving_ctrl.champion_latency_ms = latency_ms
 
     challenger = _get_latest_challenger_entry(db, project_id)
     shadow_ran = False
@@ -2704,15 +1615,7 @@ def _predict_project(
         shadow_ran = True
         serving_ctrl.shadow_request_count = int(serving_ctrl.shadow_request_count or 0) + 1
         try:
-            shadow_pred = _run_prediction_for_model(
-                model_path=challenger.model_path,
-                model_type=model_type,
-                context=context,
-                item_title=item_title,
-                user_id=user_id,
-                n=n,
-            )
-            shadow_latency_ms = shadow_pred["latency_ms"]
+            _, shadow_latency_ms = _timed_recommend(challenger.model_path, request)
             serving_ctrl.challenger_latency_ms = shadow_latency_ms
         except Exception as e:
             shadow_error = str(e)
@@ -2720,20 +1623,18 @@ def _predict_project(
 
     db.commit()
 
-    if serving_ctrl.latency_warn_ms and champion_pred["latency_ms"] > float(serving_ctrl.latency_warn_ms):
+    if serving_ctrl.latency_warn_ms and latency_ms > float(serving_ctrl.latency_warn_ms):
         print(
-            f"[serving] Latency warning for project {project_id}: champion={champion_pred['latency_ms']}ms "
+            f"[serving] Latency warning for project {project_id}: champion={latency_ms}ms "
             f"threshold={serving_ctrl.latency_warn_ms}ms"
         )
 
     return {
-        "model_type": str(model_type),
-        "recommendations": champion_pred["recommendations"],
-        "input_item_title": item_title,
-        "input_user_id": user_id,
+        "model_type": db_project.model_type,
+        "recommendations": found,
         "serving": {
             "champion_version": champion.version if champion else None,
-            "champion_latency_ms": champion_pred["latency_ms"],
+            "champion_latency_ms": latency_ms,
             "shadow_enabled": bool(serving_ctrl.shadow_enabled),
             "shadow_ran": shadow_ran,
             "shadow_version": challenger.version if (shadow_ran and challenger) else None,
@@ -2741,6 +1642,55 @@ def _predict_project(
             "shadow_error": shadow_error,
         },
     }
+
+
+def _answer_for_domain(
+    background_tasks: BackgroundTasks, db: Session, current_user_id: int, domain: str, project_id: int, req: AgentRequest
+) -> Dict[str, Any]:
+    """One domain's answer. Columns its project does not have are left out: a request can span several domains."""
+    _, model = _ready_model(project_id, current_user_id, db)
+    unknown = model.unknown_filters(req.context)
+    answer = _predict_project(
+        db=db,
+        current_user_id=current_user_id,
+        project_id=project_id,
+        request={
+            "wanted": {name: value for name, value in req.context.items() if name not in unknown},
+            "item_title": req.item_title,
+            "n": req.n,
+        },
+    )
+    _queue_recommendation_event(
+        background_tasks,
+        api_route="/agent/v1/recommend",
+        project_id=project_id,
+        user_id=None,
+        recommendations=answer["recommendations"],
+        metadata={"domain_slug": domain, "correlation_id": req.correlation_id},
+    )
+    return {"domain_slug": domain, "project_id": project_id, **answer}
+
+
+def _answer_for_domains(
+    background_tasks: BackgroundTasks,
+    db: Session,
+    current_user_id: int,
+    domains: List[str],
+    req: AgentRequest,
+    project_ids: Optional[Dict[str, int]] = None,
+) -> Dict[str, Any]:
+    domains = domains or _domains_for_context(req.context)
+    if not domains:
+        raise HTTPException(status_code=400, detail="Could not tell which domain this is about. Name one.")
+    project_ids = {**_pick_projects_for_domains(db=db, current_user_id=current_user_id, domains=domains), **(project_ids or {})}
+    if not any(domain in project_ids for domain in domains):
+        raise HTTPException(status_code=404, detail=f"There is no trained model yet for: {', '.join(domains)}.")
+    results = [
+        _answer_for_domain(background_tasks, db, current_user_id, domain, project_ids[domain], req)
+        for domain in domains
+        if domain in project_ids
+    ]
+    return {"correlation_id": req.correlation_id, "results": results}
 
 
 @app.post("/agent/v1/domain/{domain_slug}/recommend")
@@ -2751,116 +1701,19 @@ def agent_domain_recommend(
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    normalized_ctx = normalize_context_to_project_columns(
-        db=db,
-        current_user_id=current_user_id,
-        project_id=int(req.project_id),
-        context=req.context,
-    )
-    pred = _predict_project(
-        db=db,
-        current_user_id=current_user_id,
-        project_id=req.project_id,
-        context=normalized_ctx,
-        item_title=req.item_title,
-        user_id=req.user_id,
-        n=req.n,
-    )
-
-    _queue_recommendation_event(
-        background_tasks,
-        api_route=f"/agent/v1/domain/{domain_slug}/recommend",
-        project_id=req.project_id,
-        user_id=req.user_id,
-        recommendations=pred["recommendations"],
-        metadata={"domain_slug": domain_slug},
-    )
-
-    return {
-        "domain_slug": domain_slug,
-        "project_id": req.project_id,
-        **pred,
-    }
+    """Recommendations for a domain from one particular project."""
+    return _answer_for_domain(background_tasks, db, current_user_id, domain_slug, req.project_id, req)
 
 
 @app.post("/agent/v1/orchestrate")
 def agent_orchestrate(
     req: AgentOrchestrateRequest,
+    background_tasks: BackgroundTasks,
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    domains = req.domains or _infer_domains_from_context(req.context)
-
-    # Auto-pick project_id_map if not provided (or empty).
-    project_id_map: Dict[str, int] = dict(req.project_id_map or {})
-    if not project_id_map:
-        project_id_map = _auto_pick_projects_for_domains(
-            db=db,
-            current_user_id=current_user_id,
-            domains=domains,
-        )
-    else:
-        # Allow partial overrides: fill missing domains from auto-pick.
-        missing = [d for d in domains if d not in project_id_map or not project_id_map.get(d)]
-        if missing:
-            picked = _auto_pick_projects_for_domains(
-                db=db,
-                current_user_id=current_user_id,
-                domains=missing,
-            )
-            project_id_map.update(picked)
-
-    if not project_id_map:
-        raise HTTPException(
-            status_code=400,
-            detail="No trained READY project found for the requested domain(s). Train projects in Recommender Studio and try again.",
-        )
-
-    results: List[Dict[str, Any]] = []
-
-    # Deterministic order: domains in request order (or inferred order)
-    for domain_slug in domains:
-        domain_key = str(domain_slug)
-        if domain_key not in project_id_map:
-            continue
-        project_id = project_id_map[domain_key]
-
-        # Forward explicit seeds if provided in context.
-        # This keeps the orchestrator UI flexible: it can pass `item_title` / `user_id` either as top-level
-        # fields (not in our request schema) or inside `context`.
-        item_title = req.context.get("item_title") if isinstance(req.context, dict) else None
-        user_id = req.context.get("user_id") if isinstance(req.context, dict) else None
-
-        # Feature context should not include seed keys.
-        feature_context = dict(req.context or {})
-        feature_context.pop("item_title", None)
-        feature_context.pop("user_id", None)
-        feature_context = normalize_context_to_project_columns(
-            db=db,
-            current_user_id=current_user_id,
-            project_id=int(project_id),
-            context=feature_context,
-        )
-
-        pred = _predict_project(
-            db=db,
-            current_user_id=current_user_id,
-            project_id=project_id,
-            context=feature_context,
-            item_title=item_title,
-            user_id=user_id,
-            n=req.n,
-        )
-
-        results.append(
-            {
-                "domain_slug": domain_slug,
-                "project_id": project_id,
-                **pred,
-            }
-        )
-
-    return {"correlation_id": req.correlation_id, "results": results}
+    """Recommendations for several domains at once."""
+    return _answer_for_domains(background_tasks, db, current_user_id, req.domains, req, req.project_id_map)
 
 
 @app.post("/agent/v1/recommend")
@@ -2870,108 +1723,25 @@ def agent_single_recommend(
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    req_payload = req.model_dump()
-    cache_key = _cache_key(
-        "agent_single_recommend",
-        {"user_scope": int(current_user_id), "request": req_payload},
-    )
-    cached = _api_cache.get(cache_key)
-    if isinstance(cached, dict):
-        return cached
-
-    domains = [req.target_domain] if req.target_domain else _infer_domains_from_context(req.context)
-    if not domains:
-        raise HTTPException(
-            status_code=400,
-            detail="Could not infer domain from context. Provide target_domain or include domain-relevant attribute keys.",
-        )
-
-    project_id_map = _auto_pick_projects_for_domains(
-        db=db,
-        current_user_id=current_user_id,
-        domains=[str(d) for d in domains],
-    )
-    if not project_id_map:
-        candidates = db.query(models.RecommenderProject).filter(
-            models.RecommenderProject.status == models.ProjectStatus.READY,
-            or_(
-                models.RecommenderProject.owner_id == current_user_id,
-                models.RecommenderProject.owner_id.is_(None),
-                models.RecommenderProject.owner_id == 0,
-            ),
-        ).all()
-        sample = [{"id": int(p.id), "name": p.project_name, "model_type": p.model_type} for p in candidates[:10]]
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"No trained READY project found for inferred domain(s): {domains}. "
-                f"Ready projects in DB (sample): {sample}. "
-                f"Make sure you trained parameter-driven/hybrid projects with correct `target_column` mappings "
-                f"(e.g. logistics_carriers -> carrier_name, logistics_lanes -> lane_id, logistics_warehouses -> warehouse_id, "
-                f"supply_chain_suppliers -> supplier_name, supply_chain_materials -> material_id, supply_chain_skus -> sku_id)."
-            ),
-        )
-
-    results: List[Dict[str, Any]] = []
-    for domain_slug in domains:
-        domain_key = str(domain_slug)
-        if domain_key not in project_id_map:
-            continue
-        project_id = project_id_map[domain_key]
-        normalized_ctx = normalize_context_to_project_columns(
-            db=db,
-            current_user_id=current_user_id,
-            project_id=int(project_id),
-            context=req.context,
-        )
-
-        pred = _predict_project(
-            db=db,
-            current_user_id=current_user_id,
-            project_id=project_id,
-            context=normalized_ctx,
-            item_title=req.item_title,
-            user_id=req.user_id,
-            n=req.n,
-        )
-        results.append(
-            {
-                "domain_slug": domain_slug,
-                "project_id": project_id,
-                **pred,
-            }
-        )
-
-    _queue_recommendation_event(
-        background_tasks,
-        api_route="/agent/v1/recommend",
-        project_id=results[0]["project_id"] if results else None,
-        user_id=req.user_id,
-        recommendations=[r for block in results for r in block["recommendations"]],
-        metadata={"target_domain": req.target_domain, "correlation_id": req.correlation_id},
-    )
-
-    response_payload = {"correlation_id": req.correlation_id, "results": results}
-    _api_cache.set(cache_key, response_payload)
-    return response_payload
+    """Recommendations for one domain. The best trained project is picked, so callers need no project id."""
+    domains = [req.target_domain] if req.target_domain else []
+    return _answer_for_domains(background_tasks, db, current_user_id, domains, req)
 
 
 @app.get("/agent/v1/presets")
 def agent_list_presets():
     """List bundled agent datasets (CSV files under backend/agent_datasets/)."""
+    files = {domain: {"content_csv": f"{domain}_content.csv", "interaction_csv": f"{domain}_interactions.csv"} for domain in AGENT_PRESETS}
     return {
         "presets": [
             {
-                "preset": preset_id,
-                "domain_slug": cfg["domain_slug"],
-                "description": cfg["description"],
-                "content_csv": cfg["content_csv"],
-                "interaction_csv": cfg["interaction_csv"],
-                "available": all(
-                    os.path.isfile(os.path.join(AGENT_DATASETS_DIR, cfg[key])) for key in ("content_csv", "interaction_csv")
-                ),
+                "preset": domain,
+                "domain_slug": domain,
+                "description": preset["description"],
+                **files[domain],
+                "available": all(os.path.isfile(os.path.join(AGENT_DATASETS_DIR, name)) for name in files[domain].values()),
             }
-            for preset_id, cfg in AGENT_PRESETS.items()
+            for domain, preset in AGENT_PRESETS.items()
         ]
     }
 
@@ -2982,48 +1752,13 @@ def agent_context_options_by_domain(
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    """
-    Context sliders / categorical values for the auto-selected READY project for this domain
-    (same payload as /project/{id}/context-options, plus project_id).
-    """
-    cache_key = _cache_key(
-        "agent_context_options",
-        {"domain_slug": str(domain_slug), "user_id": int(current_user_id)},
-    )
-    cached = _api_cache.get(cache_key)
-    if isinstance(cached, dict):
-        return schemas.AgentContextOptionsResponse(**cached)
-
-    picked = _auto_pick_projects_for_domains(
-        db=db,
-        current_user_id=current_user_id,
-        domains=[str(domain_slug)],
-    )
-    pid = picked.get(str(domain_slug))
-    if not pid:
-        raise HTTPException(
-            status_code=404,
-            detail=(
-                f"No READY trained model for domain '{domain_slug}'. "
-                "Train with POST /agent/v1/train-preset or upload via /agent/v1/train-upload."
-            ),
-        )
-    inner = get_project_context_options(project_id=int(pid), current_user_id=current_user_id, db=db)
-    payload = {
-        "project_id": int(pid),
-        "domain_slug": str(domain_slug),
-        "target_column": inner.target_column,
-        "feature_columns": [fc.model_dump() for fc in (inner.feature_columns or [])],
-        "target_values": inner.target_values,
-    }
-    _api_cache.set(cache_key, payload)
-    return schemas.AgentContextOptionsResponse(
-        project_id=int(pid),
-        domain_slug=str(domain_slug),
-        target_column=inner.target_column,
-        feature_columns=inner.feature_columns,
-        target_values=inner.target_values,
-    )
+    """The same as /project/{id}/context-options, for the project that answers for this domain."""
+    picked = _pick_projects_for_domains(db=db, current_user_id=current_user_id, domains=[domain_slug])
+    if domain_slug not in picked:
+        raise HTTPException(status_code=404, detail=f"There is no trained model yet for: {domain_slug}.")
+    project_id = picked[domain_slug]
+    options = get_project_context_options(project_id=project_id, current_user_id=current_user_id, db=db)
+    return schemas.AgentContextOptionsResponse(project_id=project_id, domain_slug=domain_slug, **options.model_dump())
 
 
 LOGISTICS_DOMAINS = ("logistics_carriers", "logistics_lanes", "logistics_warehouses")
@@ -3033,14 +1768,14 @@ def _timestamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
 
-def _get_preset(domain_slug: str) -> Dict[str, Any]:
-    cfg = AGENT_PRESETS.get(domain_slug)
-    if not cfg:
+def _get_preset(domain_slug: str) -> Dict[str, str]:
+    preset = AGENT_PRESETS.get(domain_slug)
+    if not preset:
         raise HTTPException(
             status_code=400,
             detail=f"Unknown domain: {domain_slug}. Use one of: {', '.join(AGENT_PRESETS)}.",
         )
-    return cfg
+    return preset
 
 
 def _bundled_csv(filename: str) -> UploadFile:
@@ -3059,11 +1794,16 @@ async def _train_domain(
     db: Session,
     domain_slug: str,
     project_name: str,
-    content_file: UploadFile,
+    content_file: Optional[UploadFile] = None,
     interaction_file: Optional[UploadFile] = None,
 ) -> models.RecommenderProject:
-    """Train a domain model with the preset's column mapping: hybrid with interactions, else parameter-driven."""
-    cfg = _get_preset(domain_slug)
+    """
+    Train a domain model: hybrid with ratings, else parameter-driven. Without files it uses the bundled ones.
+    Every column besides the ids and the recommended one becomes a filter.
+    """
+    target = _get_preset(domain_slug)["target"]
+    if not content_file:
+        content_file, interaction_file = (_bundled_csv(f"{domain_slug}_{kind}.csv") for kind in ("content", "interactions"))
     return await _create_project_from_uploads(
         background_tasks=background_tasks,
         current_user_id=current_user_id,
@@ -3071,9 +1811,9 @@ async def _train_domain(
         project_name=project_name,
         model_type=models.ModelType.HYBRID if interaction_file else models.ModelType.PARAMETER_DRIVEN,
         content_file=content_file,
-        content_schema_json=json.dumps(cfg["content_schema"]),
+        content_schema_json=json.dumps({"item_id": "item_id", "item_title": target, "target_column": target}),
         interaction_file=interaction_file,
-        interaction_schema_json=json.dumps(cfg["interaction_schema"]),
+        interaction_schema_json=json.dumps({"user_id": "user_id", "item_id": "item_id", "rating": "rating"}),
     )
 
 
@@ -3086,15 +1826,12 @@ async def agent_train_preset(
     db: Session = Depends(database.get_db),
 ):
     """Train a hybrid model for one domain from the bundled CSVs in backend/agent_datasets/."""
-    cfg = _get_preset(preset)
     return await _train_domain(
         background_tasks=background_tasks,
         current_user_id=current_user_id,
         db=db,
         domain_slug=preset,
         project_name=project_name.strip() or f"{preset}_{_timestamp()}",
-        content_file=_bundled_csv(cfg["content_csv"]),
-        interaction_file=_bundled_csv(cfg["interaction_csv"]),
     )
 
 
@@ -3107,7 +1844,7 @@ async def agent_train_upload(
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    """Train one domain from an uploaded content CSV whose columns match the bundled dataset."""
+    """Train one domain from an uploaded content CSV that has the bundled dataset's id and target columns."""
     return await _train_domain(
         background_tasks=background_tasks,
         current_user_id=current_user_id,
@@ -3129,15 +1866,12 @@ async def agent_train_logistics_all(
     ts = _timestamp()
     created: List[Dict[str, Any]] = []
     for domain_slug in LOGISTICS_DOMAINS:
-        cfg = _get_preset(domain_slug)
         db_project = await _train_domain(
             background_tasks=background_tasks,
             current_user_id=current_user_id,
             db=db,
             domain_slug=domain_slug,
             project_name=f"{project_name_prefix}_{domain_slug}_{ts}",
-            content_file=_bundled_csv(cfg["content_csv"]),
-            interaction_file=_bundled_csv(cfg["interaction_csv"]),
         )
         created.append({"id": db_project.id, "domain_slug": domain_slug, "status": db_project.status})
     return {"created": created, "bundle": "logistics_all"}
@@ -3157,8 +1891,8 @@ async def agent_train_logistics_upload(
     db: Session = Depends(database.get_db),
 ):
     """
-    Train all 3 logistics hybrid recommenders from user-uploaded CSVs.
-    Column names must match the bundled datasets.
+    Train all 3 logistics hybrid recommenders from user-uploaded CSVs. They need the bundled datasets'
+    id, target and rating columns; every other column becomes a filter.
     """
     ts = _timestamp()
     uploads = (

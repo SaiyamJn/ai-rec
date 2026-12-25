@@ -90,10 +90,15 @@ function ParameterDriven() {
   );
 }
 
-/** A small object for each model type, about 2 units wide and centred. */
-export const MODEL_SHAPES = {
-  content: Content,
-  collaborative: Collaborative,
-  hybrid: Hybrid,
-  parameter_driven: ParameterDriven,
-};
+const SHAPES = { content: Content, collaborative: Collaborative, hybrid: Hybrid, parameter_driven: ParameterDriven };
+
+/** The object for a model type, about 2 units wide and centred. It bounces while the model trains. */
+export function Model({ type, training = false }) {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const Shape = SHAPES[type];
+  useFrame(({ clock }) => {
+    ref.current.position.y = training && !reduced ? Math.abs(Math.sin(clock.elapsedTime * 3)) * 0.4 : 0;
+  });
+  return <group ref={ref}>{Shape && <Shape />}</group>;
+}

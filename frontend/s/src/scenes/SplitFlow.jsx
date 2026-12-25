@@ -6,7 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
 import { MathUtils, Object3D } from "three";
 import { C } from "./palette";
-import { Label } from "./parts";
+import { Ground, Label } from "./parts";
 import Rig from "./Rig";
 import Scene from "./Scene";
 
@@ -14,6 +14,7 @@ const COUNT = 60;
 const COLORS = [C.rose500, C.cyan500, C.amber500, C.rose900];
 const START_X = -3.6;
 const END_X = 3.4;
+const FLOOR = -0.6;
 
 function Users({ z: lane, color, from, to, moving }) {
   const ref = useRef(null);
@@ -53,32 +54,43 @@ export default function SplitFlow({ variants, moving, className }) {
     return {
       ...variant,
       color: COLORS[i % COLORS.length],
+      height: 0.3 + (variant.weight / total) * 1.6,
       z: (i - (variants.length - 1) / 2) * 2.4,
       from: Math.round((before / total) * COUNT),
       to: Math.round(((before + variant.weight) / total) * COUNT),
     };
   });
   return (
-    <Scene label="Users split between the variants" fit={[11.6, 5]} from={[0, 0.7, 1]} className={className}>
+    <Scene label="Users split between the variants" fit={[10.6, 5]} from={[0, 0.7, 1]} className={className}>
       <Rig sway={0.12} speed={0.12} tilt={0}>
-        {lanes.map((lane) => (
-          <group key={lane.id}>
-            <RoundedBox args={[1, 0.3 + (lane.weight / total) * 1.6, 1.3]} radius={0.1} position={[4, 0, lane.z]}>
-              <meshStandardMaterial color={lane.color} roughness={0.4} />
-            </RoundedBox>
-            <Label
-              position={[4, 0.7 + (lane.weight / total) * 0.8, lane.z]}
-              text={`${lane.label}: ${Math.round((lane.weight / total) * 100)}%`}
-            />
-            {lane.to > lane.from && (
-              <Users key={lane.to - lane.from} z={lane.z} color={lane.color} from={lane.from} to={lane.to} moving={moving} />
-            )}
-          </group>
-        ))}
-        <RoundedBox args={[0.7, 0.7, 1.4]} radius={0.12} position={[-4, 0, 0]}>
-          <meshStandardMaterial color={C.ink} roughness={0.4} />
-        </RoundedBox>
-        <Label position={[-4, 0.8, 0]} text="Users" />
+        <Ground y={FLOOR} />
+        <group position={[0, FLOOR, 0]}>
+          {lanes.map((lane) => (
+            <group key={lane.id}>
+              <RoundedBox args={[1, lane.height, 1.3]} radius={0.1} position={[4, lane.height / 2, lane.z]}>
+                <meshStandardMaterial color={lane.color} roughness={0.4} />
+              </RoundedBox>
+              <Label
+                position={[4, lane.height + 0.45, lane.z]}
+                text={`${lane.label}: ${Math.round((lane.weight / total) * 100)}%`}
+              />
+              {lane.to > lane.from && (
+                <Users
+                  key={lane.to - lane.from}
+                  z={lane.z}
+                  color={lane.color}
+                  from={lane.from}
+                  to={lane.to}
+                  moving={moving}
+                />
+              )}
+            </group>
+          ))}
+          <RoundedBox args={[0.7, 0.8, 1.4]} radius={0.12} position={[-4, 0.4, 0]}>
+            <meshStandardMaterial color={C.ink} roughness={0.4} />
+          </RoundedBox>
+          <Label position={[-4, 1.25, 0]} text="Users" />
+        </group>
       </Rig>
     </Scene>
   );

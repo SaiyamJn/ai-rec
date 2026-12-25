@@ -4,10 +4,11 @@ import cors from "cors";
 import { rateLimit } from "express-rate-limit";
 import { initDb } from "./db/index.js";
 import { connectProducer, disconnectProducer } from "./kafka/producer.js";
-import { requireApiKey } from "./middlewares/apiKey.js";
+import { requireApiKey, requireInternalKey, requireUser } from "./middlewares/auth.js";
 import appRoutes from "./routes/apps.js";
 import eventRoutes from "./routes/events/index.js";
 import modelRoutes from "./routes/models.js";
+import notifyRoutes from "./routes/notify.js";
 import recommendRoutes from "./routes/recommend.js";
 import webhookRoutes from "./routes/webhooks.js";
 
@@ -65,13 +66,28 @@ const dashboardLimit = parseInt(process.env.RATE_LIMIT_DASHBOARD || "120", 10);
 const trafficLimit = parseInt(process.env.RATE_LIMIT_TRAFFIC || "1000", 10);
 
 app.use("/api/webhooks", limiter(dashboardLimit), webhookRoutes);
-app.use("/api/apps", limiter(dashboardLimit), appRoutes);
+app.use("/api/apps", limiter(dashboardLimit), requireUser, appRoutes);
+app.use("/api/notify", requireInternalKey, notifyRoutes);
 app.use("/api/models", limiter(trafficLimit), requireApiKey, modelRoutes);
 app.use("/api/recommend", limiter(trafficLimit), requireApiKey, recommendRoutes);
 app.use("/api/events", limiter(trafficLimit), requireApiKey, eventRoutes);
 
+/** Lets a customer's server check its API key. */
+app.get("/api/me", limiter(trafficLimit), requireApiKey, (req, res) => {
+  const { app_name, webhook_url } = req.registeredApp;
+  res.json({ app_name, webhook_url });
+});
+
 app.get("/", (req, res) => res.send("Webhook service running 🚀"));
 app.get("/health", (req, res) => res.json({ ok: true, service: "webhooks" }));
+
+// Errors the routes do not handle themselves, including request bodies that are not JSON.
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  const status = err.status || 500;
+  if (status >= 500) console.error(`${req.method} ${req.originalUrl} failed:`, err);
+  res.status(status).json({ error: status < 500 ? err.message : "Something went wrong on our side." });
+});
 
 // Keep server reference so process stays alive; start after DB is ready
 let server;

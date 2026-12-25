@@ -1,4 +1,5 @@
 node_modules
+.airec-key
 .next
 .env
 .env.*

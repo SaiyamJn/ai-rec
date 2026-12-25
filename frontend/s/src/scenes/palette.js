@@ -15,4 +15,7 @@ export const C = {
   amber500: "#f59e0b",
 };
 
+/** One colour per group of results, dark enough for text. */
+export const GROUP_COLORS = [C.rose700, C.cyan700, C.ink, C.rose900];
+
 export const CLUSTER_COLORS = [C.rose500, C.cyan500, C.rose900, C.cyan900, C.rose300, C.ink];

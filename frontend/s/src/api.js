@@ -33,19 +33,21 @@ async function request(url, { method = "GET", json, form, headers } = {}) {
   return data;
 }
 
+function signedIn() {
+  const token = localStorage.getItem("token");
+  return token ? { Authorization: `Bearer ${token}` } : undefined;
+}
+
 /** Call the ML backend as the signed-in user. */
 export async function backend(path, options) {
-  const token = localStorage.getItem("token");
   try {
-    return await request(`${API_BACKEND}${path}`, {
-      ...options,
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-    });
+    return await request(`${API_BACKEND}${path}`, { ...options, headers: signedIn() });
   } catch (error) {
     if (error.status === 401) window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     throw error;
   }
 }
 
-export const webhooks = (path, options) => request(`${API_WEBHOOK}/api${path}`, options);
+/** Call the webhooks service as the signed-in user. */
+export const webhooks = (path, options) => request(`${API_WEBHOOK}/api${path}`, { ...options, headers: signedIn() });
 export const auth = (path, options) => request(`${API_AUTH}/auth${path}`, options);

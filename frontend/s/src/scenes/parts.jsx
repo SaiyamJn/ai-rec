@@ -8,8 +8,12 @@ import { MathUtils, Vector3 } from "three";
 import { C } from "./palette";
 
 const LABEL =
-  "absolute left-0 top-0 max-w-[220px] truncate pointer-events-none select-none rounded-full px-2.5 py-1 font-third text-xs font-bold shadow-sm";
-const LABEL_LOOK = { plain: "bg-white/90 text-slate-800", strong: "bg-neutral-900 text-white" };
+  "absolute left-0 top-0 max-w-[220px] truncate pointer-events-none select-none rounded-full font-third text-xs font-bold";
+const LABEL_LOOK = {
+  plain: "px-2.5 py-1 shadow-sm bg-white/90 text-slate-800",
+  strong: "px-2.5 py-1 shadow-sm z-10 bg-neutral-900 text-white",
+  quiet: "px-1 text-slate-600",
+};
 
 /** Boxes taken by labels in the current frame, per canvas, so that later labels can move out of the way. */
 const taken = new WeakMap();
@@ -18,7 +22,7 @@ function placeLabel(box, frame, { x, y, width, height }) {
   let state = taken.get(box);
   if (state?.frame !== frame) taken.set(box, (state = { frame, rects: [] }));
   const left = MathUtils.clamp(x - width / 2, 4, Math.max(box.clientWidth - width - 4, 4));
-  let top = y - height / 2;
+  let top = Math.max(y - height / 2, 4);
   for (let tries = 0; tries < 6; tries++) {
     const hit = state.rects.find(
       (r) => left < r.left + r.width && left + width > r.left && top < r.top + r.height && top + height > r.top,
@@ -31,7 +35,8 @@ function placeLabel(box, frame, { x, y, width, height }) {
 }
 
 /** Text pinned to a point in the scene. It stays inside the canvas and clear of other labels. */
-export function Label({ position, text, strong = false }) {
+export function Label({ position, text, strong = false, quiet = false, color = "" }) {
+  const look = strong ? "strong" : quiet ? "quiet" : "plain";
   const anchorRef = useRef(null);
   const label = useRef({ element: null, width: 0, height: 0 });
   const box = useThree((state) => state.gl.domElement.parentElement);
@@ -48,10 +53,11 @@ export function Label({ position, text, strong = false }) {
   useLayoutEffect(() => {
     const { element } = label.current;
     element.textContent = text;
-    element.className = `${LABEL} ${strong ? `z-10 ${LABEL_LOOK.strong}` : LABEL_LOOK.plain}`;
+    element.className = `${LABEL} ${LABEL_LOOK[look]}`;
+    element.style.color = color;
     label.current.width = element.offsetWidth;
     label.current.height = element.offsetHeight;
-  }, [box, text, strong]);
+  }, [box, text, look, color]);
 
   useFrame(({ camera, size, gl }) => {
     const { element, width, height } = label.current;
@@ -136,6 +142,14 @@ export function usePick(onPick) {
 export const HitBox = ({ args, position }) => (
   <mesh visible={false} position={position}>
     <boxGeometry args={args} />
+  </mesh>
+);
+
+/** An unseen floor that shows only the shadows on it. */
+export const Ground = ({ y = 0 }) => (
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow>
+    <planeGeometry args={[60, 60]} />
+    <shadowMaterial opacity={0.14} />
   </mesh>
 );
 

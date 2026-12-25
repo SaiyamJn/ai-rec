@@ -1,228 +1,391 @@
 """
-Parameter-driven recommender: dataset-agnostic backend-as-a-service.
+Parameter-driven recommender: ranks the values of one column of any table by what the caller asks for.
 
-Works with any tabular dataset (CSV). The user specifies:
-  - target_column: which column to recommend (e.g. category, brand, product_id)
-  - feature_cols: which columns to use for similarity (any mix of numeric/categorical)
+What can be asked for, per column:
+    "air"                   the column holds this value
+    ["Delhi", "Mumbai"]     any of these; a column that lists several values must hold all of them
+    12.5                    as close to this number as possible
+    {"min": 2, "max": 5}    inside this range (either end can be left out)
 
-At inference, the client sends a context (key-value pairs for some or all features)
-and receives top recommended values for the target column. No domain assumptions.
+Rows that fit equally well are ranked by quality: what users rated them, and columns whose name says
+which direction is better (cost, transit time, reliability...). The hybrid model is this recommender
+trained on a table that also has ratings.
 """
-import pandas as pd
+from typing import Any, Dict, List, Optional, Tuple
+
 import numpy as np
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
+import pandas as pd
+from scipy.sparse import csr_matrix, issparse
 from sklearn.compose import ColumnTransformer
-from sklearn.metrics.pairwise import cosine_similarity
-from scipy.sparse import issparse, csr_matrix
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.linear_model import Ridge
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from columns import column_kind, concept_of, is_blank, is_comparable, options, split_values, to_numbers
+
+# Columns the hybrid model adds to the table.
+MEAN_RATING = "mean_rating"
+RATING_COUNT = "rating_count"
+EXPECTED_RATING = "expected_rating"
+
+# How many ratings of its own an item needs before they outweigh what similar items get.
+RATINGS_TO_TRUST = 3
+
+# Weight of each part of the score that is not a hard requirement.
+SIMILARITY_WEIGHT, PREFERENCE_WEIGHT, QUALITY_WEIGHT = 4.0, 2.5, 1.0
+
+NEARBY = 0.25  # numbers this close, in standard deviations, count as "what was asked for"
+ROWS_PER_TARGET = 3  # a target value that covers many rows is judged by its best ones
+MAX_FACTS = 6
+
+Fit = Tuple[np.ndarray, np.ndarray]  # per row: how well it meets a requirement (0 to 1), and whether it fully does
+
+
+def _plain(value):
+    """A value that can be sent as JSON, with numbers rounded for reading."""
+    if isinstance(value, (bool, np.bool_)):
+        return str(bool(value))
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    if isinstance(value, (float, np.floating)):
+        return round(float(value), 2) if abs(value) >= 1 else float(f"{value:.3g}")
+    return str(value).strip()
+
+
+def _limits(value: Dict[str, Any]) -> Optional[Tuple[float, float]]:
+    """The ends of a {"min", "max"} range, where one that is left out is open. None when it is not such a range."""
+    ends = {"min": -np.inf, "max": np.inf}
+    try:
+        ends.update({end: float(limit) for end, limit in value.items() if not is_blank(limit)})
+    except (TypeError, ValueError):
+        return None
+    return (ends["min"], ends["max"]) if len(ends) == 2 else None
 
 
 class ParameterDrivenRecommender:
-    """
-    Recommends values of a target column based on similarity over user-chosen
-    feature columns. Domain-agnostic: works with any uploaded tabular dataset.
-    """
-
-    # Placeholder for categorical columns not in user context → encoder gives zeros (neutral)
-    _UNSPECIFIED = "\u0000__UNSPECIFIED__"
-
     def __init__(self):
-        self.df = None
-        self.target_col = None
-        self.feature_cols = None
-        self.column_transformer = None
-        self.feature_matrix_ = None
-        self._numeric_cols = []
-        self._categorical_cols = []
-        self._numeric_means = {}  # neutral value for unspecified numeric columns
+        self.df: Optional[pd.DataFrame] = None
+        self.target_col: Optional[str] = None
+        self.kinds: Dict[str, str] = {}  # feature column -> "number", "choice" or "list"
+        self.comparable: List[str] = []  # the features worth asking for or comparing rows by
+        self.rating_range: Optional[List[float]] = None  # lowest and highest rating a user gave
+        self.feature_matrix_ = None  # encoded rows, for the vector index
+        self._cache: Dict[Any, Any] = {}
+
+    @property
+    def feature_cols(self) -> List[str]:
+        return list(self.kinds)
+
+    # --- Training ---
 
     def fit(self, df: pd.DataFrame, schema_map: dict):
         """
-        Builds the feature encoding and similarity model.
-
-        Args:
-            df: Any tabular dataset (user-uploaded CSV).
-            schema_map: Must have 'target_column' (what to recommend) and
-                        'feature_cols' (list of columns for similarity).
+        `schema_map` needs 'target_column'; 'feature_cols' defaults to every other column. Give 'rating_range',
+        the lowest and highest rating a user gave, when the table has the MEAN_RATING and RATING_COUNT columns.
         """
-        self.df = df.copy()
         self.target_col = schema_map.get("target_column")
         if not self.target_col or self.target_col not in df.columns:
             raise ValueError(
                 f"Schema must have 'target_column' present in the dataset. "
                 f"Got: {self.target_col!r}, columns: {list(df.columns)}"
             )
-        self.feature_cols = [
-            c
-            for c in schema_map.get("feature_cols", [])
-            if c and str(c).strip() and c in df.columns
+        self.df = df[~df[self.target_col].map(is_blank)].reset_index(drop=True)
+        if self.df.empty:
+            raise ValueError(f"The column {self.target_col!r} is empty, so there is nothing to recommend.")
+        self.rating_range = schema_map.get("rating_range")
+        added = (MEAN_RATING, RATING_COUNT) if self.rating_range else ()
+        chosen = [c for c in schema_map.get("feature_cols") or [] if c in df.columns and c not in added]
+        features = chosen or [c for c in df.columns if c != self.target_col and c not in added]
+        if not features:
+            raise ValueError("At least one column besides the target is needed.")
+
+        self.kinds = {c: column_kind(self.df[c]) for c in features}
+        self.comparable = [c for c in features if is_comparable(self.df[c], self.kinds[c])] or features
+        self.feature_matrix_ = self._encode(self.comparable)
+        if self.rating_range:
+            self._learn_ratings()
+            self.kinds[MEAN_RATING] = "number"
+
+    def _encode(self, features: List[str]):
+        """The rows as numbers. Sparse: 100k rows with 11k categories would need 8.5 GB as a dense matrix."""
+        table = pd.DataFrame(index=self.df.index)
+        for c in features:
+            if self.kinds[c] == "number":
+                numbers = pd.Series(self._numbers(c))
+                table[c] = numbers.fillna(numbers.median()).fillna(0)
+            else:
+                table[c] = self.df[c].fillna("").astype(str)
+        of_kind = {kind: [c for c in features if self.kinds[c] == kind] for kind in ("number", "choice", "list")}
+        encoded = ColumnTransformer([
+            ("number", StandardScaler(), of_kind["number"]),
+            ("choice", OneHotEncoder(min_frequency=2, handle_unknown="ignore"), of_kind["choice"]),
+            *((f"list {c}", CountVectorizer(analyzer=split_values), c) for c in of_kind["list"]),
+        ]).fit_transform(table)
+        return csr_matrix(encoded, dtype=np.float64) if issparse(encoded) else np.nan_to_num(encoded)
+
+    def _learn_ratings(self):
+        """
+        Expected rating of every row: its own ratings, pulled towards what rows like it get.
+        That way one lucky 5 does not beat forty ratings of 4.8, and unrated rows get a fair chance.
+        """
+        count = self.df[RATING_COUNT].to_numpy(dtype=float)
+        mean = self.df[MEAN_RATING].to_numpy(dtype=float)
+        rated = count > 0
+        prior = np.full(len(self.df), np.mean(self.rating_range))
+        if rated.any():
+            usual = Ridge(alpha=5.0).fit(self.feature_matrix_[rated], mean[rated], sample_weight=count[rated])
+            prior = np.clip(usual.predict(self.feature_matrix_), *self.rating_range)
+        own = np.where(rated, mean, 0.0)
+        self.df[EXPECTED_RATING] = (prior * RATINGS_TO_TRUST + own * count) / (RATINGS_TO_TRUST + count)
+
+    # --- What can be asked for ---
+
+    @property
+    def askable(self) -> List[str]:
+        """The columns worth offering as requirements."""
+        return [*self.comparable, *([MEAN_RATING] if self.rating_range else [])]
+
+    def target_values(self) -> List[str]:
+        """Everything that can be recommended."""
+        return self._remember("target values", lambda: options(self.df[self.target_col], "choice"))
+
+    def choices(self, column: str) -> List[str]:
+        """The values a column that is not a number offers."""
+        return self._remember(("choices", column), lambda: options(self.df[column], self.kinds[column]))
+
+    def span(self, column: str) -> Optional[Tuple[float, float]]:
+        """The lowest and highest value of a numeric column, or None when it is empty."""
+        numbers = self._numbers(column)
+        return None if np.isnan(numbers).all() else (float(np.nanmin(numbers)), float(np.nanmax(numbers)))
+
+    def fits(self, wanted: Optional[Dict[str, Any]] = None) -> np.ndarray:
+        """Whether each row meets every requirement."""
+        return self._meet(self._known(wanted))[1]
+
+    def numbers_where(self, column: str, wanted: Optional[Dict[str, Any]] = None) -> np.ndarray:
+        """The values of a numeric column in the rows that meet every requirement."""
+        numbers = self._numbers(column)
+        return numbers[self.fits(wanted) & ~np.isnan(numbers)]
+
+    # --- Recommending ---
+
+    def recommend(
+        self,
+        wanted: Optional[Dict[str, Any]] = None,
+        n: int = 10,
+        *,
+        like: Optional[str] = None,
+        prefer: Optional[Dict[str, str]] = None,
+        worst: bool = False,
+    ) -> List[Dict[str, Any]]:
+        """
+        The n best target values as {"value", "score", "matches_all", "facts"}, best first.
+
+        wanted:  requirements per column, see the top of this file
+        like:    a target value; rows similar to its row score higher, and it is left out itself
+        prefer:  {column: "low" or "high"} for numbers that are better the lower or higher they are
+        worst:   put the lowest quality first
+
+        The score runs from 0 to 1. A row that misses a requirement always scores below the rows that meet
+        every one of them; within that, similarity, preferences and quality decide. Closeness to a number is
+        a matter of degree, so it never counts as missed. Rows that meet none of the requirements are left
+        out. When nothing is asked for there is nothing to match: the score is None, and quality decides, or
+        else how common a value is.
+        """
+        wanted = self._known(wanted)
+        prefer = {c: end for c, end in self._known(prefer).items() if self.kinds[c] == "number"}
+        targets = self._remember("targets", lambda: self.df[self.target_col].astype(str).str.strip())
+        usable = np.ones(len(self.df), dtype=bool)
+        likeness: Dict[str, Fit] = {}
+        if like is not None:
+            same = (targets.str.lower() == str(like).strip().lower()).to_numpy()
+            if not same.any():
+                raise ValueError(f"There is no “{like}” to compare with.")
+            seed = self.df.iloc[int(np.flatnonzero(same)[0])]
+            likeness = {c: self._fit(c, seed[c]) for c in self.comparable if not is_blank(seed[c])}
+            usable = ~same
+
+        fits, meets_all, met = self._meet(wanted)
+        fit = np.mean(fits, axis=0) if fits else np.ones(len(self.df))
+        usable &= fit > 0
+        if not usable.any():
+            return []
+        peers = self._peers(fit, usable, n)
+
+        parts = []
+        if likeness:
+            parts.append((SIMILARITY_WEIGHT, np.mean([f for f, _ in likeness.values()], axis=0)))
+        if prefer:
+            parts.append((PREFERENCE_WEIGHT, np.mean([self._standing(c, v, peers) for c, v in prefer.items()], axis=0)))
+        quality = self._quality(peers)
+        if quality is not None:
+            parts.append((QUALITY_WEIGHT, 1 - quality if worst else quality))
+
+        score = fit
+        if parts:
+            extra = sum(w * values for w, values in parts) / sum(w for w, _ in parts)
+            # At most 1/len(fits), or a row that misses two requirements could overtake one that misses one.
+            room = min(0.6 if likeness else 0.35, 1 / len(fits)) if fits else 1.0
+            score = fit * (1 - room + room * extra)
+        full, partial = usable & meets_all, usable & ~meets_all
+        if full.any() and partial.any():  # nearly meeting a requirement is still missing it
+            score = np.where(partial, score * min(1, 0.99 * score[full].min() / score[partial].max()), score)
+
+        rows = pd.DataFrame({
+            "target": targets.to_numpy(), "score": score.round(4), "row": np.arange(len(self.df)), "meets_all": meets_all,
+        })[usable]
+        rows["common"] = rows.groupby("target")["meets_all"].transform("sum")  # breaks ties
+        best = rows.sort_values("score", ascending=False, kind="stable").groupby("target", sort=False).head(ROWS_PER_TARGET)
+        # Rows that miss something must not pull down a target that has rows without a miss.
+        best = best[best["meets_all"] == best.groupby("target")["meets_all"].transform("first")]
+        ranked = best.groupby("target", sort=False).agg(score=("score", "mean"), row=("row", "first"), common=("common", "first"))
+        ranked = ranked.sort_values(["score", "common"], ascending=False, kind="stable").head(max(1, int(n)))
+        return [
+            {
+                "value": found.Index,
+                "score": round(float(found.score), 4) if fits or likeness or prefer else None,
+                "matches_all": bool(meets_all[found.row]),
+                "facts": self._facts(found.row, wanted, met, prefer, likeness),
+            }
+            for found in ranked.itertuples()
         ]
-        # If no features specified, use all columns except target (works for any dataset)
-        if not self.feature_cols:
-            self.feature_cols = [c for c in df.columns if c != self.target_col]
-        if not self.feature_cols:
-            raise ValueError(
-                "At least one feature column is needed (target column is the only column in the dataset)."
-            )
 
-        # Normalize: coerce non-numeric columns to string (handles mixed types, dates, etc.)
-        for col in self.feature_cols:
-            if col not in self.df.columns:
-                continue
-            if not pd.api.types.is_numeric_dtype(self.df[col]):
-                self.df[col] = self.df[col].astype(str).fillna("")
-
-        # Identify numeric vs categorical (after normalization)
-        for col in self.feature_cols:
-            if col not in self.df.columns:
-                continue
-            if pd.api.types.is_numeric_dtype(self.df[col]):
-                self._numeric_cols.append(col)
-            else:
-                self._categorical_cols.append(col)
-
-        # Build transformer: scale numeric, one-hot encode categorical
-        transformers = []
-        if self._numeric_cols:
-            transformers.append(
-                ("num", StandardScaler(), self._numeric_cols)
-            )
-        if self._categorical_cols:
-            transformers.append(
-                (
-                    "cat",
-                    OneHotEncoder(handle_unknown="ignore", sparse_output=True),
-                    self._categorical_cols,
-                )
-            )
-        if not transformers:
-            raise ValueError("No valid feature columns to encode.")
-
-        self.column_transformer = ColumnTransformer(
-            transformers,
-            remainder="drop",
-            verbose=0,
-        )
-        # Fill NaN for numeric cols so StandardScaler doesn't fail; categorical already filled
-        fit_df = self.df[self.feature_cols].copy()
-        for col in self._numeric_cols:
-            if col in fit_df.columns:
-                fit_df[col] = pd.to_numeric(fit_df[col], errors="coerce").fillna(0)
-        for col in self._categorical_cols:
-            if col in fit_df.columns:
-                fit_df[col] = fit_df[col].astype(str).fillna("")
-        self.feature_matrix_ = self.column_transformer.fit_transform(fit_df)
-        # Keep sparse matrix to avoid huge memory use (e.g. 100k x 11k one-hot -> 8.5GB dense).
-        if issparse(self.feature_matrix_):
-            self.feature_matrix_ = csr_matrix(self.feature_matrix_, dtype=np.float64)
-        else:
-            self.feature_matrix_ = np.asarray(self.feature_matrix_, dtype=np.float32)
-            self.feature_matrix_ = np.nan_to_num(self.feature_matrix_, nan=0.0, posinf=0.0, neginf=0.0)
-        # Store column means so we can use them as neutral values when user doesn't specify a column
-        for col in self._numeric_cols:
-            if col in fit_df.columns:
-                self._numeric_means[col] = float(fit_df[col].mean())
-
-    def _most_frequent_targets(self, n: int):
-        """Return top-n most frequent valid target values. Used as fallback when similarity path fails or returns empty."""
-        if self.df is None or self.target_col not in self.df.columns:
-            return []
-        targets = (
-            self.df[self.target_col]
-            .dropna()
-            .astype(str)
-            .str.strip()
-        )
-        targets = targets[targets != ""]
-        targets = targets[~targets.str.lower().isin(("nan", "none", "null"))]
-        if targets.empty:
-            return []
-        counts = targets.value_counts().head(max(1, n))
-        max_count = float(counts.max()) if len(counts) else 1.0
-        out = []
-        for k, v in counts.items():
-            out.append({"value": str(k), "score": round(float(v / max_count), 4)})
-        return out
-
-    def recommend(self, context: dict, n: int = 10):
+    def _meet(self, wanted: Dict[str, Any]) -> Tuple[List[np.ndarray], np.ndarray, Dict[str, np.ndarray]]:
         """
-        Get top-n recommended values for the target column given a context, ranked by similarity.
-        Always returns at least something: falls back to most-frequent targets if similarity path fails or is empty.
+        How well each row meets each requirement, whether it meets them all, and which ones it meets.
+        A plain number is a matter of degree, so it is left out of the last two.
         """
-        if self.feature_matrix_ is None or self.df is None:
-            return self._most_frequent_targets(n)
+        fits = {column: self._fit(column, value) for column, value in wanted.items()}
+        met = {c: fits[c][1] for c, value in wanted.items() if self.kinds[c] != "number" or isinstance(value, dict)}
+        meets_all = np.all(list(met.values()), axis=0) if met else np.ones(len(self.df), dtype=bool)
+        return [fit for fit, _ in fits.values()], meets_all, met
 
-        # Normalize context keys to match feature_cols (case-insensitive, strip)
-        context_clean = {}
-        for k, v in (context or {}).items():
-            if v is None or (isinstance(v, str) and not v.strip()):
-                continue
-            k_clean = str(k).strip()
-            for fc in self.feature_cols:
-                if fc.strip().lower() == k_clean.lower():
-                    context_clean[fc] = v
-                    break
+    def _known(self, asked: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        """The part of a request this table has columns for, whatever case they were typed in."""
+        names = {c.strip().lower(): c for c in self.kinds}
+        found = {names.get(str(k).strip().lower()): v for k, v in (asked or {}).items()}
+        return {k: v for k, v in found.items() if k is not None and v not in ([], {}) and not is_blank(v)}
 
-        use_cols = [c for c in self.feature_cols if c in context_clean]
-        if not use_cols:
-            return self._most_frequent_targets(n)
+    def _remember(self, key, make):
+        if key not in self._cache:
+            self._cache[key] = make()
+        return self._cache[key]
 
-        # Neutral values for unspecified columns (so only selected criteria drive similarity)
-        if not self._numeric_means and self.df is not None and self._numeric_cols:
-            fit_df = self.df[self._numeric_cols].copy()
-            for c in self._numeric_cols:
-                fit_df[c] = pd.to_numeric(fit_df[c], errors="coerce").fillna(0)
-            self._numeric_means = fit_df.mean().to_dict()
+    def _numbers(self, column: str) -> np.ndarray:
+        return self._remember(
+            ("numbers", column), lambda: to_numbers(self.df[column]).to_numpy(dtype=float)
+        )
 
-        # Build query row: only user-specified columns get their values; rest are NEUTRAL
-        query_df = pd.DataFrame(index=[0], columns=self.feature_cols)
-        for col in self.feature_cols:
-            if col in context_clean:
-                query_df.loc[0, col] = context_clean[col]
-            elif col in self._numeric_cols:
-                query_df.loc[0, col] = self._numeric_means.get(col, 0)
-            else:
-                query_df.loc[0, col] = self._UNSPECIFIED
-        for col in self._numeric_cols:
-            if col in query_df.columns:
-                query_df[col] = pd.to_numeric(query_df[col], errors="coerce").fillna(self._numeric_means.get(col, 0))
-        for col in self._categorical_cols:
-            if col in query_df.columns:
-                query_df[col] = query_df[col].astype(str).fillna(self._UNSPECIFIED)
+    def _cell(self, row: int, column: str) -> Any:
+        """A value as it should be shown: whole numbers without decimals, dates as their year."""
+        if self.kinds[column] != "number":
+            return self.df[column].iat[row]
+        number = self._numbers(column)[row]
+        return int(number) if number.is_integer() else number  # a blank is not an integer
 
-        try:
-            query_vec = self.column_transformer.transform(query_df)
-        except Exception:
-            return self._most_frequent_targets(n)
-        if issparse(query_vec):
-            query_vec = np.asarray(query_vec.astype(np.float64).toarray())
-        else:
-            query_vec = np.asarray(query_vec, dtype=np.float64)
-        query_vec = np.nan_to_num(query_vec, nan=0.0, posinf=0.0, neginf=0.0)
+    def _cells(self, column: str):
+        """Which distinct cell each row has, and the lower-case values in each distinct cell."""
 
-        if query_vec.size == 0 or self.feature_matrix_.size == 0:
-            return self._most_frequent_targets(n)
+        def read():
+            codes, cells = pd.factorize(self.df[column].fillna("").astype(str).str.strip().str.lower())
+            return codes, [set(split_values(c)) if self.kinds[column] == "list" else {c} - {""} for c in cells]
 
-        sim = cosine_similarity(query_vec, self.feature_matrix_).ravel()
+        return self._remember(("cells", column), read)
 
-        work = self.df.copy()
-        work["_sim"] = sim
-        # Normalize target to string once
-        work["_target"] = work[self.target_col].astype(str).str.strip()
+    def _fit(self, column: str, value: Any) -> Fit:
+        if isinstance(value, dict):
+            limits = _limits(value) if self.kinds[column] == "number" else None
+            if not limits:
+                raise ValueError(f"The filter “{column}” cannot be {value}. A range is for numbers and has a “min”, a “max” or both.")
+            return self._fit_range(column, *limits)
+        asked = list(value) if isinstance(value, (list, tuple, set)) else [value]
+        if self.kinds[column] == "number":
+            return self._fit_number(column, asked)
+        if self.kinds[column] == "list":
+            asked = [part for v in asked for part in split_values(v)]
+        asked = {str(v).strip().lower() for v in asked}
+        codes, cells = self._cells(column)
+        needed = max(1, min(len(asked), max(map(len, cells))))  # one value per cell: any of them will do
+        fit = np.array([len(asked & held) / needed for held in cells])[codes]
+        return fit, fit >= 1
 
-        work = work[work["_target"].str.len() > 0]
-        work = work[~work["_target"].str.lower().isin(("nan", "none", "null"))]
+    def _fit_number(self, column: str, goals: List[Any]) -> Fit:
+        numbers = self._numbers(column)
+        goals = to_numbers(pd.Series(goals)).dropna()
+        if goals.empty:
+            return np.zeros(len(numbers)), np.zeros(len(numbers), dtype=bool)
+        away = np.min([np.abs(numbers - goal) for goal in goals], axis=0) / (np.nanstd(numbers) or 1.0)
+        return np.nan_to_num(np.exp(-0.5 * away**2)), away <= NEARBY
 
-        if work.empty:
-            return self._most_frequent_targets(n)
+    def _fit_range(self, column: str, low: float, high: float) -> Fit:
+        numbers = self._numbers(column)
+        outside = np.maximum(np.maximum(low - numbers, numbers - high), 0) / (np.nanstd(numbers) or 1.0)
+        inside = outside == 0
+        return np.where(inside, 1.0, np.nan_to_num(0.5 * np.exp(-0.5 * outside**2))), inside
 
-        agg = work.groupby("_target", as_index=False)["_sim"].mean()
-        agg = agg.sort_values("_sim", ascending=False)
+    @staticmethod
+    def _peers(fit: np.ndarray, usable: np.ndarray, n: int) -> np.ndarray:
+        """The rows in the running: those that fit as well as the best few dozen do."""
+        size = min(int(usable.sum()), max(int(n), 30))
+        return usable & (fit >= np.sort(fit[usable])[-size] - 1e-9)
 
-        result = []
-        for _, row in agg.head(n).iterrows():
-            score = max(0.0, min(1.0, float(row["_sim"])))  # clamp to [0,1] for display
-            result.append({"value": str(row["_target"]), "score": round(score, 4)})
+    def _standing(self, column: str, better: str, peers: np.ndarray) -> np.ndarray:
+        """Where each row stands among its peers on this column: 1 is the best of them, 0 the worst."""
+        if column == MEAN_RATING and self.rating_range:
+            column = EXPECTED_RATING  # a single 5 is not a better rating than forty of 4.8
+        numbers = self._numbers(column)
+        reference = np.sort(numbers[peers & ~np.isnan(numbers)])
+        if not len(reference):
+            return np.full(len(numbers), 0.5)
+        rank = (np.searchsorted(reference, numbers, "left") + np.searchsorted(reference, numbers, "right")) / 2 / len(reference)
+        return np.where(np.isnan(numbers), 0.0, rank if better == "high" else 1 - rank)
 
-        if not result:
-            return self._most_frequent_targets(n)
-        return result
+    def _quality_columns(self) -> Dict[str, List[str]]:
+        """Numeric columns that say how good a row is, by what they measure."""
+        groups: Dict[str, List[str]] = {}
+        for column, kind in self.kinds.items():
+            concept = concept_of(column)
+            if kind == "number" and concept and concept.is_quality and column != MEAN_RATING:
+                groups.setdefault(concept.name, []).append(column)
+        return groups
+
+    def _quality(self, peers: np.ndarray) -> Optional[np.ndarray]:
+        """How good each row is, from 0 to 1. None when the table has nothing to judge by."""
+        parts = []
+        rating = next((c for c in (EXPECTED_RATING, MEAN_RATING) if c in self.df.columns), None)
+        if rating:
+            ratings = self._numbers(rating)
+            low, high = self.rating_range or [np.nanmin(ratings), np.nanmax(ratings)]
+            parts.append(np.nan_to_num((ratings - low) / ((high - low) or 1), nan=0.5).clip(0, 1))
+        measures = [
+            np.mean([self._standing(c, concept_of(c).better, peers) for c in columns], axis=0)
+            for columns in self._quality_columns().values()
+        ]
+        if measures:
+            parts.append(np.mean(measures, axis=0))
+        return np.mean(parts, axis=0) if parts else None
+
+    def _facts(self, row: int, wanted: dict, met: Dict[str, np.ndarray], prefer: dict, likeness: Dict[str, Fit]) -> List[Dict[str, Any]]:
+        """
+        What to show next to a result: first what was asked for, with "ok" where a row either meets it or
+        does not, then what says most about its quality.
+        """
+        record = self.df.iloc[row]
+        facts = {}
+        for column, value in wanted.items():
+            shown = self._cell(row, column)
+            if self.kinds[column] == "list":
+                asked = {part.lower() for v in (value if isinstance(value, list) else [value]) for part in split_values(v)}
+                shown = ", ".join([v for v in split_values(shown) if v.lower() in asked] or split_values(shown)[:3])
+            facts[column] = {"name": column, "value": "none" if is_blank(shown) else _plain(shown)}
+            if column in met:
+                facts[column]["ok"] = bool(met[column][row])
+        shared = sorted((c for c, (_, ok) in likeness.items() if ok[row]), key=lambda c: self.kinds[c] == "number")
+        for column in [*prefer, *shared[:4], *(columns[0] for columns in self._quality_columns().values())]:
+            shown = self._cell(row, column)
+            if len(facts) < MAX_FACTS and column not in facts and not is_blank(shown):
+                facts[column] = {"name": column, "value": ", ".join(split_values(shown)[:3]) if self.kinds[column] == "list" else _plain(shown)}
+        if self.rating_range and record[RATING_COUNT] > 0:
+            facts.setdefault(MEAN_RATING, {"name": MEAN_RATING, "value": _plain(record[MEAN_RATING])})
+            facts[MEAN_RATING]["count"] = int(record[RATING_COUNT])
+        return list(facts.values())

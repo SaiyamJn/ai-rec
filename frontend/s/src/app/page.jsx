@@ -394,11 +394,11 @@ function Features() {
       <h2 className="font-main text-4xl md:text-6xl font-bold text-gray-900 max-w-3xl text-balance">
         Tools for running models, too
       </h2>
-      <div className="mt-12 grid lg:grid-cols-5 gap-6">
+      <div className="mt-12 grid grid-cols-1 lg:grid-cols-5 gap-6">
         <VersionsDemo />
         <ShadowDemo />
       </div>
-      <dl className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+      <dl className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
         {FEATURES.map(([title, text]) => (
           <div key={title} className="border-t-2 border-neutral-900 pt-5">
             <dt className="font-main text-xl font-bold text-gray-900">{title}</dt>
@@ -415,7 +415,7 @@ function Api() {
   const active = MODELS[model];
   return (
     <section id="api" className="scroll-mt-20 py-20 md:py-28 max-w-7xl mx-auto px-5 sm:px-10">
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div className="min-w-0">
           <h2 className="font-main text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Four models, one request</h2>
           <p className="font-sec text-lg text-gray-600 mb-8 max-w-lg">
@@ -452,22 +452,22 @@ function Api() {
             className="h-[220px] sm:h-[260px]"
           />
           <Tilt className="bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
-          <pre className="font-mono text-sm leading-relaxed text-gray-300 overflow-x-auto">
-            <code>
-              {'import requests\n\nresponse = requests.post(\n    "http://localhost:3001/api/recommend",\n'}
-              {'    headers={"x-api-key": "YOUR_API_KEY"},\n    json={\n        "project_id": 12,\n        '}
-              <motion.span
-                key={active.input}
-                initial={{ backgroundColor: "#be123c" }}
-                animate={{ backgroundColor: "#be123c00" }}
-                transition={{ duration: 1.2 }}
-                className="text-cyan-300"
-              >
-                {active.input}
-              </motion.span>
-              {',\n    },\n)\n\nfor item in response.json()["recommendations"]:\n    print(item)'}
-            </code>
-          </pre>
+            <pre className="font-mono text-sm leading-relaxed text-gray-300 overflow-x-auto">
+              <code>
+                {'import requests\n\nresponse = requests.post(\n    "http://localhost:3001/api/recommend",\n'}
+                {'    headers={"x-api-key": "YOUR_API_KEY"},\n    json={\n        "project_id": 12,\n        '}
+                <motion.span
+                  key={active.input}
+                  initial={{ backgroundColor: "#be123c" }}
+                  animate={{ backgroundColor: "#be123c00" }}
+                  transition={{ duration: 1.2 }}
+                  className="text-cyan-300"
+                >
+                  {active.input}
+                </motion.span>
+                {',\n    },\n)\n\nfor item in response.json()["recommendations"]:\n    print(item)'}
+              </code>
+            </pre>
           </Tilt>
         </div>
       </div>
@@ -488,17 +488,17 @@ export default function Landing() {
         <div className="relative overflow-hidden rounded-3xl bg-neutral-950 text-center">
           <BlockField className="!absolute inset-0" />
           <div className="relative pointer-events-none bg-neutral-950/40 px-5 py-28 md:py-40">
-          <h2 className="font-main text-4xl md:text-6xl font-extrabold text-white mb-5">AiREC is in testing</h2>
-          <p className="font-sec text-xl text-rose-50 max-w-2xl mx-auto mb-10">
-            It is free to use while we test it. Try it with your own data.
-          </p>
-          <Link
-            href="/signup"
-            className="pointer-events-auto group font-sec inline-flex items-center gap-3 px-10 py-5 rounded-full text-lg font-bold bg-white text-rose-800 hover:bg-rose-50"
-          >
-            Get started
-            <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-          </Link>
+            <h2 className="font-main text-4xl md:text-6xl font-extrabold text-white mb-5">AiREC is in testing</h2>
+            <p className="font-sec text-xl text-rose-50 max-w-2xl mx-auto mb-10">
+              It is free to use while we test it. Try it with your own data.
+            </p>
+            <Link
+              href="/signup"
+              className="pointer-events-auto group font-sec inline-flex items-center gap-3 px-10 py-5 rounded-full text-lg font-bold bg-white text-rose-800 hover:bg-rose-50"
+            >
+              Get started
+              <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>

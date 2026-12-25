@@ -38,7 +38,7 @@ export default function SearchableSelect({ value, onChange, options, placeholder
     <div ref={containerRef} className="relative font-third text-sm">
       <button
         type="button"
-        aria-label={label}
+        aria-label={`${label}: ${value || placeholder}`}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className="w-full px-4 py-3 border border-slate-200 rounded-2xl shadow-sm bg-white text-left hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 flex items-center justify-between"

@@ -26,11 +26,20 @@ export async function initDb() {
       );
     `);
     await client.query(`
-      CREATE TABLE IF NOT EXISTS webhooks.usage (
-        id SERIAL PRIMARY KEY,
-        app_name TEXT UNIQUE,
-        usage_count INTEGER DEFAULT 0
-      );
+      ALTER TABLE webhooks.apps
+        ADD COLUMN IF NOT EXISTS owner_id INTEGER,
+        ADD COLUMN IF NOT EXISTS request_count INTEGER,
+        ALTER COLUMN request_count SET DEFAULT 0;
+    `);
+    // Requests used to be counted per app name, in webhooks.usage. Runs once: later rows start at 0.
+    await client.query(`
+      DO $$ BEGIN
+        IF to_regclass('webhooks.usage') IS NOT NULL THEN
+          UPDATE webhooks.apps a SET request_count = u.usage_count
+          FROM webhooks.usage u WHERE u.app_name = a.app_name AND a.request_count IS NULL;
+        END IF;
+        UPDATE webhooks.apps SET request_count = 0 WHERE request_count IS NULL;
+      END $$;
     `);
     await client.query(`
       CREATE TABLE IF NOT EXISTS webhooks.event_logs (

@@ -7,13 +7,9 @@ export const apps = webhooksSchema.table("apps", {
   app_name: text("app_name"),
   webhook_url: text("webhook_url"),
   api_key: text("api_key"),
+  owner_id: integer("owner_id"), // the user who registered it; null for apps from before accounts were linked
+  request_count: integer("request_count").default(0),
   created_at: timestamp("created_at", { withTimezone: true }).defaultNow(),
-});
-
-export const usage = webhooksSchema.table("usage", {
-  id: serial("id").primaryKey(),
-  app_name: text("app_name").notNull().unique(),
-  usage_count: integer("usage_count").default(0),
 });
 
 export const featureSummaries = webhooksSchema.table("feature_summaries", {

@@ -1,161 +1,178 @@
-from __future__ import annotations
+"""
+The Super agent: turns a conversation into requests for the trained models, and their answers into words.
 
-import re
-import time
-import uuid
-from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+It works out which domains a message is about, and keeps the messages that still count, so "by road
+instead" changes an earlier request. Models are passed in; nothing here touches the database or the web.
+"""
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional
 
-
-DOMAIN_LABELS = {
-    "logistics_carriers": ["carrier", "carriers", "transport", "3pl", "freight"],
-    "logistics_lanes": ["lane", "lanes", "route", "routes", "origin", "destination"],
-    "logistics_warehouses": ["warehouse", "warehouses", "dc", "distribution center", "fulfillment"],
-    "supply_chain_suppliers": ["supplier", "suppliers", "vendor", "vendors"],
-    "supply_chain_materials": ["material", "materials", "bom", "raw material"],
-    "supply_chain_skus": ["sku", "skus", "product", "products", "item"],
-}
-
-
-def _now_ms() -> int:
-    return int(time.time() * 1000)
-
-
-def _normalize_ws(s: str) -> str:
-    return re.sub(r"\s+", " ", (s or "").strip())
-
-
-def _extract_kv_pairs(text: str) -> Dict[str, str]:
-    """
-    Extract key=value style constraints from free text.
-    Supports:
-      - key=value and key: value (optional spaces around = or :)
-      - comma / newline / semicolon separated chunks
-      - multiple pairs in one line, e.g. ``mode=road region=North`` (no commas)
-    """
-    out: Dict[str, str] = {}
-    if not text:
-        return out
-    t = text.strip()
-    # Pass 1: split on line / comma / semicolon
-    for part in re.split(r"[\n,;]+", t):
-        part = part.strip()
-        if not part:
-            continue
-        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*[:=]\s*(.+)$", part)
-        if m:
-            k = m.group(1).strip()
-            v = m.group(2).strip().strip('"').strip("'")
-            if k and v:
-                out[k] = v
-    # Pass 2: all ``word=value`` tokens in the full string (handles space-separated pairs)
-    for m in re.finditer(
-        r"(?:^|[\s,;])([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(\S+)",
-        t,
-    ):
-        k = m.group(1).strip()
-        v = m.group(2).strip().strip('"').strip("'")
-        if k and v and v.lower() not in ("and", "or"):
-            out[k] = v
-    return out
-
-
-def infer_domain_from_text(text: str) -> Optional[str]:
-    t = _normalize_ws(text).lower()
-    if not t:
-        return None
-    for domain, words in DOMAIN_LABELS.items():
-        for w in words:
-            if w in t:
-                return domain
-    return None
-
-
-_RANK_WORDS = r"(?:top|best|worst|highest|lowest|bottom|most|least)"
-_TOP_K_PATTERNS = (
-    re.compile(rf"\b(?:{_RANK_WORDS}|give\s+me)\s+(\d{{1,3}})\b"),  # "top 5 carriers", "give me 10 lanes"
-    re.compile(rf"\b(\d{{1,3}})\s+{_RANK_WORDS}\b"),  # "3 worst suppliers"
+from columns import label_and_unit
+from ParameterDriven import ParameterDrivenRecommender
+from understanding import (
+    DOMAIN_WORDS, Reading, Table, find_counts, find_domains, has_route, how_well, names_only_goods, read, refers_back, tokens,
 )
 
+NOUNS = {
+    "logistics_carriers": ("carrier", "carriers"),
+    "logistics_lanes": ("lane", "lanes"),
+    "logistics_warehouses": ("warehouse", "warehouses"),
+    "supply_chain_suppliers": ("supplier", "suppliers"),
+    "supply_chain_materials": ("material", "materials"),
+    "supply_chain_skus": ("SKU", "SKUs"),
+}
+MOVING_GOODS = ["logistics_lanes", "logistics_carriers"]  # what "from A to B" is about when nothing else is named
+MAX_MESSAGES = 12
 
-def infer_top_k_from_text(text: str) -> Optional[int]:
-    """Infer the desired number of results from natural language, e.g. "worst 3 lanes" -> 3."""
-    t = _normalize_ws(text).lower()
-    for pattern in _TOP_K_PATTERNS:
-        m = pattern.search(t)
-        if m:
-            return int(m.group(1))
-    return None
+ASK_DOMAIN = "What are you looking for? You can also say it all at once, such as “cheap air carrier from Mumbai to Dubai”."
+NOTHING_NEW = "I found nothing to look for in that. Tell me what should change, for example “by road instead” or “cheaper”."
 
 
 @dataclass
-class ClarifyQuestion:
-    key: str
-    prompt: str
-    options: Optional[List[str]] = None
+class Plan:
+    """What to answer: the messages that count and the domains they are about, or a question to ask first."""
+
+    messages: List[str]
+    domains: List[str] = field(default_factory=list)
+    question: Optional[str] = None
 
 
-class InMemorySessionStore:
-    """MVP session store (process memory)."""
-
-    def __init__(self):
-        self._sessions: Dict[str, Dict[str, Any]] = {}
-
-    def get(self, session_id: str) -> Dict[str, Any]:
-        return self._sessions.get(session_id, {})
-
-    def upsert(self, session_id: str, data: Dict[str, Any]) -> None:
-        prev = self._sessions.get(session_id, {})
-        merged = {**prev, **(data or {})}
-        self._sessions[session_id] = merged
-
-    def new_session(self) -> str:
-        sid = uuid.uuid4().hex
-        self._sessions[sid] = {"created_at_ms": _now_ms()}
-        return sid
+def table_of(model: ParameterDrivenRecommender) -> Table:
+    """What someone can ask of a trained model."""
+    kinds = {c: model.kinds[c] for c in model.askable}
+    return Table(
+        kinds,
+        {c: model.choices(c) for c, kind in kinds.items() if kind != "number"},
+        {c: model.span(c) or (0, 0) for c, kind in kinds.items() if kind == "number"},
+        {" ".join(tokens(name)): name for name in model.target_values()},
+    )
 
 
-class SuperAgent:
+def make_plan(
+    message: str,
+    earlier: List[str],
+    earlier_domains: List[str],
+    chosen: Optional[str],
+    table_for: Callable[[str], Optional[Table]],
+) -> Plan:
     """
-    MVP Super Agent:
-    - Parse intent: which domain user wants recommendations for
-    - Parse context: key=value pairs from message
-    - Ask clarifying question if domain missing
-    - Call existing agent endpoints (back2 internal function should do it)
+    `earlier` holds the messages this conversation still builds on. A message that names what it is about
+    starts afresh, unless it refers back ("and a warehouse there"). `chosen` overrules what a message names.
     """
+    named = find_domains(message)
+    if has_route(message) and (names_only_goods(message) or not (named or earlier_domains)):
+        named = MOVING_GOODS
+    follows = bool(earlier) and (not named or refers_back(message))
+    messages = [*earlier, message][-MAX_MESSAGES:] if follows else [message]
+    domains = [chosen] if chosen else named or earlier_domains or _guess_domains(messages, table_for)
+    if not domains:
+        return Plan(earlier, question=ASK_DOMAIN)
+    if follows and not named and not find_counts(message):
+        tables = [t for t in map(table_for, domains) if t]
+        if tables and all(read(messages, t).request == read(earlier, t).request for t in tables):
+            return Plan(earlier, earlier_domains, question=NOTHING_NEW)
+    return Plan(messages, domains)
 
-    def parse(
-        self,
-        message: str,
-        explicit_domain: Optional[str],
-        context: Dict[str, Any],
-    ) -> Tuple[Optional[str], Dict[str, Any]]:
-        """
-        ``context`` should already include any session-persisted constraints; message
-        key=value pairs override keys present in ``context``.
-        """
-        inferred = explicit_domain or infer_domain_from_text(message)
-        merged: Dict[str, Any] = {}
-        merged.update(context or {})
-        msg_kv = _extract_kv_pairs(message)
-        merged.update(msg_kv)
-        # normalize blanks
-        merged = {k: v for k, v in merged.items() if v is not None and str(v).strip() != ""}
-        return inferred, merged
 
-    def need_clarification(self, domain: Optional[str]) -> Optional[ClarifyQuestion]:
-        if domain:
-            return None
-        opts = [
-            "logistics_carriers",
-            "logistics_lanes",
-            "logistics_warehouses",
-            "supply_chain_suppliers",
-            "supply_chain_materials",
-            "supply_chain_skus",
-        ]
-        return ClarifyQuestion(
-            key="target_domain",
-            prompt="What do you want recommendations for?",
-            options=opts,
-        )
+def _guess_domains(messages: List[str], table_for: Callable[[str], Optional[Table]]) -> List[str]:
+    """The domain whose data makes the most sense of the messages, or both when two do equally well."""
+    scores = {domain: how_well(read(messages, table)) for domain in DOMAIN_WORDS if (table := table_for(domain))}
+    best = max(scores.values(), default=0)
+    domains = [domain for domain, score in scores.items() if score == best]
+    return domains if best and len(domains) <= 2 else []
+
+
+# --- Words ---------------------------------------------------------------------------------
+
+
+def _number(value: float, unit: str = "") -> str:
+    text = f"{value:,.0f}" if abs(value) >= 10_000 or value == round(value) else f"{value:,.2f}"
+    if unit == "%":
+        return text + unit
+    return f"{text} {unit.removesuffix('s') if value == 1 else unit}".strip()
+
+
+def _joined(values: List[str], word: str) -> str:
+    """["a", "b", "c"], "or" -> "a, b or c"."""
+    return " ".join([", ".join(values[:-1]), word, values[-1]]) if len(values) > 1 else values[0]
+
+
+def _in_words(value: Any, kind: str, unit: str) -> str:
+    if isinstance(value, dict):
+        low, high = value.get("min"), value.get("max")
+        if low is None or high is None:
+            return f"at most {_number(high, unit)}" if low is None else f"at least {_number(low, unit)}"
+        return f"{_number(low)} to {_number(high, unit)}"
+    values = [str(v) for v in value] if isinstance(value, list) else [str(value)]
+    if kind == "number":
+        return f"about {_joined(values, 'or')} {unit}".strip()
+    return _joined(values, "and" if kind == "list" else "or")
+
+
+def criteria(reading: Reading, table: Table) -> List[Dict[str, str]]:
+    """What was understood, as {"name", "label", "text"}, for the user to check."""
+    shown = []
+    if reading.like:
+        shown.append({"name": "like", "label": "Similar to", "text": reading.like})
+    for column, value in reading.wanted.items():
+        label, unit = label_and_unit(column)
+        shown.append({"name": column, "label": label, "text": _in_words(value, table.kinds.get(column, "choice"), unit)})
+    for column, end in reading.prefer.items():
+        text = "lowest first" if end == "low" else "highest first"
+        shown.append({"name": column, "label": label_and_unit(column)[0], "text": text})
+    return shown
+
+
+def summary(domain: str, reading: Reading, found: List[Dict[str, Any]]) -> str:
+    """The answer for one domain in a sentence or two."""
+    one, many = NOUNS[domain]
+    if not found:
+        return f"No {one} in this data matches that."
+    best, asked = found[0], bool(reading.wanted or reading.prefer or reading.like)
+    if reading.worst:
+        return f"{best['title']} ranks lowest of the {many}{' that fit' if asked else ''}."
+    if not best["matches_all"]:
+        return f"No {one} meets everything you asked for. {best['title']} comes closest."
+    text = f"{best['title']} is the best {one}{' for this' if asked else ' overall'}."
+    exact = sum(r["matches_all"] for r in found)
+    if exact < len(found):
+        text += f" Only {exact} of these {len(found)} {'meets' if exact == 1 else 'meet'} everything you asked for."
+    return text
+
+
+def shared_notes(readings: List[Reading]) -> List[str]:
+    """What there is to say about the whole message: notes that hold for every domain, and words that mean nothing in any."""
+    if not readings:
+        return []
+    notes = [note for note in readings[0].notes if all(note in reading.notes for reading in readings)]
+    unknown = [f"“{word}”" for word in readings[0].unknown if all(word in reading.unknown for reading in readings)]
+    if unknown:
+        shown = unknown[:4] + ([f"{len(unknown) - 4} more words"] if len(unknown) > 4 else [])
+        notes.append(f"{_joined(shown, 'and')} matched nothing in this data, so {'it' if len(unknown) == 1 else 'they'} did not count.")
+    return notes
+
+
+def count(domain: str, reading: Reading, model: ParameterDrivenRecommender) -> str:
+    """The answer to "how many ..."."""
+    fits, many = model.fits(reading.wanted), NOUNS[domain][1]
+    number = int(fits.sum())
+    if not reading.wanted:
+        return f"There are {number:,} {many} in this data."
+    return f"{number or 'None'} of the {len(fits):,} {many} in this data {'fits' if number == 1 else 'fit'} that."
+
+
+def average(domain: str, reading: Reading, model: ParameterDrivenRecommender) -> str:
+    """The answer to "what is the average ..."."""
+    many = NOUNS[domain][1]
+    if not reading.average_of:
+        numbers = [label_and_unit(c)[0].lower() for c in model.askable if model.kinds[c] == "number"]
+        return f"I can average these numbers of {many}: {', '.join(dict.fromkeys(numbers))}."
+    label, unit = label_and_unit(reading.average_of)
+    values = model.numbers_where(reading.average_of, reading.wanted)
+    if not len(values):
+        return f"No {NOUNS[domain][0]} in this data matches that."
+    label = label.lower().removeprefix("average ")
+    return (
+        f"The average {label} is {_number(values.mean(), unit)}, across {len(values):,} {many}. "
+        f"It ranges from {_number(values.min())} to {_number(values.max(), unit)}."
+    )

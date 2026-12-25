@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Sparkles } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
-import { MathUtils, Vector3 } from "three";
+import { MathUtils, NeutralToneMapping } from "three";
 import { C } from "./palette";
 
 let webgl;
@@ -18,47 +17,48 @@ function hasWebGL() {
 }
 const never = () => () => {};
 
-const FOV = 42;
+const FOV = 18; // narrow, so that objects at the edges keep their shape
 const SLOPE = Math.tan(MathUtils.degToRad(FOV / 2));
-const GLIDE = 3.5;
 
-/**
- * Glides to `view` = { fit: [width, height], from: direction }, far enough back for a box of that size
- * to fill the frame whatever its shape. The camera also leans a little towards the pointer.
- */
-function StageCamera({ view }) {
+/** Looks from far enough back for a box of `fit` = [width, height] to fill the frame, leaning a little towards the pointer. */
+function StageCamera({ fit: [width, height], from }) {
   const reduced = useReducedMotion();
-  const placed = useRef(false);
-  const targetRef = useRef(null);
+  const lean = useRef([0, 0]);
   useFrame(({ camera, size, pointer }, delta) => {
-    const [width, height] = view.fit;
+    const goal = reduced ? [0, 0] : [pointer.x * 2, pointer.y];
+    lean.current = lean.current.map((now, i) => MathUtils.damp(now, goal[i], 3.5, delta));
     const distance = Math.max(height / 2 / SLOPE, width / 2 / (SLOPE * (size.width / size.height)));
-    const target = (targetRef.current ??= new Vector3()).set(...view.from).setLength(distance);
-    if (!reduced) {
-      target.x += pointer.x * 0.7;
-      target.y += pointer.y * 0.4;
-    }
-    if (reduced || !placed.current) camera.position.copy(target);
-    else {
-      camera.position.x = MathUtils.damp(camera.position.x, target.x, GLIDE, delta);
-      camera.position.y = MathUtils.damp(camera.position.y, target.y, GLIDE, delta);
-      camera.position.z = MathUtils.damp(camera.position.z, target.z, GLIDE, delta);
-    }
-    placed.current = true;
+    camera.position.set(...from).setLength(distance);
+    camera.position.x += lean.current[0];
+    camera.position.y += lean.current[1];
     camera.lookAt(0, 0, 0);
   });
   return null;
 }
 
-/** A transparent, lit canvas that fills its box. It stops rendering while it is off screen. */
-export default function Scene({ label, view, className = "", children }) {
+/** Lets every solid object cast and catch shadows, also those that appear later. */
+function Shadows() {
+  const scene = useThree((state) => state.scene);
+  useFrame(() =>
+    scene.traverse((object) => {
+      if (object.material?.isMeshStandardMaterial) object.castShadow = object.receiveShadow = true;
+    }),
+  );
+  return null;
+}
+
+/** A transparent, lit canvas that fills its box, seen from the direction `from`. It stops rendering while it is off screen. */
+export default function Scene({ label, fit, from, className = "", children }) {
   const boxRef = useRef(null);
-  const reduced = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const supported = useSyncExternalStore(never, hasWebGL, () => false);
+  const reach = Math.max(...fit) * 0.6; // of the shadows
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: "100px" });
+    // Several changes can arrive together; the last one is how things are now.
+    const observer = new IntersectionObserver((changes) => setVisible(changes.at(-1).isIntersecting), {
+      rootMargin: "100px",
+    });
     observer.observe(boxRef.current);
     return () => observer.disconnect();
   }, []);
@@ -66,14 +66,21 @@ export default function Scene({ label, view, className = "", children }) {
   return (
     <div ref={boxRef} role="group" aria-label={label} className={`relative touch-pan-y ${className}`}>
       {supported && (
-        <Canvas dpr={[1, 1.75]} camera={{ fov: FOV }} frameloop={visible ? "always" : "never"}>
-          <StageCamera view={view} />
+        <Canvas
+          dpr={[1, 1.75]}
+          camera={{ fov: FOV }}
+          frameloop={visible ? "always" : "never"}
+          shadows="percentage"
+          gl={{ toneMapping: NeutralToneMapping }} // keeps the theme's colours as they are
+        >
+          <StageCamera fit={fit} from={from} />
+          <Shadows />
           <ambientLight intensity={1.6} />
-          <directionalLight position={[4, 8, 6]} intensity={2.2} />
+          <directionalLight position={[4, 10, 6]} intensity={2.2} castShadow shadow-normalBias={0.04} shadow-radius={5}>
+            <orthographicCamera attach="shadow-camera" args={[-reach, reach, reach, -reach, 0.5, 60]} />
+          </directionalLight>
           <pointLight position={[-8, 2, 4]} intensity={60} color={C.rose300} />
           <pointLight position={[8, -3, 4]} intensity={60} color={C.cyan300} />
-          <Sparkles count={70} scale={[18, 11, 10]} size={3.5} speed={reduced ? 0 : 0.35} color={C.cyan300} />
-          <Sparkles count={30} scale={[18, 11, 10]} size={5} speed={reduced ? 0 : 0.25} color={C.rose300} />
           {children}
         </Canvas>
       )}

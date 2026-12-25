@@ -3,22 +3,22 @@
 import { useMemo } from "react";
 import { Line, RoundedBox } from "@react-three/drei";
 import { C, CLUSTER_COLORS } from "./palette";
-import { Core, Eased, HitBox, Label, Pulse, usePick } from "./parts";
+import { Core, Eased, Ground, HitBox, Label, Pulse, usePick } from "./parts";
 import Rig from "./Rig";
 import Scene from "./Scene";
 
 const MAX_APPS = 16;
 const MAX_LABELS = 6;
 
-function App({ app, requests, busiest, index, total, selected, onPick }) {
+function App({ app, busiest, index, total, radius, selected, onPick }) {
+  const requests = app.request_count;
   const [hovered, handlers] = usePick(onPick);
   const position = useMemo(() => {
     const angle = (index / total) * Math.PI * 2 + 0.4;
-    const radius = total > 8 && index % 2 ? 4.4 : 3.2;
     return [Math.cos(angle) * radius, 0, Math.sin(angle) * radius];
-  }, [index, total]);
+  }, [index, total, radius]);
   const color = CLUSTER_COLORS[index % CLUSTER_COLORS.length];
-  const size = 0.75 + (busiest ? requests / busiest : 0) * 0.55;
+  const size = 0.85 + (busiest ? requests / busiest : 0) * 0.45;
   const on = selected || hovered;
   return (
     <group>
@@ -49,22 +49,29 @@ function App({ app, requests, busiest, index, total, selected, onPick }) {
   );
 }
 
-/** AiREC with the registered apps around it. Busier apps are bigger. `requests` maps app names to counts. */
-export default function AppsOrbit({ apps, requests, selectedId, onSelect, className }) {
+/** AiREC with the registered apps around it. Busier apps are bigger. */
+export default function AppsOrbit({ apps, selectedId, onSelect, className }) {
   const shown = apps.slice(0, MAX_APPS);
-  const busiest = Math.max(...shown.map((app) => requests[app.app_name] || 0), 0);
+  const busiest = Math.max(...shown.map((app) => app.request_count), 0);
+  const radius = Math.max(3, shown.length * 0.3); // room for everyone on one ring
   return (
-    <Scene label="Your registered apps around AiREC" fit={[11, 8.6]} from={[0, 0.5, 1]} className={className}>
+    <Scene
+      label="Your registered apps around AiREC"
+      fit={[radius * 2 + 1.8, radius * 1.15 + 2.2]}
+      from={[0, 0.5, 1]}
+      className={className}
+    >
       <Rig speed={0.07} tilt={0.05}>
+        <Ground y={-0.8} />
         <Core />
         {shown.map((app, i) => (
           <App
             key={app.id}
             app={app}
-            requests={requests[app.app_name] || 0}
             busiest={busiest}
             index={i}
             total={shown.length}
+            radius={radius}
             selected={app.id === selectedId}
             onPick={() => onSelect(app.id)}
           />

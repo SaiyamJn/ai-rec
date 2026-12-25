@@ -5,13 +5,14 @@ import { Line, RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
 import { MathUtils, QuadraticBezierCurve3, Vector3 } from "three";
-import { deliveryKind } from "@/lib/delivery";
+import { eventOf } from "@/lib/delivery";
 import { C } from "./palette";
 import { Label, usePick } from "./parts";
 import Rig from "./Rig";
 
-const SHOP_X = -4;
-const AIREC_X = 4;
+const SHOP = [-2.6, 0, -0.6];
+const AIREC = [2.6, 0, -0.6];
+const TRAY = [-1.1, 0, 2.7];
 const FLIGHT_SECONDS = 1.1;
 const FRESH_MS = 4000;
 const MAX_PARCELS = 24;
@@ -19,12 +20,13 @@ const CLOSED_SCALE = 0.8;
 
 const curve = (from, over, to) =>
   new QuadraticBezierCurve3(new Vector3(...from), new Vector3(...over), new Vector3(...to));
-const API_PATH = curve([-3, 1.3, -0.3], [0, 4.6, -0.6], [3, 1.2, -0.3]);
-const WEBHOOK_START = [3, 0.8, 0.8];
+const API_PATH = curve([-1.7, 1.4, -0.6], [0, 4.4, -0.9], [1.7, 1.4, -0.6]);
+const WEBHOOK_START = [2.1, 0.7, 0.5];
+const webhookPath = (to) => curve(WEBHOOK_START, [1.4, 3.2, 2], to);
 
 const SHOP_LIGHT = { ok: C.cyan500, error: C.rose500, slow: C.amber500 };
 const FLIGHT_COLOR = { request: C.cream, response: C.cyan300, failed: C.ink, event: C.rose300 };
-const PARCEL_COLOR = { recommendations: C.rose500, model_ready: C.cyan500, other: C.amber500 };
+const PARCEL_COLOR = { recommendations: C.rose500, model_ready: C.cyan500, test: C.amber500, other: C.amber500 };
 
 /** The customer's app. It springs open once it is registered. */
 function Shop({ name, color, open, mode, onPick }) {
@@ -42,7 +44,7 @@ function Shop({ name, color, open, mode, onPick }) {
   });
   const light = open ? SHOP_LIGHT[mode] : C.slate400;
   return (
-    <group ref={ref} position={[SHOP_X, 0, 0]} scale={open ? 1 : CLOSED_SCALE} {...handlers}>
+    <group ref={ref} position={SHOP} rotation={[0, 0.3, 0]} scale={open ? 1 : CLOSED_SCALE} {...handlers}>
       <RoundedBox args={[2, 1.7, 1.6]} radius={0.08} position={[0, 0.85, 0]}>
         <meshStandardMaterial color={C.cream} roughness={0.6} />
       </RoundedBox>
@@ -58,8 +60,8 @@ function Shop({ name, color, open, mode, onPick }) {
         />
       </RoundedBox>
       {Array.from({ length: 7 }, (_, i) => (
-        <mesh key={i} position={[-0.96 + i * 0.32, 1.36, 1.02]} rotation={[0.55, 0, 0]}>
-          <boxGeometry args={[0.32, 0.06, 0.66]} />
+        <mesh key={i} position={[-0.96 + i * 0.32, 1.5, 0.98]} rotation={[0.5, 0, 0]}>
+          <boxGeometry args={[0.32, 0.06, 0.5]} />
           <meshStandardMaterial color={i % 2 ? C.cream : color} roughness={0.6} />
         </mesh>
       ))}
@@ -83,7 +85,7 @@ function Airec({ busy }) {
     });
   });
   return (
-    <group position={[AIREC_X, 0, 0]}>
+    <group position={AIREC}>
       <group ref={ref}>
         {[C.cyan500, C.ink, C.rose500].map((color, i) => (
           <RoundedBox
@@ -117,24 +119,29 @@ function Flight({ flight, onLanded }) {
     if (progress.current === 1) onLanded(flight.id);
   });
   return (
-    <mesh ref={ref} position={outbound ? [-3, 1.3, -0.3] : [3, 1.2, -0.3]}>
+    <mesh ref={ref} position={API_PATH.getPoint(outbound ? 0 : 1)}>
       {flight.kind === "event" ? <octahedronGeometry args={[0.24]} /> : <boxGeometry args={[0.52, 0.34, 0.08]} />}
       <meshStandardMaterial color={FLIGHT_COLOR[flight.kind]} roughness={0.35} />
     </mesh>
   );
 }
 
-const slotFor = (i) => [-2.1 + (i % 4) * 0.66, 0.29 + Math.floor(i / 8) * 0.56, 1.9 + (Math.floor(i / 4) % 2) * 0.66];
+/** The place of a parcel on the tray: four across, two deep, then on top. */
+const slotFor = (i) => [
+  TRAY[0] + ((i % 4) - 1.5) * 0.66,
+  0.39 + Math.floor(i / 8) * 0.56,
+  TRAY[2] + ((Math.floor(i / 4) % 2) - 0.5) * 0.66,
+];
 
-/** One webhook. A new one flies in from AiREC; then it sits on the pile until someone opens it. */
+/** One webhook. A new one flies in from AiREC; then it sits on the tray until someone opens it. */
 function Parcel({ delivery, index, selected, onSelect }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
   const [hovered, handlers] = usePick(() => onSelect(delivery.id));
   const progress = useRef(null);
   const slot = useMemo(() => slotFor(index), [index]);
-  const path = useMemo(() => curve(WEBHOOK_START, [1.5, 3, 2.4], slot), [slot]);
-  const kind = deliveryKind(delivery);
+  const path = useMemo(() => webhookPath(slot), [slot]);
+  const kind = eventOf(delivery);
   const refused = delivery.answer !== 200;
 
   useFrame((_, delta) => {
@@ -187,33 +194,30 @@ export default function Plaza({ shop, open, mode, busy, flights, onLanded, deliv
   // Oldest first, so a parcel keeps its place when a new one arrives.
   const parcels = useMemo(() => deliveries.slice(0, MAX_PARCELS).reverse(), [deliveries]);
   const apiLine = useMemo(() => API_PATH.getPoints(48), []);
-  const webhookLine = useMemo(() => curve(WEBHOOK_START, [1.5, 3, 2.4], slotFor(1)).getPoints(48), []);
+  const webhookLine = useMemo(() => webhookPath([TRAY[0], 0.2, TRAY[2]]).getPoints(48), []);
   return (
-    <Rig sway={0.12} speed={0.1} tilt={0}>
-      <group position={[0, -0.35, 0]}>
-        <mesh position={[0, -0.16, 0.5]} scale={[1.45, 1, 0.68]}>
-          <cylinderGeometry args={[4.3, 4.3, 0.3, 96]} />
-          <meshStandardMaterial color={C.cyan700} roughness={0.8} />
-        </mesh>
-        <Wire points={apiLine} color={C.cyan300} open={open} />
-        <Wire points={webhookLine} color={C.rose300} open={open} />
-        {open && <Label position={[0, 3.15, -0.45]} text="API" />}
-        {open && <Label position={[1.3, 2.05, 1.9]} text="Webhook" />}
-        <Shop {...shop} open={open} mode={mode} onPick={onShop} />
-        <Airec busy={busy} />
-        {flights.map((flight) => (
-          <Flight key={flight.id} flight={flight} onLanded={onLanded} />
-        ))}
-        {parcels.map((delivery, i) => (
-          <Parcel
-            key={delivery.id}
-            delivery={delivery}
-            index={i}
-            selected={delivery.id === selectedId}
-            onSelect={onSelect}
-          />
-        ))}
-      </group>
+    <Rig sway={0.12}>
+      <Wire points={apiLine} color={C.cyan300} open={open} />
+      <Wire points={webhookLine} color={C.rose300} open={open} />
+      {open && <Label position={API_PATH.getPoint(0.5)} text="API" />}
+      {open && <Label position={webhookPath(TRAY).getPoint(0.45)} text="Webhook" />}
+      <Shop {...shop} open={open} mode={mode} onPick={onShop} />
+      <Airec busy={busy} />
+      <RoundedBox args={[2.9, 0.12, 1.6]} radius={0.05} position={[TRAY[0], 0.06, TRAY[2]]}>
+        <meshStandardMaterial color={C.cyan900} roughness={0.7} />
+      </RoundedBox>
+      {flights.map((flight) => (
+        <Flight key={flight.id} flight={flight} onLanded={onLanded} />
+      ))}
+      {parcels.map((delivery, i) => (
+        <Parcel
+          key={delivery.id}
+          delivery={delivery}
+          index={i}
+          selected={delivery.id === selectedId}
+          onSelect={onSelect}
+        />
+      ))}
     </Rig>
   );
 }

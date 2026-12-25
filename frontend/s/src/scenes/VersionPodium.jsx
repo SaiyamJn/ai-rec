@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
 import { MathUtils } from "three";
 import { C } from "./palette";
-import { Eased, Label, usePick } from "./parts";
+import { Eased, Ground, Label, usePick } from "./parts";
 import Rig from "./Rig";
 import Scene from "./Scene";
 
@@ -39,7 +39,11 @@ function Column({ entry, x, selected, onPick }) {
           <meshStandardMaterial color={entry.role === "champion" ? C.amber500 : C.ink} roughness={0.3} />
         </mesh>
       </Eased>
-      <Label position={[0, height + 1.3, 0]} strong={on} text={`v${entry.version}${entry.note ? ` ${entry.note}` : ""}`} />
+      <Label
+        position={[0, height + 1.3, 0]}
+        strong={on}
+        text={`v${entry.version}${entry.note ? ` ${entry.note}` : ""}`}
+      />
     </group>
   );
 }
@@ -50,11 +54,12 @@ export default function VersionPodium({ entries, selectedId, onSelect, className
   return (
     <Scene
       label="Model versions. The live version stands highest."
-      fit={[Math.max(shown.length * 1.9, 5), 5.8]}
+      fit={[Math.max(shown.length * 1.9, 5), 4.9]}
       from={[0, 0.28, 1]}
       className={className}
     >
       <Rig sway={0.2} speed={0.13} tilt={0}>
+        <Ground y={-1.7} />
         {shown.map((entry, i) => (
           <Column
             key={entry.id}

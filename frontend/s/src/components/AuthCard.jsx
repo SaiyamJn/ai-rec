@@ -35,7 +35,7 @@ export default function AuthCard({ title, children, switchText, switchTo, switch
   }, []);
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[minmax(440px,1fr)_1.4fr] font-third bg-white">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[minmax(440px,1fr)_1.4fr] font-third bg-white">
       <main className="flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-sm">
           <Link href="/" className="inline-flex items-center gap-3 mb-10">

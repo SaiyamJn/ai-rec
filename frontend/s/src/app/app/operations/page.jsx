@@ -35,7 +35,9 @@ import {
 import useServiceHealth from "@/hooks/useServiceHealth";
 import { EventHelix, SplitFlow, VersionPodium, WorkspaceMap } from "@/scenes";
 
-const SectionTitle = ({ children }) => <h2 className="text-lg font-bold text-slate-900 font-third">{children}</h2>;
+const SectionTitle = ({ children }) => (
+  <h2 className="text-lg font-bold text-slate-900 font-third wrap-anywhere">{children}</h2>
+);
 const Loading = () => <p className="text-sm text-slate-500 font-third py-8 text-center">Loading…</p>;
 
 /** Loads `path` from the ML backend; optionally again every `everyMs`. */
@@ -196,7 +198,7 @@ function RegistryTab() {
   const { data: projects, error } = useBackend("/projects/");
   const [selected, setSelected] = useState(null);
   return (
-    <div className="grid lg:grid-cols-2 gap-6 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       <Card className="p-6 space-y-4">
         <SectionTitle>Projects</SectionTitle>
         {error && <ErrorNote>{error}</ErrorNote>}
@@ -275,7 +277,7 @@ function CreateExperiment({ onCreated }) {
     <Card className="p-6">
       <form onSubmit={submit} className="space-y-5">
         <SectionTitle>New experiment</SectionTitle>
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Field label="Name">
             <Input required {...bind("name")} />
           </Field>
@@ -411,7 +413,7 @@ function ExperimentsTab() {
         </EmptyState>
       )}
       {experiments?.length > 0 && (
-        <div className="grid lg:grid-cols-2 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <Card className="p-6 space-y-3">
             {experiments.map((e) => (
               <button
@@ -537,7 +539,7 @@ function ServingCard({ project }) {
       </div>
       {error && <ErrorNote>{error}</ErrorNote>}
       {controls && (
-        <div className="grid md:grid-cols-3 gap-6 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"

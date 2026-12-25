@@ -1,27 +1,27 @@
 import express from "express";
-import axios from "axios";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../db/index.js";
-import { usage } from "../db/schema.js";
+import { apps } from "../db/schema.js";
 import { emitEvent } from "../kafka/producer.js";
 import { cacheGetOrSet } from "../utils/cache.js";
 import { mlGet, sendMlError } from "../utils/mlBackend.js";
+import { deliver } from "../utils/webhook.js";
 
 const router = express.Router();
-
-const WEBHOOK_TIMEOUT_MS = 10000;
 
 const MAX_RESULTS = 50;
 const RESERVED = ["item_title", "user_id", "n"]; // sent to the ML backend next to the filters
 
 const id = z.union([z.string(), z.number()]).nullish();
+const value = z.union([z.string(), z.number()]);
+const range = z.strictObject({ min: z.number().optional(), max: z.number().optional() });
 const recommendBodySchema = z.object({
   project_id: z.coerce.number().int().positive(),
   item_title: z.string().trim().min(1).nullish(),
   user_id: id,
   filters: z
-    .record(z.string(), z.union([z.string(), z.number()]))
+    .record(z.string(), z.union([value, z.array(value).min(1).max(50), range]))
     .refine((filters) => !RESERVED.some((name) => name in filters), `Filters cannot be named ${RESERVED.join(", ")}`)
     .optional(),
   n: z.number().int().min(1).max(MAX_RESULTS).default(10),
@@ -29,8 +29,11 @@ const recommendBodySchema = z.object({
   correlation_id: id,
 });
 
-function fetchRecommendations({ project_id, item_title, user_id, filters, n }) {
-  const params = { ...filters, n };
+function fetchRecommendations({ project_id, item_title, user_id, filters = {}, n }) {
+  const params = { n };
+  for (const [name, wanted] of Object.entries(filters)) {
+    params[name] = typeof wanted === "object" ? JSON.stringify(wanted) : wanted; // lists and ranges travel as JSON
+  }
   if (item_title) params.item_title = item_title;
   if (user_id != null) params.user_id = user_id;
   return mlGet(`/project/${project_id}/recommendations`, params);
@@ -39,7 +42,7 @@ function fetchRecommendations({ project_id, item_title, user_id, filters, n }) {
 router.post("/", async (req, res) => {
   const parsed = recommendBodySchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request body", details: parsed.error.flatten() });
+    return res.status(400).json({ error: z.prettifyError(parsed.error) });
   }
   const { project_id, item_title, user_id, filters, n, session_id, correlation_id } = parsed.data;
   const query = { project_id, item_title, user_id, filters, n };
@@ -57,10 +60,10 @@ router.post("/", async (req, res) => {
   res.json(payload);
 
   // Bookkeeping after the response: none of it may fail the caller's request.
-  db.insert(usage)
-    .values({ app_name: app.app_name, usage_count: 1 })
-    .onConflictDoUpdate({ target: usage.app_name, set: { usage_count: sql`${usage.usage_count} + 1` } })
-    .catch((err) => console.error("Usage update failed:", err.message));
+  db.update(apps)
+    .set({ request_count: sql`${apps.request_count} + 1` })
+    .where(eq(apps.id, app.id))
+    .catch((err) => console.error("Counting the request failed:", err.message));
 
   emitEvent({
     event_type: "recommendation_served",
@@ -79,11 +82,7 @@ router.post("/", async (req, res) => {
     })),
   });
 
-  if (app.webhook_url) {
-    axios
-      .post(app.webhook_url, payload, { timeout: WEBHOOK_TIMEOUT_MS })
-      .catch((err) => console.warn(`Webhook push to ${app.app_name} failed: ${err.message}`));
-  }
+  if (app.webhook_url) deliver(app, { event: "recommendations", project_id, correlation_id, ...payload });
 });
 
 export default router;

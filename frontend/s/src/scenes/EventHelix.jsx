@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { Line } from "@react-three/drei";
 import { C } from "./palette";
-import { Ball, Label } from "./parts";
+import { Ball, Ground, Label } from "./parts";
 import Rig from "./Rig";
 import Scene from "./Scene";
 
@@ -25,6 +25,7 @@ export default function EventHelix({ events, selectedId, onSelect, className }) 
   return (
     <Scene label="Recent events, newest on the right" fit={[11.4, 3.6]} from={[0, 0.15, 1]} className={className}>
       <Rig sway={0.15} speed={0.12} tilt={0}>
+        <Ground y={-1.5} />
         <Line points={points} color={C.slate300} lineWidth={1.5} />
         {shown.map((event, i) => (
           <group key={event.event_id}>

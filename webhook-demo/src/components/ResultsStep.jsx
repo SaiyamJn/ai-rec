@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Copy, Eye, Loader2, MousePointerClick, SkipForward, Star } from "lucide-react";
-import { itemName } from "@/lib/delivery";
+import { itemName, matchPercent } from "@/lib/delivery";
 import { Button, Panel, Problem } from "./ui";
 
 const ACTIONS = [
@@ -46,10 +46,28 @@ function Feedback({ feedback, onFeedback }) {
         <Problem>{feedback.error}</Problem>
       ) : (
         <p role="status" className="text-sm text-slate-600">
-          {feedback?.count ? `AiREC accepted ${feedback.count} event${feedback.count > 1 ? "s" : ""}.` : "What does your shopper do?"}
+          {feedback?.count
+            ? `AiREC accepted ${feedback.count} event${feedback.count > 1 ? "s" : ""}.`
+            : "What does your shopper do?"}
         </p>
       )}
     </div>
+  );
+}
+
+/** Why an item is in the list: what was asked for with a tick or a cross, then what else speaks for it. */
+function Facts({ facts }) {
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+      {facts.map(({ name, label, value, unit, ok, count }) => (
+        <li key={name} className={ok === undefined ? "" : ok ? "font-bold text-cyan-800" : "font-bold text-rose-700"}>
+          {ok !== undefined && (ok ? "✓ " : "✗ ")}
+          {label}: {typeof value === "number" ? value.toLocaleString() : value}
+          {unit && (unit === "%" ? "%" : ` ${unit}`)}
+          {count !== undefined && ` (${count} rating${count === 1 ? "" : "s"})`}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -107,13 +125,22 @@ function WebhookNote({ delivery, call, late, connected, onOpen }) {
   return (
     <Problem>
       {connected
-        ? "The API answered, but no webhook arrived. AiREC could not reach the webhook address. Register the app again, and change whether AiREC runs in Docker."
+        ? "The API answered, but no webhook arrived. Check the webhook address under “Your app”."
         : "This page lost the connection to its own server, so it cannot show new webhooks."}
     </Problem>
   );
 }
 
-export default function ResultsStep({ call, active, onActive, feedback, onFeedback, webhook, onAskAgain, onOtherKind }) {
+export default function ResultsStep({
+  call,
+  active,
+  onActive,
+  feedback,
+  onFeedback,
+  webhook,
+  onAskAgain,
+  onOtherKind,
+}) {
   const items = call.body.recommendations;
   const activeRef = useRef(null);
   useEffect(() => {
@@ -141,11 +168,33 @@ export default function ResultsStep({ call, active, onActive, feedback, onFeedba
                     className="w-full flex items-center gap-3 px-4 py-3 text-left cursor-pointer"
                   >
                     <span className="w-5 text-sm font-bold text-slate-500">{i + 1}</span>
-                    <span className="flex-1 min-w-0 font-bold text-slate-900 break-words">{itemName(item)}</span>
-                    <span className="text-xs text-slate-600">{state.join(", ")}</span>
-                    <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`} />
+                    <span className="flex-1 min-w-0 space-y-1.5">
+                      <span className="flex justify-between gap-3 font-bold text-slate-900">
+                        <span className="min-w-0 break-words">{itemName(item)}</span>
+                        {item.score != null && (
+                          <span className="whitespace-nowrap">{matchPercent(item.score)} match</span>
+                        )}
+                      </span>
+                      {item.score != null && (
+                        <span className="block h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                          <span
+                            className="block h-full rounded-full bg-rose-600"
+                            style={{ width: `${item.score * 100}%` }}
+                          />
+                        </span>
+                      )}
+                      <Facts facts={item.facts} />
+                      {state.length > 0 && (
+                        <span className="block text-xs text-slate-600">You: {state.join(", ")}</span>
+                      )}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`}
+                    />
                   </button>
-                  {open && <Feedback feedback={feedback[i]} onFeedback={(type, fields) => onFeedback(i, type, fields)} />}
+                  {open && (
+                    <Feedback feedback={feedback[i]} onFeedback={(type, fields) => onFeedback(i, type, fields)} />
+                  )}
                 </li>
               );
             })}

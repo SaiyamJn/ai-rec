@@ -9,7 +9,7 @@ AiREC is a multi-service recommendation platform. Upload CSV data, train a recom
 | Frontend (`frontend/s`) | 5173 | Dashboard (Next.js, three.js) |
 | Auth (`backend/auth`) | 8080 | Sign-up, login, Google sign-in, JWT |
 | ML backend (`backend/back2`) | 8000 | Projects, training, recommendations, domain agents, experiments |
-| Webhooks (`backend/webhooks_services`) | 3001 | App registration, API keys, public recommend API, feedback events |
+| Webhooks (`backend/webhooks_services`) | 3001 | App registration, API keys, public recommend API, feedback events, webhooks to registered apps |
 | Webhooks consumer | n/a | Stores Kafka events, updates summaries, triggers retraining |
 | PostgreSQL | 5432 | Main database (one schema per service) |
 | Kafka | 9092 | Event stream |
@@ -29,7 +29,7 @@ Open `http://localhost:5173`. For Google sign-in, set `GOOGLE_CLIENT_ID` and `GO
 
 Needs Node 20 or later, Python 3.11 and a PostgreSQL database. Each service creates its own schema and tables when it starts.
 
-1. Copy `.env.example` to `.env` in `backend/auth`, `backend/back2` and `backend/webhooks_services`, and fill in the values. `JWT_SECRET` must match between auth and back2; `BACK2_INTERNAL_KEY` must match between back2 and webhooks.
+1. Copy `.env.example` to `.env` in `backend/auth`, `backend/back2` and `backend/webhooks_services`, and fill in the values. `JWT_SECRET` must be the same in all three; `BACK2_INTERNAL_KEY` must match between back2 and webhooks.
 2. Start each service in its own terminal:
 
 ```bash
@@ -59,12 +59,12 @@ To check a service's database settings, run `node ../../scripts/test-db-connecti
 
 ## Use the recommend API
 
-Register an application on the Webhooks page to get an API key, then:
+Sign in and register an application on the Webhooks page to get an API key, then:
 
 ```bash
 curl -X POST http://localhost:3001/api/recommend \
   -H "x-api-key: YOUR_API_KEY" -H "Content-Type: application/json" \
-  -d '{"project_id": 12, "item_title": "The Matrix"}'
+  -d '{"project_id": 12, "n": 5, "filters": {"mode": "air", "cities_served": ["Bangalore", "Delhi"], "cost_per_kg": {"max": 5}}}'
 ```
 
 | Model type | Trained from | Send |
@@ -74,11 +74,24 @@ curl -X POST http://localhost:3001/api/recommend \
 | Collaborative | Ratings file | `user_id` |
 | Hybrid | Items and ratings files | `item_title`, `filters`, or both |
 
-`filters` is an object of column names and wanted values, such as `{"mode": "air", "cost_per_kg": 5}`. `n` sets the number of results (1 to 50, 10 if left out).
+`filters` is an object of column names and what you need there:
+
+| Value | Means |
+|---|---|
+| `"air"` | This value |
+| `["Bangalore", "Delhi"]` | Any of these. In a column that lists several values, all of them |
+| `{"min": 2, "max": 5}` | A number in this range; either end can be left out |
+| `5` | A number as close to this as possible |
+
+`n` sets the number of results (1 to 50, 10 if left out).
+
+Each recommendation has a `title`, a `score` from 0 to 1 (`null` when the request asks for nothing in particular), `matches_all` (whether it meets every filter) and `facts`: the values behind the score, with `ok` telling whether each filter is met. Results that miss a filter come after all results that meet every one.
 
 With the same key, `GET /api/models` lists every trained model, and `GET /api/models/{id}` gives the items, users and filters a request to that model can use (up to 200 values each).
 
-To go through all of this as a customer would, including the webhook, run the app in `webhook-demo/` (see its README).
+If the application has a webhook URL, AiREC posts the same recommendations there, and tells it when a model has been trained. `X-AiREC-Signature` holds `sha256=` and the HMAC-SHA256 of the request body, made with the API key, so the receiver can check who sent it. A webhook is sent once, and has 10 seconds to be answered.
+
+To go through all of this as a customer would, including the webhook, run the website in `webhook-demo/` (see its README).
 
 ## Main endpoints
 
@@ -86,7 +99,7 @@ To go through all of this as a customer would, including the webhook, run the ap
 
 **ML backend** (full list at `http://localhost:8000/docs`): `POST /create-project/`, `GET /projects/`, `GET /project/{id}/status`, `GET /project/{id}/recommendations`, `POST /project/{id}/retrain`
 
-**Webhooks:** `POST /api/apps/register`, `GET /api/apps`, `GET /api/apps/usage`, `GET /api/models`, `GET /api/models/{id}`, `POST /api/recommend`, `POST /api/events/{click|rating|skip|dwell}`, `GET /api/webhooks/metrics`
+**Webhooks,** for signed-in users: `GET /api/apps`, `POST /api/apps/register`, `PATCH /api/apps/{id}`, `DELETE /api/apps/{id}`, `POST /api/apps/{id}/test`. With an API key: `GET /api/me`, `GET /api/models`, `GET /api/models/{id}`, `POST /api/recommend`, `POST /api/events/{click|rating|skip|dwell}`. Open: `GET /api/webhooks/metrics`
 
 ## Repository layout
 
@@ -97,7 +110,8 @@ backend/
     saas_api.py           routes and training pipeline
     dynamic_recommender.py  MLflow wrapper that loads and serves every model type
     ParameterDriven.py, Content.py, Collaborative.py   the models
-    superagent.py         chat message parsing
+    superagent.py, understanding.py, places.py   the chat: what a message asks for, and the answer in words
+    columns.py            what a table's columns hold and mean
     experiment_service.py A/B experiments
   webhooks_services/    Express service, plus workers/ for the consumer and rollups
   agent_datasets/       sample logistics and supply chain CSVs
@@ -106,7 +120,7 @@ frontend/s/src/
   scenes/               the 3D scenes
   components/, hooks/, context/
   api.js                every request to the three services
-webhook-demo/           separate app that plays a customer: registers, asks for recommendations, receives webhooks
+webhook-demo/           separate website that plays a customer: uses an API key, asks for recommendations, receives webhooks
 k8s/                    Kubernetes manifests
 scripts/deploy/         deploy.sh, rollback.sh
 scripts/dr/             backup.sh, restore.sh

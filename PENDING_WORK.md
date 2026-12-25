@@ -20,6 +20,8 @@ This file tracks pending and completed work against the target SuperAgent archit
 - `[x]` Request validation using Zod on key auth and webhook routes
 - `[x]` Route-level rate limiting on auth and webhook-sensitive endpoints
 - `[x]` Redis-backed caching for recommendation proxy path
+- `[x]` Sign-in and per-user ownership for registered applications; signed webhooks
+- `[x]` SuperAgent sessions stored in the database
 
 ## Implemented but Runtime-Dependent
 
@@ -30,9 +32,8 @@ This file tracks pending and completed work against the target SuperAgent archit
 
 ## High Priority Pending
 
-- `[ ]` Authentication and per-user ownership for `/api/apps` and `/api/apps/usage` (they currently return every API key).
+- `[ ]` Limit an API key to its owner's projects (any key can currently use every trained model).
 - `[ ]` Resilience controls: retry policy, circuit breaker, timeout, fallback strategy.
-- `[ ]` Persistent SuperAgent session management (replace in-memory/session-local behavior).
 - `[ ]` Unified cache strategy for frequently requested recommendation/context option endpoints.
 
 ## SuperAgent Architecture Gaps
@@ -83,7 +84,7 @@ The separate agent service (contracts, registry, mediator, federated data hooks,
 
 ### Milestone 1: Production MVP Hardening
 
-- `[ ]` Persistent sessions
+- `[x]` Persistent sessions
 - `[ ]` Resilience manager
 - `[x]` Cache service (Redis-based recommendation caching)
 - `[~]` Basic API gateway policies (partially covered by service-level validation + rate limits)

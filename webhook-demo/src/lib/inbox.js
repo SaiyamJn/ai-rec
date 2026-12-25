@@ -29,8 +29,8 @@ export function clearDeliveries() {
   publish();
 }
 
-export function addDelivery({ body, valid, size, answer }) {
-  const delivery = { id: crypto.randomUUID(), receivedAt: Date.now(), body, valid, size, answer };
+export function addDelivery({ body, size, answer }) {
+  const delivery = { id: crypto.randomUUID(), receivedAt: Date.now(), body, size, answer };
   store.deliveries = [delivery, ...store.deliveries].slice(0, MAX_DELIVERIES);
   publish();
 }

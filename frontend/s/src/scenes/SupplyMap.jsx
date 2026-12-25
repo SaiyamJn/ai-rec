@@ -6,7 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
 import { QuadraticBezierCurve3, Vector3 } from "three";
 import { C } from "./palette";
-import { Eased, HitBox, Label, usePick } from "./parts";
+import { Eased, Ground, HitBox, Label, usePick } from "./parts";
 import Rig from "./Rig";
 import Scene from "./Scene";
 
@@ -111,12 +111,12 @@ const Boxes = () => (
 );
 
 const PLACES = {
-  supply_chain_suppliers: { Model: Factory, position: [-2.5, 0, -1.5] },
-  supply_chain_materials: { Model: Materials, position: [0, 0, -1.8] },
-  supply_chain_skus: { Model: Boxes, position: [2.5, 0, -1.5] },
-  logistics_carriers: { Model: Truck, position: [-2.5, 0, 1.3] },
-  logistics_lanes: { Model: Lane, position: [0, 0, 1.6] },
-  logistics_warehouses: { Model: Warehouse, position: [2.5, 0, 1.3] },
+  supply_chain_suppliers: { Model: Factory, position: [-2.8, 0, -1.75] },
+  supply_chain_materials: { Model: Materials, position: [0, 0, -1.9] },
+  supply_chain_skus: { Model: Boxes, position: [2.8, 0, -1.75] },
+  logistics_carriers: { Model: Truck, position: [-2.8, 0, 1.75] },
+  logistics_lanes: { Model: Lane, position: [0, 0, 1.9] },
+  logistics_warehouses: { Model: Warehouse, position: [2.8, 0, 1.75] },
 };
 
 function Place({ domain, selected, onPick }) {
@@ -128,11 +128,15 @@ function Place({ domain, selected, onPick }) {
         <cylinderGeometry args={[1.12, 1.12, 0.1, 48]} />
         <meshStandardMaterial color={selected ? C.rose500 : hovered ? C.rose300 : "#ffffff"} roughness={0.6} />
       </mesh>
-      <Eased position={[0, selected ? 0.3 : hovered ? 0.12 : 0, 0]} scale={selected ? 1.12 : 0.95} spin={selected ? 0.7 : 0}>
+      <Eased
+        position={[0, selected ? 0.3 : hovered ? 0.12 : 0, 0]}
+        scale={selected ? 1.12 : 0.95}
+        spin={selected ? 0.7 : 0}
+      >
         <HitBox args={[1.7, 1.4, 1.3]} position={[0, 0.7, 0]} />
         <Model />
       </Eased>
-      <Label position={[0, selected ? 1.85 : 1.5, 0]} text={domain.label} strong={selected || hovered} />
+      <Label position={[0, 0, 1.25]} text={domain.label} strong={selected || hovered} />
     </group>
   );
 }
@@ -140,11 +144,12 @@ function Place({ domain, selected, onPick }) {
 /** The six prebuilt domains as places on a map. Click one to choose it. */
 export default function SupplyMap({ domains, selectedId, onSelect, className }) {
   return (
-    <Scene label="Map of the prebuilt domains" fit={[9.8, 7.2]} from={[0, 0.75, 1]} className={className}>
+    <Scene label="Map of the prebuilt domains" fit={[10.2, 7.2]} from={[0, 0.95, 1]} className={className}>
       <Rig sway={0.18} speed={0.1} tilt={0}>
+        <Ground y={-0.48} />
         <group position={[0, -0.1, 0]}>
-          <mesh position={[0, -0.25, 0]} scale={[1.35, 1, 1]}>
-            <cylinderGeometry args={[3.3, 3.4, 0.25, 96]} />
+          <mesh position={[0, -0.25, 0]} scale={[1.3, 1, 1]}>
+            <cylinderGeometry args={[3.75, 3.85, 0.25, 96]} />
             <meshStandardMaterial color={C.cyan300} roughness={0.8} />
           </mesh>
           {domains.map((domain) => (

@@ -1,36 +1,37 @@
 "use client";
 
 import Gallery from "./Gallery";
+import { C } from "./palette";
 import Picker from "./Picker";
 import Plaza from "./Plaza";
 import Scene from "./Scene";
 import Shelf from "./Shelf";
 import Station from "./Station";
 
-/** How the camera sees each station. */
-const VIEWS = {
-  plaza: { fit: [14, 7.6], from: [0, 0.42, 1] },
-  gallery: { fit: [8.6, 10], from: [0, 0.3, 1] },
-  picker: { fit: [10.4, 8.6], from: [0, 0.62, 1] },
-  shelf: { fit: [10, 9], from: [0, 0.45, 1] },
-};
+const RADIUS = 4.6;
 
-/** The 3D side of the app: one station per step, on one stage. */
+/** The 3D side of the app: a round stage, on which each step puts its own things. */
 export default function Stage({ station, label, plaza, gallery, picker, shelf, className }) {
   return (
-    <Scene label={label} view={VIEWS[station]} className={className}>
-      <Station active={station === "plaza"}>
-        <Plaza {...plaza} />
-      </Station>
-      <Station active={station === "gallery"}>
-        <Gallery {...gallery} />
-      </Station>
-      <Station active={station === "picker"}>
-        <Picker {...picker} />
-      </Station>
-      <Station active={station === "shelf"}>
-        <Shelf {...shelf} />
-      </Station>
+    <Scene label={label} fit={[10, 8.4]} from={[0, 0.8, 1]} className={className}>
+      <group position={[0, -0.5, 0]}>
+        <mesh position={[0, -0.2, 0]}>
+          <cylinderGeometry args={[RADIUS, RADIUS + 0.1, 0.4, 128]} />
+          <meshStandardMaterial color={C.cyan700} roughness={0.8} />
+        </mesh>
+        <Station active={station === "plaza"}>
+          <Plaza {...plaza} />
+        </Station>
+        <Station active={station === "gallery"}>
+          <Gallery {...gallery} />
+        </Station>
+        <Station active={station === "picker"}>
+          <Picker {...picker} />
+        </Station>
+        <Station active={station === "shelf"}>
+          <Shelf {...shelf} />
+        </Station>
+      </group>
     </Scene>
   );
 }

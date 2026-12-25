@@ -4,6 +4,15 @@ import { ArrowRight, RefreshCw } from "lucide-react";
 import { KINDS } from "@/lib/kinds";
 import { Button, Panel, Problem, Select } from "./ui";
 
+/** "logistics_carriers_20261225_183504" -> "Logistics carriers". */
+const readable = (name) => {
+  const words = name
+    .replace(/_\d{8}_\d{6}$/, "")
+    .replaceAll("_", " ")
+    .trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
 export default function KindStep({ models, error, kindId, onKind, modelId, onModel, onReload, onNext }) {
   const ofKind = (id) => models.filter((m) => m.model_type === id);
   const choices = kindId ? ofKind(kindId) : [];
@@ -51,7 +60,7 @@ export default function KindStep({ models, error, kindId, onKind, modelId, onMod
           <Select label="Model" value={modelId} onChange={(e) => onModel(Number(e.target.value))}>
             {choices.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.name} (#{m.id})
+                {readable(m.name)} (#{m.id})
               </option>
             ))}
           </Select>

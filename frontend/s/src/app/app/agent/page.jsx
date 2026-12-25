@@ -1,51 +1,68 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Send } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { Loader2, RotateCcw, Send } from "lucide-react";
 import { backend } from "@/api";
 import RecommendationList from "@/components/RecommendationList";
-import { Button, Card, ErrorNote, Field, Input, PageShell, Select } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, Input, PageShell, Pill, Select } from "@/components/ui";
 import { DOMAIN_GROUPS } from "@/domains";
 import { AgentOrb } from "@/scenes";
+import { GROUP_COLORS } from "@/scenes/palette";
 
-const DOMAINS = Object.values(DOMAIN_GROUPS).flatMap((group) =>
-  group.domains.map((d) => ({ id: d.id, label: `${group.label}: ${d.label}` })),
+const DOMAINS = Object.values(DOMAIN_GROUPS).flatMap((group) => group.domains);
+const nameOf = (id) => DOMAINS.find((d) => d.id === id).label;
+const EXAMPLES = [
+  "The best carrier and warehouse to go from Bangalore to Delhi by air",
+  "A cold storage warehouse in Mumbai for 500 pallets",
+  "Cheap electronics suppliers with low risk",
+];
+const SHOWN = 3;
+
+const OptionButton = (props) => (
+  <button
+    type="button"
+    {...props}
+    className="px-3 py-1.5 rounded-full text-left text-xs font-bold border border-slate-300 bg-white hover:bg-cyan-50 cursor-pointer disabled:opacity-50"
+  />
 );
-const labelFor = (id) => DOMAINS.find((d) => d.id === id)?.label || id;
 
-function Reply({ data, isLast, onOption }) {
-  const constraints = Object.entries(data.used_context || {});
-  const recommendations = data.results?.[0]?.recommendations;
-  if (data.status === "clarify") {
-    return (
-      <div className="space-y-3">
-        <p>{data.question.prompt}</p>
-        {isLast && (
-          <div className="flex flex-wrap gap-2">
-            {(data.question.options || []).map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => onOption(data.question.key, option)}
-                className="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white hover:bg-cyan-50 cursor-pointer"
-              >
-                {data.question.key === "target_domain" ? labelFor(option) : option}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
+const Notes = ({ notes }) =>
+  notes.map((note) => (
+    <p key={note} className="text-sm text-amber-800">
+      {note}
+    </p>
+  ));
+
+/** The answer for one kind of thing, such as carriers. `color` is what it has in the 3D view, if it is there. */
+function Section({ result, color, active, onActive }) {
+  const { domain_slug, project_id, summary, criteria, notes, recommendations } = result;
   return (
-    <div className="space-y-3">
-      <p className="text-xs text-slate-500">
-        {labelFor(data.target_domain)}
-        {constraints.length > 0 && ` · ${constraints.map(([k, v]) => `${k}=${v}`).join(", ")}`}
-      </p>
-      {data.answer_text && <p className="whitespace-pre-wrap">{data.answer_text}</p>}
-      {(recommendations?.length > 0 || !data.answer_text) && <RecommendationList items={recommendations} />}
-    </div>
+    <section className="min-w-0 space-y-3">
+      <h2 className="flex items-center gap-2 text-xl font-bold font-main text-slate-900">
+        {color && <span className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />}
+        {nameOf(domain_slug)}
+      </h2>
+      <p className="text-slate-800">{summary}</p>
+      {criteria.length > 0 && (
+        <p className="flex flex-wrap gap-2" aria-label="What was understood">
+          {criteria.map(({ name, label, text }) => (
+            <Pill key={`${name}${text}`} className="bg-cyan-50 text-cyan-900 !whitespace-normal">
+              {label}: {text}
+            </Pill>
+          ))}
+        </p>
+      )}
+      <Notes notes={notes} />
+      {project_id === null && (
+        <Link href="/app/domains" className="font-bold text-cyan-800 underline underline-offset-4">
+          Train it on the Logistics & supply page
+        </Link>
+      )}
+      {recommendations.length > 0 && (
+        <RecommendationList items={recommendations} first={SHOWN} active={active} onActive={onActive} />
+      )}
+    </section>
   );
 }
 
@@ -54,21 +71,33 @@ export default function SuperAgent() {
   const [domain, setDomain] = useState("");
   const [count, setCount] = useState(10);
   const [message, setMessage] = useState("");
-  const [transcript, setTranscript] = useState([]); // { text } from the user, { data } from the agent
+  const [talk, setTalk] = useState([]); // { text, answer }, where answer is null until it arrives
+  const [active, setActive] = useState(null); // { group, index } of a result of the last answer
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
-  const logRef = useRef(null);
-  const inputRef = useRef(null);
+  const lastRef = useRef(null);
+
+  const latest = talk.findLast((turn) => turn.answer?.results.length)?.answer;
+  const groups = useMemo(
+    () =>
+      (latest?.results || [])
+        .filter((r) => r.recommendations.length)
+        .map((r) => ({ id: r.domain_slug, name: nameOf(r.domain_slug), items: r.recommendations })),
+    [latest],
+  );
 
   useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  }, [transcript]);
+    lastRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [talk]);
 
-  const ask = async (text, targetDomain) => {
-    setRunning(true);
+  const ask = async (text, targetDomain = domain) => {
+    setMessage("");
     setError("");
+    setActive(null);
+    setRunning(true);
+    setTalk((t) => [...t, { text, answer: null }]);
     try {
-      const data = await backend("/superagent/v1/chat", {
+      const answer = await backend("/superagent/v1/chat", {
         method: "POST",
         json: {
           session_id: sessionId || undefined,
@@ -77,10 +106,12 @@ export default function SuperAgent() {
           n: Number(count) || 10,
         },
       });
-      setSessionId(data.session_id);
-      setTranscript((t) => [...t, { data }]);
+      setSessionId(answer.session_id);
+      setTalk((t) => [...t.slice(0, -1), { text, answer }]);
     } catch (err) {
       setError(err.message);
+      setTalk((t) => t.slice(0, -1));
+      setMessage(text); // to try again
     } finally {
       setRunning(false);
     }
@@ -88,25 +119,12 @@ export default function SuperAgent() {
 
   const submit = (e) => {
     e.preventDefault();
-    const text = message.trim();
-    if (!text) return;
-    setMessage("");
-    setTranscript((t) => [...t, { text }]);
-    ask(text, domain);
+    if (message.trim()) ask(message.trim());
   };
 
-  const onOption = (key, option) => {
-    if (key === "target_domain") {
-      setDomain(option);
-      ask(transcript.findLast((m) => m.text).text, option);
-    } else {
-      setMessage((prev) => `${prev.trim()} ${option}=`.trim());
-      inputRef.current?.focus();
-    }
-  };
-
-  const clear = () => {
-    setTranscript([]);
+  const startOver = () => {
+    setTalk([]);
+    setActive(null);
     setMessage("");
     setError("");
     setSessionId(null);
@@ -114,76 +132,129 @@ export default function SuperAgent() {
 
   return (
     <PageShell
-      narrow
-      scene={
-        <div className="hidden sm:block w-56 h-56 shrink-0">
-          <AgentOrb thinking={running} className="h-full" />
-        </div>
-      }
       title="Ask for recommendations"
-      description="Say what you need in plain words, or give exact constraints as column=value. The chat remembers earlier constraints until you change them or clear it."
+      description="Say what you need in plain words. The agent works out what to look for, asks your trained models, and remembers what you said until you start over."
     >
-      <Card className="p-6 space-y-5">
-        <div className="grid sm:grid-cols-[1fr_140px] gap-4">
-          <Field label="Domain">
-            <Select value={domain} onChange={(e) => setDomain(e.target.value)}>
-              <option value="">Work it out from my message</option>
-              {DOMAINS.map(({ id, label }) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <Field label="Results">
-            <Input type="number" min={1} max={50} value={count} onChange={(e) => setCount(e.target.value)} />
-          </Field>
-        </div>
-
-        <div
-          ref={logRef}
-          role="log"
-          className="rounded-2xl bg-slate-50 border border-slate-200 p-4 h-[420px] overflow-y-auto space-y-4 text-sm font-third text-slate-800"
-        >
-          {transcript.length === 0 && (
-            <p className="text-slate-500">
-              Try: <code>Recommend a carrier mode=road region=North</code>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8 items-start">
+        <aside className="lg:order-last lg:sticky lg:top-6 space-y-4">
+          <AgentOrb
+            thinking={running}
+            groups={groups}
+            active={active}
+            onActive={setActive}
+            className="h-[280px] lg:h-[340px]"
+          />
+          {groups.length > 0 && (
+            <p className="text-sm text-slate-600 font-third">
+              The closer to the agent, the better the match: how well a result fits what you asked for, and how good it
+              is.
             </p>
           )}
-          {transcript.map((m, i) =>
-            m.text ? (
-              <p
-                key={i}
-                className="ml-auto w-fit max-w-[80%] px-4 py-2 rounded-2xl bg-slate-900 text-white break-words"
-              >
-                {m.text}
-              </p>
-            ) : (
-              <Reply key={i} data={m.data} isLast={i === transcript.length - 1} onOption={onOption} />
-            ),
-          )}
-          {running && <p className="text-slate-500">Thinking…</p>}
+          <div className="grid grid-cols-[1fr_96px] gap-3">
+            <Field label="Look for">
+              <Select value={domain} onChange={(e) => setDomain(e.target.value)}>
+                <option value="">What my message says</option>
+                {DOMAINS.map(({ id, label }) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Results">
+              <Input type="number" min={1} max={50} value={count} onChange={(e) => setCount(e.target.value)} />
+            </Field>
+          </div>
+        </aside>
+
+        <div className="space-y-6 min-w-0">
+          <div role="log" className="space-y-8 font-third text-sm text-slate-800">
+            {talk.length === 0 && (
+              <div className="space-y-3">
+                <p className="text-slate-600">Try one of these:</p>
+                <div className="flex flex-wrap gap-2">
+                  {EXAMPLES.map((example) => (
+                    <OptionButton key={example} onClick={() => ask(example)}>
+                      {example}
+                    </OptionButton>
+                  ))}
+                </div>
+              </div>
+            )}
+            {talk.map(({ text, answer }, i) => {
+              const last = i === talk.length - 1;
+              return (
+                <div key={i} ref={last ? lastRef : null} className="space-y-5 scroll-mt-20">
+                  <p className="ml-auto w-fit max-w-[85%] px-4 py-2 rounded-2xl bg-slate-900 text-white break-words">
+                    {text}
+                  </p>
+                  {!answer && (
+                    <p className="flex items-center gap-2 text-slate-600">
+                      <Loader2 className="w-4 h-4 animate-spin" /> Asking your models…
+                    </p>
+                  )}
+                  {answer?.results.length === 0 && <p>{answer.answer_text}</p>}
+                  {answer?.notes.length > 0 && <Notes notes={answer.notes} />}
+                  {last && answer?.options.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {answer.options.map((option) => (
+                        <OptionButton key={option} disabled={running} onClick={() => ask(text, option)}>
+                          {nameOf(option)}
+                        </OptionButton>
+                      ))}
+                    </div>
+                  )}
+                  {answer?.results.length > 0 && (
+                    <div className={`grid gap-8 ${answer.results.length > 1 ? "xl:grid-cols-2" : ""}`}>
+                      {answer.results.map((result) => {
+                        const group = result.domain_slug;
+                        const mine = answer === latest;
+                        const place = mine && groups.length > 1 ? groups.findIndex((g) => g.id === group) : -1;
+                        return (
+                          <Section
+                            key={group}
+                            result={result}
+                            color={GROUP_COLORS[place]}
+                            active={mine && active?.group === group ? active.index : null}
+                            onActive={mine ? (index) => setActive(index === null ? null : { group, index }) : undefined}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <Card className="sticky bottom-4 z-20 p-3 space-y-3 !shadow-lg">
+            {error && <ErrorNote>{error}</ErrorNote>}
+            <form onSubmit={submit} className="flex gap-2">
+              <Input
+                aria-label="Message"
+                value={message}
+                maxLength={2000}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={latest ? "Such as “by road instead”" : "What do you need?"}
+              />
+              <Button type="submit" loading={running} disabled={!message.trim()} Icon={Send} className="max-sm:!px-4">
+                <span className="max-sm:sr-only">Send</span>
+              </Button>
+              {talk.length > 0 && (
+                <Button
+                  variant="secondary"
+                  disabled={running}
+                  onClick={startOver}
+                  Icon={RotateCcw}
+                  className="max-sm:!px-4"
+                >
+                  <span className="whitespace-nowrap max-sm:sr-only">Start over</span>
+                </Button>
+              )}
+            </form>
+          </Card>
         </div>
-
-        {error && <ErrorNote>{error}</ErrorNote>}
-
-        <form onSubmit={submit} className="flex flex-wrap gap-2">
-          <Input
-            ref={inputRef}
-            aria-label="Message"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Type your request…"
-            className="flex-1 min-w-[200px] !w-auto"
-          />
-          <Button type="submit" loading={running} Icon={Send}>
-            Send
-          </Button>
-          <Button variant="secondary" disabled={running || !transcript.length} onClick={clear}>
-            Clear
-          </Button>
-        </form>
-      </Card>
+      </div>
     </PageShell>
   );
 }

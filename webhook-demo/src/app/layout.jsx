@@ -7,7 +7,8 @@ const redHat = Red_Hat_Display({ subsets: ["latin"], variable: "--font-redhat" }
 
 export const metadata = {
   title: "Customer app for AiREC",
-  description: "Plays the part of a customer: registers an app, asks AiREC for recommendations and receives its webhooks.",
+  description:
+    "Plays the part of a customer: connects with its API key, asks AiREC for recommendations and receives its webhooks.",
 };
 
 export default function RootLayout({ children }) {

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { backend } from "@/api";
-import ConstraintFields from "@/components/ConstraintFields";
-import RecommendationList from "@/components/RecommendationList";
+import ConstraintFields, { toContext } from "@/components/ConstraintFields";
+import { ResultsWithMap } from "@/components/RecommendationList";
 import SearchableSelect from "@/components/SearchableSelect";
 import { Button, ErrorNote, Pill } from "@/components/ui";
 
@@ -41,8 +41,8 @@ export default function RecommendationTester({ project }) {
     const params = new URLSearchParams({ n: "10" });
     if (item) params.set("item_title", item);
     if (userId) params.set("user_id", userId);
-    for (const [key, value] of Object.entries(filters)) {
-      if (String(value).trim()) params.set(key, value);
+    for (const [column, wanted] of Object.entries(toContext(filters))) {
+      params.set(column, typeof wanted === "object" ? JSON.stringify(wanted) : wanted);
     }
     if (params.size === 1) {
       return setError(inputs.filters ? "Pick an item or at least one filter." : "Make a selection first.");
@@ -100,7 +100,7 @@ export default function RecommendationTester({ project }) {
 
       {inputs.filters && options?.feature_columns?.length > 0 && (
         <div>
-          <p className="text-sm font-bold text-slate-700 mb-2">Match on these values</p>
+          <p className="text-sm font-bold text-slate-700 mb-2">What matters</p>
           <ConstraintFields columns={options.feature_columns} value={filters} onChange={setFilters} />
         </div>
       )}
@@ -113,7 +113,7 @@ export default function RecommendationTester({ project }) {
         </Button>
       )}
 
-      {results && <RecommendationList map items={results} />}
+      {results && <ResultsWithMap items={results} />}
     </form>
   );
 }

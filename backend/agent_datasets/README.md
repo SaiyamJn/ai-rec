@@ -1,43 +1,26 @@
-# Agent Datasets (Starter Pack)
+# Sample data
 
-These CSVs are meant to be uploaded into the recommender UI (or used by your agents) to train the existing model types:
+Invented but consistent data for six domains, for trying out AiREC. The Domains page trains on it with "Train on sample data", and you can upload the files in Recommender Studio.
 
-- `content` and `parameter_driven`: use the `*_content.csv` file
-- `collaborative` and `hybrid`: use the `*_interactions.csv` file
+| Domain | Recommends (`target_column`) |
+|---|---|
+| `logistics_carriers` | `carrier_name` |
+| `logistics_lanes` | `lane_id` |
+| `logistics_warehouses` | `warehouse_id` |
+| `supply_chain_suppliers` | `supplier_name` |
+| `supply_chain_materials` | `material_id` |
+| `supply_chain_skus` | `sku_id` |
 
-## Column conventions
+Each domain has two files:
 
-- Content datasets include:
-  - `item_id` (string or numeric)
-  - `item_title` (human readable name)
-  - feature columns (any other columns you choose)
-  - `category` (optional target candidate)
-- Interaction datasets include:
-  - `user_id`
-  - `item_id`
-  - `rating` (typically 1-5)
+- `*_content.csv`: one row per item, with its `item_id`, its name and what is known about it. Cells such as `Delhi|Mumbai` hold several values.
+- `*_interactions.csv`: ratings from 1 to 5, with `user_id`, `item_id` and `rating`, and some figures about the work behind them.
 
-## Suggested model mappings
+| Model type | Files |
+|---|---|
+| Content | Items |
+| Parameter-driven | Items, with a target column |
+| Collaborative | Ratings |
+| Hybrid | Both |
 
-### Content model (`content`)
-Use `*_content.csv`:
-- `item_id` -> `item_id`
-- `item_title` -> `item_title`
-- `feature_cols` -> pick any of the other columns (common picks: `brand/model/fuel_type/body_style/year` for cars; `genres/year/director/language` for movies; `artist/genre/year/tempo_bpm/danceability/energy` for songs)
-
-### Parameter-driven model (`parameter_driven`)
-Use `*_content.csv`:
-- `target_column` -> pick `category` (recommended) or another column (e.g. `brand`, `genre`)
-- `feature_cols` -> pick any subset of the remaining columns
-
-### Collaborative model (`collaborative`)
-Use `*_interactions.csv`:
-- `user_id` -> `user_id`
-- `item_id` -> `item_id`
-- `rating` -> `rating`
-
-### Hybrid model (`hybrid`)
-Use:
-- Content part: `*_content.csv` (with `item_id`, `item_title`, and `feature_cols`)
-- Ratings part: `*_interactions.csv` (with `item_id` and `rating`)
-
+Places, distances, times and prices agree with each other, and ratings follow each item's quality and each user's taste, so a trained model has something to learn. `python generate_agent_datasets.py` builds the same files again (needs numpy and pandas).

@@ -1,22 +1,13 @@
-/** What AiREC sent: a copy of an API result, or word that a model finished training. */
-export function deliveryKind({ body }) {
-  if (Array.isArray(body?.recommendations)) return "recommendations";
-  if (body?.event === "model_ready") return "model_ready";
-  return "other";
-}
+/** The events AiREC sends. */
+export const EVENTS = { recommendations: "Recommendations", model_ready: "Model ready", test: "Test from AiREC" };
 
-export const KIND_LABELS = { recommendations: "Recommendations", model_ready: "Model ready", other: "Other payload" };
+export const eventOf = ({ body }) => (EVENTS[body?.event] ? body.event : "other");
 
-/** The API call whose result this webhook repeats, if there is one. */
-export function matchingCall(delivery, calls) {
-  if (deliveryKind(delivery) !== "recommendations") return null;
-  const sent = JSON.stringify(delivery.body.recommendations);
-  return (
-    calls.find(
-      (call) => call.ok && call.startedAt <= delivery.receivedAt && JSON.stringify(call.body.recommendations) === sent,
-    ) || null
-  );
-}
+/** The request whose result this webhook repeats, if this page sent it. */
+export const matchingCall = ({ body }, calls) =>
+  (body?.correlation_id && calls.find((call) => call.json.correlation_id === body.correlation_id)) || null;
 
-export const itemName = (r) => String(r.value ?? r.title ?? r.item_title ?? r.item_id ?? "Unnamed item");
-export const itemId = (r) => String(r.item_id ?? r.id ?? itemName(r));
+export const itemName = (r) => String(r.title ?? r.item_id ?? "Unnamed item");
+
+/** "97%". Only a perfect score shows as 100%. */
+export const matchPercent = (score) => `${score < 1 ? Math.min(Math.round(score * 100), 99) : 100}%`;

@@ -45,25 +45,24 @@ class RecommendationResponse(BaseModel):
     model_type: ModelType
     recommendations: List[Dict]
 
-class ProjectItemResponse(BaseModel):
-    id: str
-    title: str
-
 class ProjectUserResponse(BaseModel):
     id: str
 
 
 class ContextOptionColumn(BaseModel):
     name: str
+    label: str  # the name written for people, without its unit
+    unit: str = ""
+    column_type: str  # "numeric", "categorical", or "list" when an item can have several of the values
     values: List[str] = []
-    column_type: Optional[str] = None  # "numeric" | "categorical"
     numeric_range: Optional[Dict[str, float]] = None  # {"min": float, "max": float} for numeric columns
+    better: Optional[str] = None  # "low" or "high" for numbers where that is known, such as a cost
 
 
 class ContextOptionsResponse(BaseModel):
     target_column: str
     feature_columns: List[ContextOptionColumn]
-    target_values: Optional[List[str]] = None  # distinct values of target (e.g. movie/car titles) for "recommend based on this item"
+    target_values: List[str] = []  # what the model recommends, to ask for something similar
 
 
 class AgentContextOptionsResponse(ContextOptionsResponse):

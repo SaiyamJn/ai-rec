@@ -15,7 +15,15 @@ const DUST = (() => {
   return new Float32Array(Array.from({ length: 700 }, () => inBall(random, 6)).flat());
 })();
 
-function Films({ selected, onSelect }) {
+/** Where to name a film: on the side that faces away from the selected one, so the names spread out around it. */
+function labelSpot({ position }, { position: center }, distance) {
+  const away = position.map((v, axis) => v - center[axis]);
+  const length = Math.hypot(...away);
+  if (!length) return [position[0], position[1] + distance, position[2]];
+  return position.map((v, axis) => v + (away[axis] / length) * distance);
+}
+
+function Films({ selected, onSelect, nameMatches }) {
   const [hovered, setHovered] = useState(null);
   const matches = useMemo(() => closest(selected), [selected]);
 
@@ -42,7 +50,7 @@ function Films({ selected, onSelect }) {
       {FILMS.map((film, i) => {
         const isSelected = i === selected;
         const isMatch = matches.includes(i);
-        const shown = isSelected || isMatch || i === hovered;
+        const shown = isSelected || i === hovered || (isMatch && nameMatches);
         const radius = isSelected ? 0.32 : isMatch ? 0.22 : i === hovered ? 0.2 : 0.13;
         return (
           <group key={film.title}>
@@ -54,11 +62,7 @@ function Films({ selected, onSelect }) {
               onHover={onSelect && ((on) => setHovered(on ? i : null))}
             />
             {shown && (
-              <Label
-                position={[film.position[0], film.position[1] + radius + 0.22, film.position[2]]}
-                strong={isSelected}
-                text={film.title}
-              />
+              <Label position={labelSpot(film, FILMS[selected], radius + 0.3)} strong={isSelected} text={film.title} />
             )}
           </group>
         );
@@ -76,13 +80,13 @@ function Beside({ on, children }) {
   return <group position={[shift, 0, 0]}>{children}</group>;
 }
 
-/** The example catalog as a map: a film is joined to its five closest matches. */
+/** The example catalog as a map: a film is joined to its five closest matches. `beside` text that names them. */
 export default function FilmMap({ selected, onSelect, className, beside = false }) {
   return (
     <Scene label="Example map of films. Similar films are close together." fit={FIT} className={className}>
       <Beside on={beside}>
         <Rig>
-          <Films selected={selected} onSelect={onSelect} />
+          <Films selected={selected} onSelect={onSelect} nameMatches={!beside} />
         </Rig>
       </Beside>
     </Scene>

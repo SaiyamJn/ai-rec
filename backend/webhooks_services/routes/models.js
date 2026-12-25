@@ -8,10 +8,11 @@ const MAX_CHOICES = 200;
 const firstOf = (values) => values.slice(0, MAX_CHOICES);
 const idSchema = z.coerce.number().int().positive();
 
-const toFilter = ({ name, column_type, values, numeric_range }) =>
+/** `better` says which end of a number is good: "low", "high" or null. An item has one value of a choice, several of a list. */
+const toFilter = ({ name, label, unit, column_type, values, numeric_range, better }) =>
   column_type === "numeric"
-    ? { name, type: "number", min: numeric_range.min, max: numeric_range.max }
-    : { name, type: "choice", values: firstOf(values) };
+    ? { name, label, unit, type: "number", min: numeric_range.min, max: numeric_range.max, better }
+    : { name, label, type: column_type === "list" ? "list" : "choice", values: firstOf(values) };
 
 /** What a request to this model can contain: `items`, `users` and `filters`, each capped at MAX_CHOICES values. */
 async function loadInputs({ id, model_type }) {
