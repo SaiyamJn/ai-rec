@@ -1,0 +1,64 @@
+# Server settings, used on top of docker-compose.yml. Put this in the server's .env so that
+# plain `docker compose` commands use both files:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml
+# Secrets have no defaults here: Compose stops if one is missing from .env.
+# The "edge" network is shared with the reverse proxy. Only services with a public address join it.
+services:
+  db:
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    restart: unless-stopped
+
+  kafka:
+    ports: !reset []
+
+  redis:
+    ports: !reset []
+
+  auth:
+    ports: !override
+      - "127.0.0.1:8080:8080"
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set it in .env}@db:5432/airec
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
+      AUTH_BASE_URL: ${AUTH_BASE_URL:?set it in .env}
+      FRONTEND_URL: ${FRONTEND_URL:?set it in .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:?set it in .env}
+    networks: [default, edge]
+
+  back2:
+    ports: !override
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set it in .env}@db:5432/airec
+      MLFLOW_TRACKING_URI: postgresql://postgres:${POSTGRES_PASSWORD:?set it in .env}@db:5432/airec
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
+      BACK2_INTERNAL_KEY: ${BACK2_INTERNAL_KEY:?set it in .env}
+    networks: [default, edge]
+
+  webhooks:
+    ports: !override
+      - "127.0.0.1:3001:3001"
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set it in .env}@db:5432/airec
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
+      BACK2_INTERNAL_KEY: ${BACK2_INTERNAL_KEY:?set it in .env}
+      # Webhook URLs must not reach the server itself
+      WEBHOOK_LOCALHOST: ""
+    extra_hosts: !reset []
+    networks: [default, edge]
+
+  webhooks-consumer:
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set it in .env}@db:5432/airec
+      BACK2_INTERNAL_KEY: ${BACK2_INTERNAL_KEY:?set it in .env}
+
+  frontend:
+    ports: !override
+      - "127.0.0.1:5173:80"
+    networks: [default, edge]
+
+networks:
+  edge:
+    external: true
