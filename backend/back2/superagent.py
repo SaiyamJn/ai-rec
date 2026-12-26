@@ -5,13 +5,14 @@ It works out which domains a message is about, and keeps the messages that still
 instead" changes an earlier request. Models are passed in; nothing here touches the database or the web.
 """
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from columns import label_and_unit
 from ParameterDriven import ParameterDrivenRecommender
 from understanding import (
-    DOMAIN_WORDS, Reading, Table, find_counts, find_domains, has_route, how_well, names_only_goods, read, refers_back, tokens,
+    DOMAIN_WORDS, Reading, Table, find_counts, find_domains, has_route, how_well, is_language, names_only_goods, read, refers_back, tokens,
 )
+from words import LANGUAGES
 
 NOUNS = {
     "logistics_carriers": ("carrier", "carriers"),
@@ -39,13 +40,20 @@ class Plan:
 
 def table_of(model: ParameterDrivenRecommender) -> Table:
     """What someone can ask of a trained model."""
-    kinds = {c: model.kinds[c] for c in model.askable}
-    return Table(
-        kinds,
-        {c: model.choices(c) for c, kind in kinds.items() if kind != "number"},
-        {c: model.span(c) or (0, 0) for c, kind in kinds.items() if kind == "number"},
-        {" ".join(tokens(name)): name for name in model.target_values()},
-    )
+
+    def build() -> Table:
+        kinds = {c: model.kinds[c] for c in model.askable}
+        texts, numbers = ([c for c, kind in kinds.items() if (kind == "number") == numeric] for numeric in (False, True))
+        return Table(
+            kinds,
+            {c: model.choices(c) for c in texts},
+            {c: model.span(c) or (0, 0) for c in numbers},
+            names={" ".join(tokens(name)): name for name in model.target_values()},
+            rows={(c, value): rows for c in texts for value, rows in model.rows_with(c).items()},
+            steps={c: steps for c in numbers if (steps := model.steps(c))},
+        )
+
+    return model.remember("table", build)
 
 
 def make_plan(
@@ -86,49 +94,84 @@ def _guess_domains(messages: List[str], table_for: Callable[[str], Optional[Tabl
 
 
 def _number(value: float, unit: str = "") -> str:
-    text = f"{value:,.0f}" if abs(value) >= 10_000 or value == round(value) else f"{value:,.2f}"
+    text = f"{value:,.0f}" if abs(value) >= 10_000 or value == round(value) else f"{value:,.2f}".rstrip("0")
     if unit == "%":
         return text + unit
     return f"{text} {unit.removesuffix('s') if value == 1 else unit}".strip()
 
 
-def _joined(values: List[str], word: str) -> str:
+def joined(values: List[str], word: str) -> str:
     """["a", "b", "c"], "or" -> "a, b or c"."""
     return " ".join([", ".join(values[:-1]), word, values[-1]]) if len(values) > 1 else values[0]
 
 
-def _in_words(value: Any, kind: str, unit: str) -> str:
+def language_name(value: Any) -> str:
+    """ "ja" -> "Japanese"."""
+    return LANGUAGES[value].split(",")[0].capitalize() if value in LANGUAGES else str(value)
+
+
+def _in_words(value: Any, kind: str, unit: str, is_year: bool = False) -> str:
+    """A requirement as people would say it: "Comedy or Drama, but not Horror", "at most 120 minutes"."""
+    if kind == "language":
+        if isinstance(value, dict):
+            value = {key: [language_name(v) for v in part] for key, part in value.items()}
+        else:
+            value = [language_name(v) for v in (value if isinstance(value, list) else [value])]
+    if isinstance(value, dict) and kind != "number":
+        chosen = next((joined(value[key], word) for key, word in (("any", "or"), ("all", "and")) if value.get(key)), "")
+        refused = f"not {joined(value['not'], 'or')}" if value.get("not") else ""
+        return ", but ".join(filter(None, (chosen, refused)))
     if isinstance(value, dict):
         low, high = value.get("min"), value.get("max")
+        if is_year:  # without the comma of "2,010"
+            low, high = (None if limit is None else f"{limit:.0f}" for limit in (low, high))
+            return f"{high} or earlier" if low is None else f"{low} or later" if high is None else low if low == high else f"{low} to {high}"
         if low is None or high is None:
             return f"at most {_number(high, unit)}" if low is None else f"at least {_number(low, unit)}"
-        return f"{_number(low)} to {_number(high, unit)}"
-    values = [str(v) for v in value] if isinstance(value, list) else [str(value)]
+        return _number(high, unit) if low == high else f"{_number(low)} to {_number(high, unit)}"
+    values = [_number(v) if isinstance(v, float) else str(v) for v in (value if isinstance(value, list) else [value])]
     if kind == "number":
-        return f"about {_joined(values, 'or')} {unit}".strip()
-    return _joined(values, "and" if kind == "list" else "or")
+        return f"about {joined(values, 'or')} {unit}".strip()
+    return joined(values, "and" if kind == "list" else "or")
+
+
+def person_name(person: str) -> str:
+    return f"user {person}" if person.isdigit() else person
 
 
 def criteria(reading: Reading, table: Table) -> List[Dict[str, str]]:
     """What was understood, as {"name", "label", "text"}, for the user to check."""
     shown = []
+    if reading.person:
+        shown.append({"name": "person", "label": "For", "text": person_name(reading.person)})
     if reading.like:
         shown.append({"name": "like", "label": "Similar to", "text": reading.like})
+    if reading.about:
+        shown.append({"name": "about", "label": "About", "text": joined(reading.about, "and")})
+    if reading.without:
+        shown.append({"name": "without", "label": "Without", "text": joined(reading.without, "and")})
     for column, value in reading.wanted.items():
         label, unit = label_and_unit(column)
-        shown.append({"name": column, "label": label, "text": _in_words(value, table.kinds.get(column, "choice"), unit)})
+        if column in table.flags and column in table.steps:
+            text = "yes" if value["min"] else "no"
+        elif value == {"max": 0} and "cost" in table.measured[column]:
+            text = "free"
+        else:
+            kind = "language" if is_language(column) else table.kinds.get(column, "choice")
+            text = _in_words(value, kind, unit, is_year=column in table.years)
+        shown.append({"name": column, "label": label, "text": text})
     for column, end in reading.prefer.items():
-        text = "lowest first" if end == "low" else "highest first"
-        shown.append({"name": column, "label": label_and_unit(column)[0], "text": text})
+        first = {"low": "oldest", "high": "newest"} if column in table.years else {"low": "lowest", "high": "highest"}
+        shown.append({"name": column, "label": label_and_unit(column)[0], "text": f"{first[end]} first"})
     return shown
 
 
-def summary(domain: str, reading: Reading, found: List[Dict[str, Any]]) -> str:
-    """The answer for one domain in a sentence or two."""
-    one, many = NOUNS[domain]
+def summary(nouns: Tuple[str, str], reading: Reading, found: List[Dict[str, Any]]) -> str:
+    """The answer in a sentence or two. `nouns` are what to call one result and several."""
+    one, many = nouns
     if not found:
         return f"No {one} in this data matches that."
-    best, asked = found[0], bool(reading.wanted or reading.prefer or reading.like)
+    best, asked = found[0], any(reading.wishes[:-1])
     if reading.worst:
         return f"{best['title']} ranks lowest of the {many}{' that fit' if asked else ''}."
     if not best["matches_all"]:
@@ -148,31 +191,31 @@ def shared_notes(readings: List[Reading]) -> List[str]:
     unknown = [f"“{word}”" for word in readings[0].unknown if all(word in reading.unknown for reading in readings)]
     if unknown:
         shown = unknown[:4] + ([f"{len(unknown) - 4} more words"] if len(unknown) > 4 else [])
-        notes.append(f"{_joined(shown, 'and')} matched nothing in this data, so {'it' if len(unknown) == 1 else 'they'} did not count.")
+        notes.append(f"{joined(shown, 'and')} matched nothing in this data, so {'it' if len(unknown) == 1 else 'they'} did not count.")
     return notes
 
 
-def count(domain: str, reading: Reading, model: ParameterDrivenRecommender) -> str:
+def count(nouns: Tuple[str, str], reading: Reading, model: ParameterDrivenRecommender) -> str:
     """The answer to "how many ..."."""
-    fits, many = model.fits(reading.wanted), NOUNS[domain][1]
+    fits, many = model.fits(reading.wanted, reading.about, reading.without), nouns[1]
     number = int(fits.sum())
-    if not reading.wanted:
+    if not (reading.wanted or reading.about or reading.without):
         return f"There are {number:,} {many} in this data."
-    return f"{number or 'None'} of the {len(fits):,} {many} in this data {'fits' if number == 1 else 'fit'} that."
+    return f"{f'{number:,}' if number else 'None'} of the {len(fits):,} {many} in this data {'fits' if number == 1 else 'fit'} that."
 
 
-def average(domain: str, reading: Reading, model: ParameterDrivenRecommender) -> str:
+def average(nouns: Tuple[str, str], reading: Reading, model: ParameterDrivenRecommender) -> str:
     """The answer to "what is the average ..."."""
-    many = NOUNS[domain][1]
+    one, many = nouns
     if not reading.average_of:
         numbers = [label_and_unit(c)[0].lower() for c in model.askable if model.kinds[c] == "number"]
         return f"I can average these numbers of {many}: {', '.join(dict.fromkeys(numbers))}."
     label, unit = label_and_unit(reading.average_of)
-    values = model.numbers_where(reading.average_of, reading.wanted)
+    values = model.numbers_where(reading.average_of, reading.wanted, reading.about, reading.without)
     if not len(values):
-        return f"No {NOUNS[domain][0]} in this data matches that."
-    label = label.lower().removeprefix("average ")
+        return f"No {one} in this data matches that."
+    label = label.lower().removeprefix("average ").removesuffix(" average")
     return (
-        f"The average {label} is {_number(values.mean(), unit)}, across {len(values):,} {many}. "
+        f"The average {label} is {_number(values.mean(), unit)}, across {len(values):,} {many if len(values) > 1 else one}. "
         f"It ranges from {_number(values.min())} to {_number(values.max(), unit)}."
     )

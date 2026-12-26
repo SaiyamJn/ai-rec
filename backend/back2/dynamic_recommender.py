@@ -6,9 +6,11 @@ second for typical tables and the API keeps loaded models in memory, so it is fi
 That way models saved by an earlier version also get the current scoring.
 """
 import json
+from functools import cached_property
 from typing import Any, Dict, List, Optional
 
 import mlflow.pyfunc
+import numpy as np
 import pandas as pd
 
 from Collaborative import CollaborativeFilteringRecommender
@@ -85,15 +87,25 @@ class MLflowRecommenderWrapper(mlflow.pyfunc.PythonModel):
             table = pd.read_csv(path, dtype={c: str for c in name_columns(schemas)}, low_memory=False)
             self.model = fit_model(self.model_type, table, schemas)
 
-        # Item ids by recommended value, or titles by item id: whichever the model does not return itself.
-        schema = schemas.get("content", {})
-        columns = [schema.get("item_id"), schema.get("item_title")]
-        if self.model_type in ("parameter_driven", "hybrid"):
-            columns = [self.model.target_col, schema.get("item_id")]
-        self.names = schemas.get("interaction", {}).get("item_names", {})
-        if self.model_type != "collaborative" and all(columns):
-            pairs = self.model.df.dropna(subset=columns).astype({c: str for c in columns})
-            self.names = dict(zip(pairs[columns[0]].str.strip()[::-1], pairs[columns[1]].str.strip()[::-1]))  # first row wins
+        self.title_of = schemas.get("interaction", {}).get("item_names", {})  # by item id
+        self.id_of = {}  # by title
+        self.id_column = schemas.get("interaction" if self.model_type == "collaborative" else "content", {}).get("item_id")
+        columns = [self.id_column, self.title_column]
+        if all(columns):
+            pairs = self.model.df.dropna(subset=columns).astype({c: str for c in columns})[::-1]  # the first row wins
+            ids, titles = (pairs[c].str.strip() for c in columns)
+            self.title_of, self.id_of = dict(zip(ids, titles)), dict(zip(titles, ids))
+
+    @cached_property
+    def engine(self) -> Optional[ParameterDrivenRecommender]:
+        """What answers wishes about the items. None when a model only knows who rated them."""
+        if self.model_type != "content":
+            return None if self.model_type == "collaborative" else self.model
+        engine, schema = ParameterDrivenRecommender(), self.model.schema_map
+        engine.fit(self.model.df, {
+            "target_column": schema["item_title"], "feature_cols": [c for c in schema["feature_cols"] if c != schema["item_title"]],
+        })
+        return engine
 
     @property
     def title_column(self) -> Optional[str]:
@@ -103,8 +115,10 @@ class MLflowRecommenderWrapper(mlflow.pyfunc.PythonModel):
         return None if self.model_type == "collaborative" else self.model.target_col
 
     def titles(self) -> List[str]:
-        """Every item a request can ask similar ones for."""
-        return options(self.model.df[self.title_column], "choice") if self.title_column else []
+        """Every item this model knows, by name where it has one."""
+        if self.title_column:
+            return options(self.model.df[self.title_column], "choice")
+        return [self.title_of.get(str(item), str(item)) for item in self.model.item_ids]
 
     def unknown_filters(self, wanted: Optional[Dict[str, Any]]) -> List[str]:
         """The filters this model has no column for."""
@@ -120,24 +134,40 @@ class MLflowRecommenderWrapper(mlflow.pyfunc.PythonModel):
         prefer: Optional[Dict[str, str]] = None,
         worst: bool = False,
         n: int = 10,
+        about: Optional[List[str]] = None,
+        without: Optional[List[str]] = None,
+        taste: Optional[Dict[str, float]] = None,
+        freely: bool = False,
     ) -> List[Dict[str, Any]]:
         """
         Ranked results as {"item_id", "title", "score", "facts", ...}. Content models need an item_title and
-        collaborative models a user_id; the others take any mix of an item_title, `wanted` and `prefer`
-        (see ParameterDrivenRecommender.recommend).
+        collaborative models a user_id; the others take any mix of an item_title, `wanted`, `prefer`, `about`, `without`
+        and `taste`, which is by item id here (see ParameterDrivenRecommender.recommend). `freely` is for the dataset
+        agent: content models then take all of that too, and collaborative models answer for everyone without a user_id.
         """
-        if self.model_type in NEEDS:
-            asked = item_title if self.model_type == "content" else user_id
-            if is_blank(asked):
-                raise ValueError(f"A {self.model_type} project needs the parameter {NEEDS[self.model_type]}.")
-            found = [{"title": self.names.get(r["item_id"], r["item_id"]), **r} for r in self.model.recommend(str(asked), n)]
+        asked = item_title if self.model_type == "content" else user_id
+        if self.model_type in NEEDS and is_blank(asked) and not freely:
+            raise ValueError(f"A {self.model_type} project needs the parameter {NEEDS[self.model_type]}.")
+        wishes = wanted or prefer or about or without or taste or worst or is_blank(asked)
+        if self.model_type == "collaborative" or (self.model_type == "content" and not (freely and wishes)):
+            found = self.model.recommend(str(asked), n)
+            found = [{"title": self.title_of.get(r["item_id"], r["item_id"]), **r} for r in found]
         else:
             like = None if is_blank(item_title) else item_title
-            found = self.model.recommend(wanted, n, like=like, prefer=prefer, worst=worst)
-            found = [{"item_id": self.names.get(r["value"], r["value"]), "title": r["value"], **r} for r in found]
+            found = self.engine.recommend(
+                wanted, n, like=like, prefer=prefer, worst=worst, about=about, without=without,
+                taste=taste and self._taste_by_row(taste),
+            )
+            found = [{"item_id": self.id_of.get(r["value"], r["value"]), "title": r["value"], **r} for r in found]
         for fact in (fact for r in found for fact in r["facts"]):
             fact["label"], fact["unit"] = self.model.labels.get(fact["name"]) or label_and_unit(fact["name"])
         return found
+
+    def _taste_by_row(self, taste: Dict[str, float]) -> np.ndarray:
+        """What somebody would think of each row of the engine's table. Items nobody rated count as average."""
+        titles = self.engine.df[self.engine.target_col].astype(str).str.strip()
+        ids = titles.map(self.id_of).fillna(titles)
+        return ids.map(taste).where(ids.isin(taste.keys()), np.nanmean(list(taste.values()))).to_numpy(dtype=float)
 
     def predict(self, context, model_input):
         """MLflow's own entry point: a table with one request per row, with `recommend`'s arguments as columns."""

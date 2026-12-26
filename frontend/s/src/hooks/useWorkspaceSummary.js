@@ -21,6 +21,8 @@ export default function useWorkspaceSummary() {
 
   useEffect(() => {
     reload();
+    window.addEventListener("focus", reload); // a customer's website can set its own webhook address meanwhile
+    return () => window.removeEventListener("focus", reload);
   }, [reload]);
 
   return { ...state, totalRequests: state.apps.reduce((sum, app) => sum + app.request_count, 0), reload };

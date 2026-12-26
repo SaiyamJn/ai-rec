@@ -8,7 +8,7 @@ import { deliver } from "../utils/webhook.js";
 
 const router = express.Router();
 
-const appSchema = z.object({
+export const appSchema = z.object({
   app_name: z.string().trim().min(1).max(100),
   // Empty until the app has a webhook: recommendations work without one.
   webhook_url: z

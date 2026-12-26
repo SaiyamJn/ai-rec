@@ -2,6 +2,7 @@
 import ast
 import json
 import re
+import unicodedata
 from typing import Dict, Iterable, List, NamedTuple, Optional, Tuple
 
 import pandas as pd
@@ -41,17 +42,43 @@ _UNITS = {
     "pct": "%", "percent": "%", "days": "days", "hours": "hours", "minutes": "minutes", "km": "km", "kg": "kg", "tons": "tons",
     "sqft": "sq ft", "cbm": "m³", "teu": "TEU", "pallets": "pallets", "kmpl": "km/l", "usd": "USD", "eur": "EUR", "gbp": "GBP", "inr": "INR",
     "cc": "cc", "bhp": "bhp", "hp": "hp", "rpm": "rpm", "kwh": "kWh", "mah": "mAh", "gb": "GB", "mb": "MB", "mm": "mm", "cm": "cm",
-    "kmph": "km/h", "mph": "mph", "mpg": "mpg",
+    "kmph": "km/h", "mph": "mph", "mpg": "mpg", "inch": "inches", "inches": "inches", "years": "years", "months": "months", "weeks": "weeks",
+    "seconds": "seconds", "ms": "ms", "grams": "g", "lbs": "lbs", "hz": "Hz", "ghz": "GHz", "mp": "MP", "watts": "W", "litres": "litres",
+    "liters": "liters", "sqm": "m²", "bpm": "bpm", "lpa": "LPA",
 }
 _WORDS = {
     "avg": "average", "mean": "average", "min": "minimum", "max": "maximum", "qty": "quantity", "dest": "destination",
-    "id": "ID", "ids": "IDs", "sku": "SKU", "skus": "SKUs", "abc": "ABC", "bom": "BOM", "typical": "",
+    "num": "number of", "id": "ID", "ids": "IDs", "sku": "SKU", "skus": "SKUs", "abc": "ABC", "bom": "BOM", "typical": "",
 }
 
 
 def snake(name: str) -> str:
     """'On Time %' -> 'on_time'."""
     return re.sub(r"[^a-z0-9]+", "_", re.sub(r"(?<=[a-z])(?=[A-Z])", "_", str(name)).lower()).strip("_")
+
+
+def plain(text: str) -> str:
+    """Lower case, without accents."""
+    text = text.lower()
+    return text if text.isascii() else "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
+_SPELLINGS = {"colour": "color", "flavour": "flavor", "litre": "liter", "theatre": "theater", "tyre": "tire", "jewellery": "jewelry"}
+
+
+def stem(word: str) -> str:
+    """A word without its plural ending, so that "comedies" and "Comedy" are the same."""
+    if len(word) > 4 and word.endswith(("ies", "ie")):
+        return word.rstrip("s")[:-2] + "y"
+    if len(word) > 4 and word.endswith(("sses", "shes", "ches", "xes")):
+        return word[:-2]
+    word = word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")) else word
+    return _SPELLINGS.get(word, word)
+
+
+def words_in(text: str) -> List[str]:
+    """What to find a text by: "Haunted Houses" -> ["haunted", "house"]."""
+    return [stem(word) for word in re.findall(r"[^\W_]{2,}", plain(text))]
 
 
 def concept_of(column: str) -> Optional[Concept]:
@@ -140,9 +167,13 @@ def tidy(table: pd.DataFrame, keep: Iterable[str]) -> Dict[str, str]:
     return names
 
 
+def words_per_cell(series: pd.Series) -> float:
+    return filled(series).str.split().str.len().mean()
+
+
 def is_prose(series: pd.Series) -> bool:
     """Whether a text column holds sentences, such as descriptions."""
-    return filled(series).str.split().str.len().mean() > 4
+    return words_per_cell(series) > 4
 
 
 def to_numbers(series: pd.Series) -> pd.Series:

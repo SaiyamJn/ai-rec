@@ -14,6 +14,7 @@ import { airec, errorText } from "@/lib/airec";
 import { eventOf, itemName, matchingCall } from "@/lib/delivery";
 import { toRequest } from "@/lib/filters";
 import { kindOf, readable, SHOP_COLORS } from "@/lib/kinds";
+import useAgent from "@/lib/useAgent";
 import useConnection from "@/lib/useConnection";
 import useInbox from "@/lib/useInbox";
 import { useChoices, useInputs, useModels } from "@/lib/useModels";
@@ -36,6 +37,8 @@ const HINTS = {
   item: "Click an item on the turntable. Drag to spin it.",
   person: "Click a person on the turntable. Drag to spin it.",
   needs: "Click a tube to set it, or an item to find similar ones. Drag to spin.",
+  agent: "Click the agent for an idea of what to ask, or anything around it to ask about that one.",
+  answered: "The closer to the agent, the better the match. Click a product to find it in the answer.",
   results: "Click a product to pick it up.",
   webhooks: "Click a parcel to open it.",
   busy: "Your request is on its way to AiREC.",
@@ -47,13 +50,14 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function CustomerApp() {
   const reduced = useReducedMotion();
-  const { connection, connect, disconnect } = useConnection();
+  const { connection, connect, disconnect, receive } = useConnection();
   const { mode, deliveries, connected } = useInbox();
   const [step, setStep] = useState("app");
   const [color, setColor] = useState(COLORS[0]);
   const [tab, setTab] = useState(null);
   const [kindId, setKindId] = useState(null);
   const [pickedModelId, setPickedModelId] = useState(null);
+  const [way, setWay] = useState("pick"); // to ask: "pick" values, or talk with the "agent"
   const [query, setQuery] = useState(EMPTY_QUERY);
   const [offset, setOffset] = useState(0);
   const [calls, setCalls] = useState([]); // newest first
@@ -64,6 +68,7 @@ export default function CustomerApp() {
   const [feedback, setFeedback] = useState({}); // by position in the latest results
   const [parcelId, setParcelId] = useState(null);
   const [waitedFor, setWaitedFor] = useState(null); // start time of a call whose webhook is overdue
+  const [movedAfter, setMovedAfter] = useState(null); // start time of the last call before the webhooks came here
 
   const isConnected = Boolean(connection?.connected);
   const trained = deliveries.filter((d) => eventOf(d) === "model_ready").length;
@@ -96,11 +101,11 @@ export default function CustomerApp() {
   const fly = (kind) => setFlights((prev) => [...prev, { id: nextFlight++, kind }]);
   const land = useCallback((id) => setFlights((prev) => prev.filter((f) => f.id !== id)), []);
 
-  const leave = () => {
-    disconnect();
-    setKindId(null);
-    setCalls([]);
-    setQuery(EMPTY_QUERY);
+  /** Makes a call the one on the Results step. */
+  const showCall = (call) => {
+    setCalls((prev) => [call, ...prev.filter((c) => c !== call)].slice(0, MAX_CALLS));
+    setFeedback({});
+    setActive(null);
   };
 
   const startModel = (kind, id) => {
@@ -143,9 +148,7 @@ export default function CustomerApp() {
     await wait(flight);
     setBusy(false);
     if (!reply.ok) return setAskError(errorText(reply));
-    setCalls((prev) => [{ ...reply, json }, ...prev].slice(0, MAX_CALLS));
-    setFeedback({});
-    setActive(null);
+    showCall({ ...reply, path: "recommend", json });
     setStep("results");
   };
 
@@ -195,6 +198,22 @@ export default function CustomerApp() {
     webhooks: !busy,
   };
   const current = open[step] || busy ? step : "app";
+  const talking = current === "ask" && way === "agent";
+  const agent = useAgent(model?.id, talking, showCall);
+  const { examples = [] } = agent.guide || {};
+
+  const receiveHere = async () => {
+    const problem = await receive();
+    if (!problem) setMovedAfter(latest?.startedAt);
+    return problem;
+  };
+  const leave = () => {
+    disconnect();
+    setKindId(null);
+    setCalls([]);
+    setQuery(EMPTY_QUERY);
+    agent.forgetAll();
+  };
 
   // Every step starts at the top of the page, where its scene is.
   useEffect(() => {
@@ -203,7 +222,8 @@ export default function CustomerApp() {
 
   const askHint = people ? "person" : inputs?.filters.length ? "needs" : "item";
   const learning = current === "kind" && Boolean(training) && training.status !== "failed";
-  const hint = busy ? "busy" : learning ? "training" : current === "ask" ? askHint : current;
+  const agentHint = agent.latest ? "answered" : "agent";
+  const hint = busy ? "busy" : learning ? "training" : talking ? agentHint : current === "ask" ? askHint : current;
 
   const panels = {
     app: () =>
@@ -213,6 +233,7 @@ export default function CustomerApp() {
           color={color}
           onColor={setColor}
           onConnect={connect}
+          onReceive={receiveHere}
           onDisconnect={leave}
           onNext={() => setStep("kind")}
         />
@@ -238,6 +259,13 @@ export default function CustomerApp() {
         key={model.id}
         kind={kindOf(kindId)}
         modelName={readable(model.name)}
+        way={way}
+        onWay={setWay}
+        agent={agent}
+        onOpen={(call) => {
+          if (call !== latest) showCall(call);
+          setStep("results");
+        }}
         choices={allChoices}
         inputs={inputs}
         inputsError={inputsError}
@@ -258,9 +286,12 @@ export default function CustomerApp() {
         onFeedback={sendFeedback}
         webhook={{
           delivery: webhook,
-          late: waitedFor === latest.startedAt,
-          connected,
+          moved: movedAfter === latest.startedAt,
+          late: waitedFor === latest.startedAt || !connection.receives,
+          online: connected,
+          connection,
           onOpen: () => openParcel(webhook.id),
+          onReceive: receiveHere,
         }}
         onAskAgain={() => setStep("ask")}
         onOtherKind={() => setStep("kind")}
@@ -294,7 +325,7 @@ export default function CustomerApp() {
           </h1>
         </header>
         <Stage
-          station={busy || learning ? "plaza" : STATIONS[current]}
+          station={busy || learning ? "plaza" : talking ? "agent" : STATIONS[current]}
           label="A 3D view of the current step. Everything in it can also be done in the panel."
           className="h-[300px] sm:h-[400px] lg:!absolute lg:inset-0 lg:h-full"
           plaza={{
@@ -318,6 +349,16 @@ export default function CustomerApp() {
             filters: inputs?.filters || NO_INPUTS.filters,
             values: query.filters,
             onFilter: setFilter,
+          }}
+          agent={{
+            thinking: agent.thinking,
+            results: agent.latest?.body.recommendations || [],
+            active: agent.active,
+            onActive: agent.setActive,
+            choices: turntable,
+            people,
+            onChoice: (name) => agent.setMessage(people ? `Something for ${name}` : `Something like ${name}`),
+            onIdea: () => agent.setMessage(examples[(examples.indexOf(agent.message) + 1) % examples.length] || ""),
           }}
           shelf={{ items: results, active, onActive: setActive, feedback }}
         />

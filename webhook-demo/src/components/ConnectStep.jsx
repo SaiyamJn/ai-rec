@@ -1,18 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import { ArrowRight, ArrowUpRight, Check, Copy, KeyRound } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, KeyRound } from "lucide-react";
 import { SHOP_COLORS } from "@/lib/kinds";
+import MoveWebhooks from "./MoveWebhooks";
 import { Button, Field, Panel, Problem } from "./ui";
 
 const AIREC_APPS_URL = `${process.env.NEXT_PUBLIC_AIREC_DASHBOARD_URL || "http://localhost:5173"}/app/webhooks`;
-
-const useWebhookAddress = () =>
-  useSyncExternalStore(
-    () => () => {},
-    () => `${window.location.origin}/api/webhook`,
-    () => "",
-  );
 
 const AirecLink = ({ children }) => (
   <a
@@ -24,23 +18,6 @@ const AirecLink = ({ children }) => (
     {children} <ArrowUpRight className="w-4 h-4" />
   </a>
 );
-
-function WebhookAddress() {
-  const address = useWebhookAddress();
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="flex items-center gap-2 rounded-2xl bg-slate-100 pl-4 pr-2 py-2">
-      <code className="flex-1 min-w-0 text-sm text-slate-900 break-all">{address}</code>
-      <Button
-        look="secondary"
-        Icon={copied ? Check : Copy}
-        aria-label="Copy the webhook address"
-        onClick={() => navigator.clipboard.writeText(address).then(() => setCopied(true))}
-        className="!px-3 !py-2"
-      />
-    </div>
-  );
-}
 
 const Step = ({ number, title, children }) => (
   <li className="flex gap-4">
@@ -75,7 +52,7 @@ function KeyForm({ problem, onConnect }) {
         onChange={(e) => setApiKey(e.target.value)}
         autoComplete="off"
         spellCheck={false}
-        hint="Your website's server keeps it. Visitors never see it."
+        hint="Your website's server keeps it. Visitors never see it. The website tells AiREC its webhook address by itself."
       />
       {error && <Problem>{error}</Problem>}
       <Button type="submit" Icon={KeyRound} loading={checking}>
@@ -85,29 +62,8 @@ function KeyForm({ problem, onConnect }) {
   );
 }
 
-/** Says when AiREC does not send webhooks to this website. The host may differ: this computer has several names. */
-function WebhookStatus({ url }) {
-  const address = useWebhookAddress();
-  const place = (link) => (URL.canParse(link) ? new URL(link).port + new URL(link).pathname : "");
-  if (url && place(url) === place(address)) {
-    return <p className="font-bold text-slate-900 break-all">{url}</p>;
-  }
-  return (
-    <div className="space-y-3">
-      <Problem>
-        {url
-          ? `AiREC sends this app's webhooks to ${url}, which is not this website.`
-          : "No webhook address yet. Recommendations work, but AiREC cannot tell this website when a model is ready."}
-      </Problem>
-      <p className="text-slate-700">
-        <AirecLink>Edit the app on AiREC</AirecLink> and give it this address:
-      </p>
-      <WebhookAddress />
-    </div>
-  );
-}
-
-export default function ConnectStep({ connection, color, onColor, onConnect, onDisconnect, onNext }) {
+export default function ConnectStep({ connection, color, onColor, onConnect, onReceive, onDisconnect, onNext }) {
+  const { webhookUrl, receives } = connection;
   if (!connection.connected) {
     return (
       <Panel title="Connect your website to AiREC">
@@ -115,10 +71,7 @@ export default function ConnectStep({ connection, color, onColor, onConnect, onD
           <Step number={1} title="Register your website on AiREC">
             <AirecLink>Open AiREC&apos;s Webhooks page</AirecLink>
           </Step>
-          <Step number={2} title="Use this webhook address there">
-            <WebhookAddress />
-          </Step>
-          <Step number={3} title="Paste the API key you get">
+          <Step number={2} title="Paste the API key you get">
             <KeyForm problem={connection.error} onConnect={onConnect} />
           </Step>
         </ol>
@@ -135,7 +88,15 @@ export default function ConnectStep({ connection, color, onColor, onConnect, onD
         <div>
           <dt className="text-slate-600 mb-1">Webhooks go to</dt>
           <dd>
-            <WebhookStatus url={connection.webhookUrl} />
+            {receives ? (
+              <p className="font-bold text-slate-900 break-all">{webhookUrl}</p>
+            ) : (
+              <MoveWebhooks onReceive={onReceive}>
+                {webhookUrl
+                  ? `AiREC sends this app's webhooks to ${webhookUrl}, which is not this website.`
+                  : "No webhook address yet. Recommendations work, but AiREC cannot send them here as well."}
+              </MoveWebhooks>
+            )}
           </dd>
         </div>
         <div>

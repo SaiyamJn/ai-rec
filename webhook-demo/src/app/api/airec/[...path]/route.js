@@ -3,8 +3,8 @@ import { callAirec } from "@/lib/server";
 export const dynamic = "force-dynamic";
 
 /** The AiREC calls this website makes for its pages. */
-const GET_PATH = /^models(\/\d+(\/choices)?)?$/;
-const POST_PATH = /^(recommend|events\/(click|skip|rating|dwell))$/;
+const GET_PATH = /^models(\/\d+(\/(choices|examples))?)?$/;
+const POST_PATH = /^(recommend|agent|events\/(click|skip|rating|dwell))$/;
 
 const MAX_UPLOAD_BYTES = 51 * 1024 * 1024; // AiREC takes 50 MB
 

@@ -3,7 +3,8 @@
 import { useId, useState } from "react";
 import { Loader2, Send, Shuffle, X } from "lucide-react";
 import { inWords, roundFor } from "@/lib/filters";
-import { Button, Field, Panel, Problem, Select } from "./ui";
+import AgentChat from "./AgentChat";
+import { Button, Field, Panel, Problem, Select, Tabs } from "./ui";
 
 const FIRST_FILTERS = 6;
 
@@ -136,33 +137,17 @@ function FilterControl({ filter, value, onChange }) {
   );
 }
 
-export default function AskStep({
-  kind,
-  modelName,
-  choices,
-  inputs,
-  inputsError,
-  query,
-  onQuery,
-  onShuffle,
-  busy,
-  error,
-  onSend,
-}) {
+/** A request made of an item, a person or values. */
+function RequestForm({ kind, choices, inputs, inputsError, query, onQuery, onShuffle, busy, error, onSend }) {
   const listId = useId();
   const [showAll, setShowAll] = useState(false);
 
-  if (inputsError || !inputs) {
+  if (inputsError) return <Problem>{inputsError}</Problem>;
+  if (!inputs) {
     return (
-      <Panel title={kind.title}>
-        {inputsError ? (
-          <Problem>{inputsError}</Problem>
-        ) : (
-          <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
-            <Loader2 className="w-4 h-4 animate-spin" /> Loading the model&apos;s options…
-          </p>
-        )}
-      </Panel>
+      <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
+        <Loader2 className="w-4 h-4 animate-spin" /> Loading the model&apos;s options…
+      </p>
     );
   }
 
@@ -179,76 +164,96 @@ export default function AskStep({
   };
 
   return (
-    <Panel title={kind.title} aside={<span className="text-sm text-slate-600">{modelName}</span>}>
-      <form onSubmit={submit} className="space-y-5">
-        <div className="flex items-end gap-2">
-          <div className="flex-1 min-w-0">
-            <Field
-              label={byPerson ? "Person" : filters.length ? "Similar to (optional)" : "Item they are looking at"}
-              list={listId}
-              value={query.choice}
-              onChange={(e) => onQuery({ ...query, choice: e.target.value })}
-              placeholder={choices[0]}
-              autoComplete="off"
-            />
-          </div>
-          <Button look="secondary" Icon={Shuffle} onClick={onShuffle} aria-label="Show others on the turntable" />
-        </div>
-        <datalist id={listId}>
-          {choices.map((name) => (
-            <option key={name} value={name} />
-          ))}
-        </datalist>
-
-        {filters.length > 0 && (
-          <fieldset>
-            <legend className="font-main text-lg font-bold text-slate-950 mb-3">What matters to you?</legend>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
-              {shown.map((filter) => (
-                <FilterControl
-                  key={filter.name}
-                  filter={filter}
-                  value={query.filters[filter.name]}
-                  onChange={(value) => setFilter(filter.name, value)}
-                />
-              ))}
-            </div>
-            {filters.length > FIRST_FILTERS && (
-              <button
-                type="button"
-                aria-expanded={showAll}
-                onClick={() => setShowAll(!showAll)}
-                className="mt-3 text-sm font-bold text-cyan-800 underline underline-offset-4 cursor-pointer"
-              >
-                {showAll ? "Show fewer" : `Show ${filters.length - FIRST_FILTERS} more`}
-              </button>
-            )}
-          </fieldset>
-        )}
-
-        <label className="block">
-          <span className="block text-sm font-bold text-slate-800 mb-1.5">Results: {query.n}</span>
-          <input
-            type="range"
-            min={3}
-            max={12}
-            value={query.n}
-            onChange={(e) => onQuery({ ...query, n: Number(e.target.value) })}
-            className="w-full accent-rose-600 cursor-pointer"
+    <form onSubmit={submit} className="space-y-5">
+      <div className="flex items-end gap-2">
+        <div className="flex-1 min-w-0">
+          <Field
+            label={byPerson ? "Person" : filters.length ? "Similar to (optional)" : "Item they are looking at"}
+            list={listId}
+            value={query.choice}
+            onChange={(e) => onQuery({ ...query, choice: e.target.value })}
+            placeholder={choices[0]}
+            autoComplete="off"
           />
-        </label>
+        </div>
+        <Button
+          look="secondary"
+          Icon={Shuffle}
+          onClick={onShuffle}
+          aria-label="Show others on the turntable"
+          className="!py-[15px]"
+        />
+      </div>
+      <datalist id={listId}>
+        {choices.map((name) => (
+          <option key={name} value={name} />
+        ))}
+      </datalist>
 
-        {error && <Problem>{error}</Problem>}
-        <Button type="submit" Icon={Send} loading={busy} disabled={!ready}>
-          {ready
-            ? "Get recommendations"
-            : byPerson
-              ? "Pick a person"
-              : filters.length
-                ? "Pick a value or an item"
-                : "Pick an item"}
-        </Button>
-      </form>
+      {filters.length > 0 && (
+        <fieldset>
+          <legend className="font-main text-lg font-bold text-slate-950 mb-3">What matters to you?</legend>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            {shown.map((filter) => (
+              <FilterControl
+                key={filter.name}
+                filter={filter}
+                value={query.filters[filter.name]}
+                onChange={(value) => setFilter(filter.name, value)}
+              />
+            ))}
+          </div>
+          {filters.length > FIRST_FILTERS && (
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => setShowAll(!showAll)}
+              className="mt-3 text-sm font-bold text-cyan-800 underline underline-offset-4 cursor-pointer"
+            >
+              {showAll ? "Show fewer" : `Show ${filters.length - FIRST_FILTERS} more`}
+            </button>
+          )}
+        </fieldset>
+      )}
+
+      <label className="block">
+        <span className="block text-sm font-bold text-slate-800 mb-1.5">Results: {query.n}</span>
+        <input
+          type="range"
+          min={3}
+          max={12}
+          value={query.n}
+          onChange={(e) => onQuery({ ...query, n: Number(e.target.value) })}
+          className="w-full accent-rose-600 cursor-pointer"
+        />
+      </label>
+
+      {error && <Problem>{error}</Problem>}
+      <Button type="submit" Icon={Send} loading={busy} disabled={!ready}>
+        {ready
+          ? "Get recommendations"
+          : byPerson
+            ? "Pick a person"
+            : filters.length
+              ? "Pick a value or an item"
+              : "Pick an item"}
+      </Button>
+    </form>
+  );
+}
+
+export default function AskStep({ kind, modelName, way, onWay, agent, onOpen, ...form }) {
+  const { filters } = form.inputs || {};
+  const ways = [
+    { id: "pick", label: kind.pick === "Choose values" && filters?.length === 0 ? "Pick an item" : kind.pick },
+    { id: "agent", label: "Talk with the agent" },
+  ];
+  return (
+    <Panel title={kind.title} aside={<span className="text-sm text-slate-600">{modelName}</span>}>
+      <div className="mb-5">
+        <Tabs label="How to ask" tabs={ways} current={way} onChange={onWay} />
+      </div>
+      {way === "agent" ? <AgentChat agent={agent} onOpen={onOpen} /> : <RequestForm kind={kind} {...form} />}
     </Panel>
   );
 }

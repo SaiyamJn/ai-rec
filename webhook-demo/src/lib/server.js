@@ -16,11 +16,11 @@ export const saveKey = (key) => fs.writeFileSync(KEY_FILE, key);
 export const forgetKey = () => fs.rmSync(KEY_FILE, { force: true });
 
 /** Calls AiREC with the API key, sending `json` or a `form` = { type, body }. Resolves to { ok, status, body, startedAt, finishedAt }, also when it cannot be reached. */
-export async function callAirec(url, { key = apiKey(), json, form } = {}) {
+export async function callAirec(url, { key = apiKey(), json, form, method = json || form ? "POST" : "GET" } = {}) {
   const startedAt = Date.now();
   try {
     const res = await fetch(`${AIREC_URL}${url}`, {
-      method: json || form ? "POST" : "GET",
+      method,
       headers: { "Content-Type": form?.type || "application/json", "x-api-key": key },
       body: form?.body || (json && JSON.stringify(json)),
       signal: AbortSignal.timeout(form ? UPLOAD_TIMEOUT_MS : TIMEOUT_MS),

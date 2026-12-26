@@ -46,6 +46,9 @@ With shadow testing on, a share of requests also runs the challenger. Its result
 - **External application:** `POST /api/models` on webhooks passes uploaded files on to the ML backend, with the internal key and the application's owner in `X-Owner-Id`; the project then belongs to that user. `GET /api/models` shows what is available (webhooks asks the ML backend with the internal key), then `POST /api/recommend`. After the response is sent, webhooks counts the request, logs an event, and posts the result to the application's webhook URL, once, signed with its API key.
 - **Domain agents:** `/agent/v1/*` answers for a logistics or supply chain domain by picking the user's matching trained project.
 - **Super agent:** `/superagent/v1/chat` works out the domains, requirements, preferences and result count from a message using rules and the values in the trained tables, then uses the same path, once per domain. Chat sessions are stored in the database.
+- **Dataset agent:** `/project/{id}/chat`, or `POST /api/agent` on webhooks for an external application, holds a conversation about one project, whatever is in it (`dataset_agent.py`). It finds the project trained on the other file of the same upload, so it can answer both for a person and by what items are like.
+
+Both agents read messages with `understanding.py`, which knows a table only by its columns and values, and `words.py`, which has the English words for sizes, prices, dates, likes and dislikes. No language model is involved.
 
 A score, from 0 to 1, is how well a row meets the requirements, lowered for less similarity (when asked for items like another), for doing worse on stated preferences, and for lower quality (ratings, and columns such as cost or reliability). Rows that miss a requirement always come after the rows that meet all of them.
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Agent from "./Agent";
 import Gallery from "./Gallery";
 import { C } from "./palette";
 import Picker from "./Picker";
@@ -11,7 +12,7 @@ import Station from "./Station";
 const RADIUS = 4.6;
 
 /** The 3D side of the app: a round stage, on which each step puts its own things. */
-export default function Stage({ station, label, plaza, gallery, picker, shelf, className }) {
+export default function Stage({ station, label, plaza, gallery, picker, agent, shelf, className }) {
   return (
     <Scene label={label} fit={[10, 8.4]} from={[0, 0.8, 1]} className={className}>
       <group position={[0, -0.5, 0]}>
@@ -31,6 +32,9 @@ export default function Stage({ station, label, plaza, gallery, picker, shelf, c
         </Station>
         <Station active={station === "picker"}>
           <Picker {...picker} />
+        </Station>
+        <Station active={station === "agent"}>
+          <Agent {...agent} />
         </Station>
         <Station active={station === "shelf"}>
           <Shelf {...shelf} />

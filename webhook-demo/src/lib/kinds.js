@@ -1,27 +1,31 @@
-/** The kinds of recommendation AiREC offers, in a customer's words. `id` is AiREC's model type. */
+/** The kinds of recommendation AiREC offers, in a customer's words. `id` is AiREC's model type, `pick` how to ask without words. */
 export const KINDS = [
   {
     id: "content",
     title: "More like this",
     text: "Someone is looking at an item. Show them similar ones.",
+    pick: "Pick an item",
     data: "an items file",
   },
   {
     id: "collaborative",
     title: "Picks for a person",
     text: "Use what a person liked before, and what similar people liked.",
+    pick: "Pick a person",
     data: "a ratings file",
   },
   {
     id: "hybrid",
     title: "Similar and well rated",
     text: "Combine what items are like with how people rated them.",
+    pick: "Choose values",
     data: "an items file and a ratings file",
   },
   {
     id: "parameter_driven",
     title: "Match my needs",
     text: "Set the values you want and get the closest matches.",
+    pick: "Choose values",
     data: "an items file",
   },
 ];

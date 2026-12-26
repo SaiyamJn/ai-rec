@@ -1,12 +1,8 @@
 import express from "express";
-import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "../db/index.js";
-import { apps } from "../db/schema.js";
-import { emitEvent } from "../kafka/producer.js";
 import { cacheGetOrSet } from "../utils/cache.js";
-import { mlGet, modelsFor, sendMlError } from "../utils/mlBackend.js";
-import { deliver } from "../utils/webhook.js";
+import { mlGet, readyModel, sendMlError } from "../utils/mlBackend.js";
+import { announce, countRequest } from "../utils/served.js";
 
 const router = express.Router();
 
@@ -50,41 +46,17 @@ router.post("/", async (req, res) => {
 
   let data;
   try {
-    const usable = (await modelsFor(app)).some((m) => m.id === project_id && m.status === "ready");
-    if (!usable) return res.status(404).json({ error: "Model not found or not ready" });
+    if (!(await readyModel(app, project_id))) return res.status(404).json({ error: "Model not found or not ready" });
     data = await cacheGetOrSet(query, () => fetchRecommendations(query));
   } catch (err) {
     return sendMlError(res, err, "Failed to get recommendations");
   }
 
-  const recommendations = data.recommendations || [];
-  const payload = { success: true, app_name: app.app_name, model_type: data.model_type, recommendations };
-  res.json(payload);
-
-  // Bookkeeping after the response: none of it may fail the caller's request.
-  db.update(apps)
-    .set({ request_count: sql`${apps.request_count} + 1` })
-    .where(eq(apps.id, app.id))
-    .catch((err) => console.error("Counting the request failed:", err.message));
-
-  emitEvent({
-    event_type: "recommendation_served",
-    api_route: req.originalUrl,
-    project_id,
-    user_id,
-    app_name: app.app_name,
-    _raw_api_key: app.api_key,
-    session_id: session_id ?? req.get("x-session-id"),
-    correlation_id: correlation_id ?? req.get("x-correlation-id"),
-    recommendation_count: recommendations.length,
-    recommendations_preview: recommendations.slice(0, 5).map((r) => ({
-      item_id: r.item_id ?? null,
-      title: r.title ?? r.value ?? null,
-      score: r.score ?? null,
-    })),
-  });
-
-  if (app.webhook_url) deliver(app, { event: "recommendations", project_id, correlation_id, ...payload });
+  const { model_type, recommendations = [] } = data;
+  const answer = { success: true, app_name: app.app_name, model_type, recommendations };
+  res.json(answer);
+  countRequest(app);
+  announce(req, answer, { project_id, user_id, session_id, correlation_id });
 });
 
 export default router;

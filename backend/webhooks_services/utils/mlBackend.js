@@ -11,6 +11,11 @@ export async function mlGet(path, params) {
   return res.data;
 }
 
+export async function mlPost(path, body) {
+  const res = await axios.post(`${FASTAPI_URL}${path}`, body, { headers: internalKey(), timeout: TIMEOUT_MS });
+  return res.data;
+}
+
 /** Passes a request with files on to the ML backend, for the user who registered the app. */
 export async function mlUpload(path, req) {
   const res = await axios.post(`${FASTAPI_URL}${path}`, req, {
@@ -29,6 +34,9 @@ export async function mlUpload(path, req) {
 
 /** The models an app may use: its owner's, the prebuilt ones, and for apps without an owner all trained ones. */
 export const modelsFor = ({ owner_id }) => mlGet("/internal/models", owner_id == null ? {} : { owner_id });
+
+/** The model with this id, if this app may use it and it is trained. */
+export const readyModel = async (app, id) => (await modelsFor(app)).find((m) => m.id === id && m.status === "ready");
 
 /** Turns a failed call into a response for the customer. */
 export function sendMlError(res, err, message) {

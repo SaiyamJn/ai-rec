@@ -26,6 +26,13 @@ export async function PUT(request) {
   return answer;
 }
 
+/** Tells AiREC where to send this app's webhooks. */
+export async function PATCH(request) {
+  const { webhookUrl } = await request.json();
+  const { ok, body } = await callAirec("/api/me", { method: "PATCH", json: { webhook_url: webhookUrl } });
+  return ok ? describe(apiKey()) : Response.json({ connected: false, error: body.error }, { status: 502 });
+}
+
 export function DELETE() {
   forgetKey();
   return Response.json({ connected: false });

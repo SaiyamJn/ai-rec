@@ -1,4 +1,4 @@
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -69,10 +69,10 @@ class CollaborativeFilteringRecommender:
         relevance[rated[row] > 0] = 0
         return relevance / (relevance.max() or 1)
 
-    def recommend(self, user_id, n: int = 10) -> List[Dict[str, Any]]:
+    def judge(self, user_id) -> Tuple[np.ndarray, np.ndarray]:
         """
-        The best n items this person has not rated yet, as {"item_id", "score", "facts"}.
-        Someone without ratings gets the items everyone rates best.
+        For every item its score for this person, from 0 to 1 and NaN when they rated it already, and the rating
+        they would probably give it. Someone without ratings is judged like everyone.
         """
         ratings = self.ratings.to_numpy(dtype=float)
         low, high = np.nanmin(ratings), np.nanmax(ratings)
@@ -82,8 +82,17 @@ class CollaborativeFilteringRecommender:
         score = (expected - low) / ((high - low) or 1)
         if known:
             score = RATING_WEIGHT * score + RELEVANCE_WEIGHT * self._relevance(row)
-            score[~np.isnan(ratings[row])] = -1
-        order = [i for i in np.argsort(-score, kind="stable")[: max(1, int(n))] if score[i] >= 0]
+            score[~np.isnan(ratings[row])] = np.nan
+        return score, expected
+
+    def recommend(self, user_id, n: int = 10) -> List[Dict[str, Any]]:
+        """
+        The best n items this person has not rated yet, as {"item_id", "score", "facts"}.
+        Someone without ratings gets the items everyone rates best.
+        """
+        score, expected = self.judge(user_id)
+        ratings = self.ratings.to_numpy(dtype=float)
+        order = [i for i in np.argsort(-score, kind="stable")[: max(1, int(n))] if not np.isnan(score[i])]
         return [
             {
                 "item_id": str(self.item_ids[i]),

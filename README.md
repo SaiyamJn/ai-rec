@@ -89,6 +89,16 @@ Each recommendation has a `title`, a `score` from 0 to 1 (`null` when the reques
 
 With the same key, `GET /api/models` lists the trained models the application may use: its owner's, and those trained on the sample data. `GET /api/models/{id}` gives the items, users and filters a request to that model can use (up to 200 values each), and `GET /api/models/{id}/choices?search=matrix` finds more of them.
 
+Instead of filters, an application can send plain words:
+
+```bash
+curl -X POST http://localhost:3001/api/agent \
+  -H "x-api-key: YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"project_id": 12, "message": "an automatic diesel car under 10 lakh"}'
+```
+
+This works for every model, whatever its data is about: the agent looks the words up in that data's columns, values, names and descriptions. The answer has the same `recommendations`, and also `answer_text`, the `criteria` it understood, `notes` about what it could not use, and a `session_id`. Send that `session_id` with the next message to continue from there: "cheaper", "not that one", "how many are there?". When `status` is `clarify`, the message said nothing it could look for; `examples` then has things to ask. `GET /api/models/{id}/examples` gives the same examples up front.
+
 An application can also train a model on its own data:
 
 ```bash
@@ -103,7 +113,7 @@ curl -X POST http://localhost:3001/api/models \
 
 The columns can have any name; the two schemas say which is which. Send items, ratings or both, up to 50 MB. With both, add `-F model_type=collaborative` for a model that recommends to a person instead. `GET /api/models/{id}` says `training`, `ready` or `failed` (with the reason) in `status`. Separators can be commas, semicolons, tabs or bars. Amounts such as `1,248 CC` become numbers, and the unit moves into the column's name (`engine_cc`).
 
-If the application has a webhook URL, AiREC posts the same recommendations there, and tells it when one of its models has been trained. `X-AiREC-Signature` holds `sha256=` and the HMAC-SHA256 of the request body, made with the API key, so the receiver can check who sent it. A webhook is sent once, and has 10 seconds to be answered.
+If the application has a webhook URL, AiREC posts the same recommendations there, and tells it when one of its models has been trained. Set the URL on the Webhooks page, or with the API key: `PATCH /api/me` with `{"webhook_url": "https://example.com/hook"}`. `X-AiREC-Signature` holds `sha256=` and the HMAC-SHA256 of the request body, made with the API key, so the receiver can check who sent it. A webhook is sent once, and has 10 seconds to be answered.
 
 To go through all of this as a customer would, including the webhook, run the website in `webhook-demo/` (see its README).
 
@@ -111,9 +121,9 @@ To go through all of this as a customer would, including the webhook, run the we
 
 **Auth:** `POST /auth/signup`, `POST /auth/login`, `GET /auth/google`
 
-**ML backend** (full list at `http://localhost:8000/docs`): `POST /create-project/`, `GET /projects/`, `GET /project/{id}/status`, `GET /project/{id}/recommendations`, `POST /project/{id}/retrain`
+**ML backend** (full list at `http://localhost:8000/docs`): `POST /create-project/`, `GET /projects/`, `GET /project/{id}/status`, `GET /project/{id}/recommendations`, `POST /project/{id}/chat`, `POST /project/{id}/retrain`
 
-**Webhooks,** for signed-in users: `GET /api/apps`, `POST /api/apps/register`, `PATCH /api/apps/{id}`, `DELETE /api/apps/{id}`, `POST /api/apps/{id}/test`. With an API key: `GET /api/me`, `GET /api/models`, `POST /api/models`, `GET /api/models/{id}`, `GET /api/models/{id}/choices`, `POST /api/recommend`, `POST /api/events/{click|rating|skip|dwell}`. Open: `GET /api/webhooks/metrics`
+**Webhooks,** for signed-in users: `GET /api/apps`, `POST /api/apps/register`, `PATCH /api/apps/{id}`, `DELETE /api/apps/{id}`, `POST /api/apps/{id}/test`. With an API key: `GET /api/me`, `PATCH /api/me`, `GET /api/models`, `POST /api/models`, `GET /api/models/{id}`, `GET /api/models/{id}/choices`, `GET /api/models/{id}/examples`, `POST /api/recommend`, `POST /api/agent`, `POST /api/events/{click|rating|skip|dwell}`. Open: `GET /api/webhooks/metrics`
 
 ## Repository layout
 

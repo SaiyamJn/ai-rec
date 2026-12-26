@@ -104,4 +104,14 @@ router.get("/:id/choices", async (req, res) => {
   }
 });
 
+/** What someone can ask the agent about this model: a sentence, and examples that have an answer. */
+router.get("/:id/examples", async (req, res) => {
+  try {
+    const model = await findModel(req, res);
+    if (model) res.json(await mlGet(`/project/${model.id}/chat`));
+  } catch (err) {
+    sendMlError(res, err, "Failed to load examples");
+  }
+});
+
 export default router;

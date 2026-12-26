@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Copy, Eye, Loader2, MousePointerClick, SkipForward, Star } from "lucide-react";
-import { itemName, matchPercent } from "@/lib/delivery";
-import { plainNumber } from "@/lib/filters";
+import MoveWebhooks from "./MoveWebhooks";
+import Result from "./Result";
 import { Button, Panel, Problem } from "./ui";
 
 const ACTIONS = [
@@ -56,33 +56,17 @@ function Feedback({ feedback, onFeedback }) {
   );
 }
 
-/** Why an item is in the list: what was asked for with a tick or a cross, then what else speaks for it. */
-function Facts({ facts }) {
-  return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
-      {facts.map(({ name, label, value, unit, ok, count }) => (
-        <li key={name} className={ok === undefined ? "" : ok ? "font-bold text-cyan-800" : "font-bold text-rose-700"}>
-          {ok !== undefined && (ok ? "✓ " : "✗ ")}
-          {label}: {typeof value === "number" ? plainNumber(value) : value}
-          {unit && (unit === "%" ? "%" : ` ${unit}`)}
-          {count !== undefined && ` (${count} ${count === 1 ? "person" : "people"})`}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Code({ request }) {
+function Code({ call }) {
   const [copied, setCopied] = useState(false);
-  const code = `const res = await fetch("http://localhost:3001/api/recommend", {
+  const code = `const res = await fetch("http://localhost:3001/api/${call.path}", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
     "x-api-key": process.env.AIREC_API_KEY,
   },
-  body: JSON.stringify(${JSON.stringify(request, null, 2).replaceAll("\n", "\n  ")}),
+  body: JSON.stringify(${JSON.stringify(call.json, null, 2).replaceAll("\n", "\n  ")}),
 });
-const { recommendations } = await res.json();`;
+const { ${call.path === "agent" ? "answer_text, " : ""}recommendations } = await res.json();`;
   return (
     <details className="group mt-6">
       <summary className="flex items-center gap-2 font-bold text-sm text-cyan-800 cursor-pointer list-none">
@@ -103,7 +87,8 @@ const { recommendations } = await res.json();`;
   );
 }
 
-function WebhookNote({ delivery, call, late, connected, onOpen }) {
+/** Whether the webhook with the same results came, or else why not. `moved`: the app's webhooks went elsewhere until now. */
+function WebhookNote({ call, delivery, moved, late, online, connection, onOpen, onReceive }) {
   if (delivery) {
     return (
       <button
@@ -116,6 +101,13 @@ function WebhookNote({ delivery, call, late, connected, onOpen }) {
       </button>
     );
   }
+  if (moved) {
+    return (
+      <p role="status" className="rounded-2xl bg-cyan-50 px-4 py-3 text-sm text-cyan-950">
+        <b>Done.</b> AiREC sends this app&apos;s webhooks here from now on. Your next request brings one.
+      </p>
+    );
+  }
   if (!late) {
     return (
       <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
@@ -123,12 +115,24 @@ function WebhookNote({ delivery, call, late, connected, onOpen }) {
       </p>
     );
   }
+  if (!online) {
+    return <Problem>This page lost the connection to its own server, so it cannot show new webhooks.</Problem>;
+  }
+  const { webhookUrl, receives } = connection;
+  if (receives) {
+    return (
+      <Problem>
+        The API answered, but the webhook did not arrive. AiREC sends it to {webhookUrl}. “Send test” on AiREC&apos;s
+        Webhooks page shows what goes wrong.
+      </Problem>
+    );
+  }
   return (
-    <Problem>
-      {connected
-        ? "The API answered, but no webhook arrived. Check the webhook address under “Your app”."
-        : "This page lost the connection to its own server, so it cannot show new webhooks."}
-    </Problem>
+    <MoveWebhooks onReceive={onReceive}>
+      {webhookUrl
+        ? `The API answered. The webhook went to ${webhookUrl}, which is not this website.`
+        : "The API answered. No webhook came, because AiREC has no webhook address for this app yet."}
+    </MoveWebhooks>
   );
 }
 
@@ -150,6 +154,7 @@ export default function ResultsStep({
 
   return (
     <Panel title={items.length ? `${items.length} recommendations` : "No recommendations"}>
+      {call.body.answer_text && <p className="mb-4 text-sm text-slate-800 break-words">{call.body.answer_text}</p>}
       {items.length === 0 ? (
         <p className="text-sm text-slate-600 mb-5">The model found nothing for this request. Try another choice.</p>
       ) : (
@@ -162,37 +167,17 @@ export default function ResultsStep({
               const state = [clicked && "opened", skipped && "skipped", rating && `${rating} of 5`].filter(Boolean);
               return (
                 <li key={i} ref={open ? activeRef : null} className={open ? "bg-rose-50" : ""}>
-                  <button
-                    type="button"
+                  <Result
+                    item={item}
+                    rank={i + 1}
+                    note={state.length > 0 && `You: ${state.join(", ")}`}
                     aria-expanded={open}
                     onClick={() => onActive(open ? null : i)}
-                    className="w-full flex items-center gap-3 px-4 py-3 text-left cursor-pointer"
                   >
-                    <span className="w-5 text-sm font-bold text-slate-500">{i + 1}</span>
-                    <span className="flex-1 min-w-0 space-y-1.5">
-                      <span className="flex justify-between gap-3 font-bold text-slate-900">
-                        <span className="min-w-0 break-words">{itemName(item)}</span>
-                        {item.score != null && (
-                          <span className="whitespace-nowrap">{matchPercent(item.score)} match</span>
-                        )}
-                      </span>
-                      {item.score != null && (
-                        <span className="block h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                          <span
-                            className="block h-full rounded-full bg-gradient-to-r from-rose-600 to-cyan-600"
-                            style={{ width: `${item.score * 100}%` }}
-                          />
-                        </span>
-                      )}
-                      <Facts facts={item.facts} />
-                      {state.length > 0 && (
-                        <span className="block text-xs text-slate-600">You: {state.join(", ")}</span>
-                      )}
-                    </span>
                     <ChevronDown
                       className={`w-4 h-4 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`}
                     />
-                  </button>
+                  </Result>
                   {open && (
                     <Feedback feedback={feedback[i]} onFeedback={(type, fields) => onFeedback(i, type, fields)} />
                   )}
@@ -208,7 +193,7 @@ export default function ResultsStep({
           Try another kind
         </Button>
       </div>
-      <Code request={call.json} />
+      <Code call={call} />
     </Panel>
   );
 }

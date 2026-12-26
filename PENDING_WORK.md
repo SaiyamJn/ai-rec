@@ -61,6 +61,7 @@ The separate agent service (contracts, registry, mediator, federated data hooks,
 - `[ ]` Add business rule engine (policy, compliance, filtering, promotion controls).
 - `[ ]` Add explainability service (reason codes, contribution summaries).
 - `[ ]` Expand SuperAgent orchestration depth for multi-agent planning.
+- `[x]` Agent that talks about any uploaded dataset (`POST /api/agent`)
 - `[ ]` Strengthen feedback-to-training automation loop.
 
 ## Security and Platform Edge

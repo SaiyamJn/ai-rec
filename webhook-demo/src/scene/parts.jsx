@@ -115,6 +115,22 @@ export const Plate = ({ radius, height, color, lit }) => (
   </mesh>
 );
 
+const TAU = Math.PI * 2;
+
+/** A flat ring, filled as far as the match goes. */
+export const MatchRing = ({ score, color }) => (
+  <group rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh position={[0, 0, 0.01]}>
+      <ringGeometry args={[0.64, 0.78, 64]} />
+      <meshStandardMaterial color={C.cyan950} />
+    </mesh>
+    <mesh position={[0, 0, 0.02]}>
+      <ringGeometry args={[0.64, 0.78, 64, 1, Math.PI / 2 - score * TAU, score * TAU]} />
+      <meshStandardMaterial color={color} />
+    </mesh>
+  </group>
+);
+
 /** Moves its children to `position` smoothly, optionally spinning, scaling or tipping them over. */
 export function Eased({ position, scale = 1, spin = 0, tip = 0, children, ...props }) {
   const ref = useRef(null);

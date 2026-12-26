@@ -4,6 +4,7 @@ Parameter-driven recommender: ranks the values of one column of any table by wha
 What can be asked for, per column:
     "air"                   the column holds this value
     ["Delhi", "Mumbai"]     any of these; a column that lists several values must hold all of them
+    {"any": [...]}, {"all": [...]}, {"not": [...]}    the same, said outright; rows with a value in "not" are never shown
     12.5                    as close to this number as possible
     {"min": 2, "max": 5}    inside this range (either end can be left out)
 
@@ -11,17 +12,20 @@ Rows that fit equally well are ranked by quality: what users rated them, and col
 which direction is better (cost, transit time, reliability...). The hybrid model is this recommender
 trained on a table that also has ratings.
 """
+from functools import reduce
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
-from scipy.sparse import csr_matrix, issparse
+from scipy.sparse import csc_matrix, csr_matrix, issparse
 from sklearn.compose import ColumnTransformer
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from columns import column_kind, concept_of, is_blank, is_comparable, is_prose, options, split_values, to_numbers
+from columns import (
+    column_kind, concept_of, filled, is_blank, is_comparable, is_prose, options, split_values, stem, to_numbers, words_in, words_per_cell,
+)
 
 # Columns the hybrid model adds to the table.
 MEAN_RATING = "mean_rating"
@@ -32,9 +36,12 @@ EXPECTED_RATING = "expected_rating"
 RATINGS_TO_TRUST = 3
 
 # Weight of each part of the score that is not a hard requirement.
-SIMILARITY_WEIGHT, PREFERENCE_WEIGHT, QUALITY_WEIGHT = 4.0, 2.5, 1.0
+SIMILARITY_WEIGHT, TASTE_WEIGHT, PREFERENCE_WEIGHT, TOPIC_WEIGHT, QUALITY_WEIGHT = 4.0, 4.0, 2.5, 2.5, 1.0
 
 MAX_WORDS = 10_000  # bounds the vocabulary of descriptions
+MAX_SEARCHED = 50_000  # and the one people can search in
+MAX_STEPS = 30  # a number with no more values than this is asked for exactly: 7 seats, 16 GB
+MENTIONS = "mentions"  # the fact that tells which of the words searched for a row has
 NEARBY = 0.25  # numbers this close, in standard deviations, count as "what was asked for"
 ROWS_PER_TARGET = 3  # a target value that covers many rows is judged by its best ones
 MAX_FACTS = 6
@@ -71,6 +78,7 @@ class ParameterDrivenRecommender:
         self.comparable: List[str] = []  # the features worth asking for or comparing rows by
         self.prose: List[str] = []  # descriptions: they tell how alike two rows are, but nobody asks for one
         self.rating_range: Optional[List[float]] = None  # lowest and highest rating a user gave
+        self.searched: List[str] = []
         self.feature_matrix_ = None  # encoded rows, for the vector index
         self._cache: Dict[Any, Any] = {}
 
@@ -105,6 +113,8 @@ class ParameterDrivenRecommender:
         self.prose = [c for c in features if self.kinds[c] == "choice" and is_prose(self.df[c])]
         others = [c for c in features if c not in self.prose]
         self.comparable = [c for c in others if is_comparable(self.df[c], self.kinds[c])] or others
+        unique = [c for c in others if c not in self.comparable and self.kinds[c] == "choice" and words_per_cell(self.df[c]) > 1.5]
+        self.searched = [self.target_col, *self.prose, *unique]  # what a word can be looked up in; not serial numbers
         self.feature_matrix_ = self._encode(self.comparable)
         if self.rating_range:
             self._learn_ratings()
@@ -151,25 +161,44 @@ class ParameterDrivenRecommender:
 
     def target_values(self) -> List[str]:
         """Everything that can be recommended."""
-        return self._remember("target values", lambda: options(self.df[self.target_col], "choice"))
+        return self.remember("target values", lambda: options(self.df[self.target_col], "choice"))
+
+    def rows_with(self, column: str, among: Optional[np.ndarray] = None) -> Dict[str, int]:
+        """How many rows, or how many `among` these, have each value of a column that is not a number. Most common first."""
+        text = filled(self.df[column] if among is None else self.df[column][among])
+        return (text.map(split_values).explode() if self.kinds[column] == "list" else text).value_counts().to_dict()
 
     def choices(self, column: str) -> List[str]:
         """The values a column that is not a number offers."""
-        return self._remember(("choices", column), lambda: options(self.df[column], self.kinds[column]))
+        return self.remember(("choices", column), lambda: options(self.df[column], self.kinds[column]))
+
+    def steps(self, column: str) -> List[float]:
+        """The values of a numeric column, when it has only a few."""
+        values = np.unique(self._numbers(column))
+        values = values[~np.isnan(values)]
+        return values.tolist() if len(values) <= MAX_STEPS else []
+
+    def words(self) -> Dict[str, int]:
+        """The words that names and descriptions can be searched for, and how many rows have them."""
+        table, places = self._searchable()
+        rows = np.diff(table.indptr).tolist()
+        return {word: rows[at] for word, at in places.items()}
 
     def span(self, column: str) -> Optional[Tuple[float, float]]:
         """The lowest and highest value of a numeric column, or None when it is empty."""
         numbers = self._numbers(column)
         return None if np.isnan(numbers).all() else (float(np.nanmin(numbers)), float(np.nanmax(numbers)))
 
-    def fits(self, wanted: Optional[Dict[str, Any]] = None) -> np.ndarray:
-        """Whether each row meets every requirement."""
-        return self._meet(self._known(wanted))[1]
+    def fits(
+        self, wanted: Optional[Dict[str, Any]] = None, about: Optional[List[str]] = None, without: Optional[List[str]] = None
+    ) -> np.ndarray:
+        """Whether each row meets every requirement. They are the same as for `recommend`."""
+        return self._meet(self._known(wanted), about)[1] & self._allowed(without)
 
-    def numbers_where(self, column: str, wanted: Optional[Dict[str, Any]] = None) -> np.ndarray:
+    def numbers_where(self, column: str, *requirements) -> np.ndarray:
         """The values of a numeric column in the rows that meet every requirement."""
         numbers = self._numbers(column)
-        return numbers[self.fits(wanted) & ~np.isnan(numbers)]
+        return numbers[self.fits(*requirements) & ~np.isnan(numbers)]
 
     # --- Recommending ---
 
@@ -181,6 +210,9 @@ class ParameterDrivenRecommender:
         like: Optional[str] = None,
         prefer: Optional[Dict[str, str]] = None,
         worst: bool = False,
+        about: Optional[List[str]] = None,
+        without: Optional[List[str]] = None,
+        taste: Optional[np.ndarray] = None,
     ) -> List[Dict[str, Any]]:
         """
         The n best target values as {"value", "score", "matches_all", "facts"}, best first.
@@ -189,6 +221,9 @@ class ParameterDrivenRecommender:
         like:    a target value; rows similar to its row score higher, and it is left out itself
         prefer:  {column: "low" or "high"} for numbers that are better the lower or higher they are
         worst:   put the lowest quality first
+        about:   words that the name or a description should have
+        without: target values to leave out, and words that the name and descriptions may not have
+        taste:   how much somebody would like each row, from 0 to 1; NaN for what they already know, which is left out
 
         The score runs from 0 to 1. A row that misses a requirement always scores below the rows that meet
         every one of them; within that, similarity, preferences and quality decide. Closeness to a number is
@@ -198,19 +233,23 @@ class ParameterDrivenRecommender:
         """
         wanted = self._known(wanted)
         prefer = {c: end for c, end in self._known(prefer).items() if self.kinds[c] == "number"}
-        targets = self._remember("targets", lambda: self.df[self.target_col].astype(str).str.strip())
-        usable = np.ones(len(self.df), dtype=bool)
+        usable = self._allowed(without)
         likeness: Dict[str, Fit] = {}
         if like is not None:
-            same = (targets.str.lower() == str(like).strip().lower()).to_numpy()
+            same = self._is(like)
             if not same.any():
                 raise ValueError(f"There is no “{like}” to compare with.")
             seed = self.df.iloc[int(np.flatnonzero(same)[0])]
             likeness = {c: self._fit(c, seed[c]) for c in self.comparable if not is_blank(seed[c])}
             likeness |= {c: self._fit_words(c, int(np.flatnonzero(same)[0])) for c in self.prose if not is_blank(seed[c])}
-            usable = ~same
+            usable &= ~same
 
-        fits, meets_all, met = self._meet(wanted)
+        fits, meets_all, met = self._meet(wanted, about)
+        for column, value in wanted.items():
+            if isinstance(value, dict) and value.get("not"):
+                usable &= self._fit(column, {"not": value["not"]})[1]
+        if taste is not None:
+            usable &= ~np.isnan(taste)
         fit = np.mean(fits, axis=0) if fits else np.ones(len(self.df))
         usable &= fit > 0
         if not usable.any():
@@ -220,6 +259,10 @@ class ParameterDrivenRecommender:
         parts = []
         if likeness:
             parts.append((SIMILARITY_WEIGHT, np.mean([f for f, _ in likeness.values()], axis=0)))
+        if taste is not None:
+            parts.append((TASTE_WEIGHT, np.nan_to_num(taste)))
+        if about:
+            parts.append((TOPIC_WEIGHT, self._centrality(about)))
         if prefer:
             parts.append((PREFERENCE_WEIGHT, np.mean([self._standing(c, v, peers) for c, v in prefer.items()], axis=0)))
         quality = self._quality(peers)
@@ -237,7 +280,7 @@ class ParameterDrivenRecommender:
             score = np.where(partial, score * min(1, 0.99 * score[full].min() / score[partial].max()), score)
 
         rows = pd.DataFrame({
-            "target": targets.to_numpy(), "score": score.round(4), "row": np.arange(len(self.df)), "meets_all": meets_all,
+            "target": self._targets().to_numpy(), "score": score.round(4), "row": np.arange(len(self.df)), "meets_all": meets_all,
         })[usable]
         rows["common"] = rows.groupby("target")["meets_all"].transform("sum")  # breaks ties
         best = rows.sort_values("score", ascending=False, kind="stable").groupby("target", sort=False).head(ROWS_PER_TARGET)
@@ -248,22 +291,42 @@ class ParameterDrivenRecommender:
         return [
             {
                 "value": found.Index,
-                "score": round(float(found.score), 4) if fits or likeness or prefer else None,
+                "score": round(float(found.score), 4) if fits or likeness or prefer or taste is not None else None,
                 "matches_all": bool(meets_all[found.row]),
-                "facts": self._facts(found.row, wanted, met, prefer, likeness),
+                "facts": self._facts(found.row, wanted, about, met, prefer, likeness),
             }
             for found in ranked.itertuples()
         ]
 
-    def _meet(self, wanted: Dict[str, Any]) -> Tuple[List[np.ndarray], np.ndarray, Dict[str, np.ndarray]]:
+    def _meet(self, wanted: Dict[str, Any], about: Optional[List[str]]) -> Tuple[List[np.ndarray], np.ndarray, Dict[str, np.ndarray]]:
         """
         How well each row meets each requirement, whether it meets them all, and which ones it meets.
         A plain number is a matter of degree, so it is left out of the last two.
         """
         fits = {column: self._fit(column, value) for column, value in wanted.items()}
         met = {c: fits[c][1] for c, value in wanted.items() if self.kinds[c] != "number" or isinstance(value, dict)}
+        if about:
+            fits[MENTIONS] = self._fit_mentions(about)
+            met[MENTIONS] = fits[MENTIONS][1]
         meets_all = np.all(list(met.values()), axis=0) if met else np.ones(len(self.df), dtype=bool)
         return [fit for fit, _ in fits.values()], meets_all, met
+
+    def _targets(self) -> pd.Series:
+        return self.remember("targets", lambda: self.df[self.target_col].astype(str).str.strip())
+
+    def _is(self, target: str) -> np.ndarray:
+        """Which rows are about this target value."""
+        return (self._targets().str.lower() == str(target).strip().lower()).to_numpy()
+
+    def _allowed(self, without: Optional[List[str]]) -> np.ndarray:
+        """
+        Which rows are none of these target values, and mention none of these words. Words are in lower case;
+        "star wars" leaves out what mentions both of them.
+        """
+        allowed = np.ones(len(self.df), dtype=bool)
+        for name in without or []:
+            allowed &= ~(self._is(name) | (name.islower() and self._fit_mentions(name.split())[1]))
+        return allowed
 
     def _known(self, asked: Optional[Dict[str, Any]]) -> Dict[str, Any]:
         """The part of a request this table has columns for, whatever case they were typed in."""
@@ -271,13 +334,14 @@ class ParameterDrivenRecommender:
         found = {names.get(str(k).strip().lower()): v for k, v in (asked or {}).items()}
         return {k: v for k, v in found.items() if k is not None and v not in ([], {}) and not is_blank(v)}
 
-    def _remember(self, key, make):
+    def remember(self, key, make):
+        """What `make` returns, worked out once."""
         if key not in self._cache:
             self._cache[key] = make()
         return self._cache[key]
 
     def _numbers(self, column: str) -> np.ndarray:
-        return self._remember(
+        return self.remember(
             ("numbers", column), lambda: to_numbers(self.df[column]).to_numpy(dtype=float)
         )
 
@@ -295,9 +359,11 @@ class ParameterDrivenRecommender:
             codes, cells = pd.factorize(self.df[column].fillna("").astype(str).str.strip().str.lower())
             return codes, [set(split_values(c)) if self.kinds[column] == "list" else {c} - {""} for c in cells]
 
-        return self._remember(("cells", column), read)
+        return self.remember(("cells", column), read)
 
     def _fit(self, column: str, value: Any) -> Fit:
+        if isinstance(value, dict) and value and self.kinds[column] != "number" and value.keys() <= {"any", "all", "not"}:
+            return self._fit_text(column, **{f"{name}_of": listed for name, listed in value.items()})
         if isinstance(value, dict):
             limits = _limits(value) if self.kinds[column] == "number" else None
             if not limits:
@@ -307,17 +373,58 @@ class ParameterDrivenRecommender:
         if self.kinds[column] == "number":
             return self._fit_number(column, asked)
         if self.kinds[column] == "list":
-            asked = [part for v in asked for part in split_values(v)]
-        asked = {str(v).strip().lower() for v in asked}
+            return self._fit_text(column, all_of=[part for v in asked for part in split_values(v)])
+        return self._fit_text(column, any_of=asked)
+
+    def _fit_text(self, column: str, any_of=(), all_of=(), not_of=()) -> Fit:
+        any_of, all_of, not_of = ({str(v).strip().lower() for v in listed} for listed in (any_of, all_of, not_of))
         codes, cells = self._cells(column)
-        needed = max(1, min(len(asked), max(map(len, cells))))  # one value per cell: any of them will do
-        fit = np.array([len(asked & held) / needed for held in cells])[codes]
-        return fit, fit >= 1
+        needed = max(1, min(len(all_of), max(map(len, cells))))
+
+        def fit(held: set) -> float:
+            if not_of & held or (any_of and not any_of & held):
+                return 0.0
+            return len(all_of & held) / needed if all_of else 1.0
+
+        fits = np.array([fit(held) for held in cells])[codes]
+        return fits, fits >= 1
+
+    def _searchable(self) -> Tuple[csc_matrix, Dict[str, int]]:
+        """Names and descriptions as TF-IDF vectors of length 1 (rows x words), and the place of each word in them."""
+
+        def read():
+            texts = reduce(lambda a, b: a + " " + b, (self.df[c].fillna("").astype(str) for c in self.searched))
+            codes, distinct = pd.factorize(texts)
+            words = TfidfVectorizer(analyzer=words_in, max_features=MAX_SEARCHED, sublinear_tf=True)
+            try:
+                return words.fit_transform(distinct)[codes].tocsc(), words.vocabulary_
+            except ValueError:  # not a single word
+                return csc_matrix((len(self.df), 0)), {}
+
+        return self.remember("searchable", read)
+
+    def _found(self, words: List[str]) -> csc_matrix:
+        table, places = self._searchable()
+        return table[:, [places[stem(word)] for word in words if stem(word) in places]]
+
+    def _fit_mentions(self, words: List[str]) -> Fit:
+        """How many of these words each row has in its name and descriptions. The rarer a word, the more it counts."""
+        found = self._found(words)
+        if not found.nnz:
+            return np.zeros(len(self.df)), np.zeros(len(self.df), dtype=bool)
+        weights = np.log(1 + len(self.df) / np.diff(found.indptr))
+        share = (found > 0) @ weights / weights.sum()
+        return share, share > 1 - 1e-9
+
+    def _centrality(self, words: List[str]) -> np.ndarray:
+        """How much of what a row says these words are, compared with the row that is most about them."""
+        share = np.asarray(self._found(words).sum(axis=1)).ravel()
+        return share / (share.max() or 1)
 
     def _words(self, column: str):
         """A column of descriptions as TF-IDF vectors of length 1."""
         words = TfidfVectorizer(stop_words="english", max_features=MAX_WORDS, sublinear_tf=True)
-        return self._remember(("words", column), lambda: words.fit_transform(self.df[column].fillna("").astype(str)))
+        return self.remember(("words", column), lambda: words.fit_transform(self.df[column].fillna("").astype(str)))
 
     def _fit_words(self, column: str, row: int) -> Fit:
         """How much the descriptions have in common with the one in this row. They never count as the same."""
@@ -380,7 +487,9 @@ class ParameterDrivenRecommender:
             parts.append(np.mean(measures, axis=0))
         return np.mean(parts, axis=0) if parts else None
 
-    def _facts(self, row: int, wanted: dict, met: Dict[str, np.ndarray], prefer: dict, likeness: Dict[str, Fit]) -> List[Dict[str, Any]]:
+    def _facts(
+        self, row: int, wanted: dict, about: Optional[List[str]], met: Dict[str, np.ndarray], prefer: dict, likeness: Dict[str, Fit]
+    ) -> List[Dict[str, Any]]:
         """
         What to show next to a result: first what was asked for, with "ok" where a row either meets it or
         does not, then what says most about its quality.
@@ -390,11 +499,16 @@ class ParameterDrivenRecommender:
         for column, value in wanted.items():
             shown = self._cell(row, column)
             if self.kinds[column] == "list":
-                asked = {part.lower() for v in (value if isinstance(value, list) else [value]) for part in split_values(v)}
+                chosen = value.get("any") or value.get("all") or [] if isinstance(value, dict) else value if isinstance(value, list) else [value]
+                asked = {part.lower() for v in chosen for part in split_values(v)}
                 shown = ", ".join([v for v in split_values(shown) if v.lower() in asked] or split_values(shown)[:3])
             facts[column] = {"name": column, "value": "none" if is_blank(shown) else _plain(shown)}
             if column in met:
                 facts[column]["ok"] = bool(met[column][row])
+        if about:
+            has = set(words_in(" ".join(str(record[c]) for c in self.searched)))
+            found = [word for word in about if stem(word) in has]
+            facts[MENTIONS] = {"name": MENTIONS, "value": ", ".join(found) or "none", "ok": bool(met[MENTIONS][row])}
         shared = sorted((c for c, (_, ok) in likeness.items() if ok[row]), key=lambda c: self.kinds[c] == "number")
         for column in [*prefer, *shared[:4], *(columns[0] for columns in self._quality_columns().values())]:
             shown = self._cell(row, column)

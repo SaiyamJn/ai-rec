@@ -6,14 +6,13 @@ import { useFrame } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
 import { itemName, matchPercent } from "@/lib/delivery";
 import { C } from "./palette";
-import { Eased, HitBox, Label, Plate, Product, Star, usePick } from "./parts";
+import { Eased, HitBox, Label, MatchRing, Plate, Product, Star, usePick } from "./parts";
 import Rig from "./Rig";
 
 const PER_ROW = 4;
 const ACROSS = 1.75; // from one product to the next
 const DEPTH = 1.75; // of a step
 const RISE = 0.75;
-const TAU = Math.PI * 2;
 const BURST_SECONDS = 1.1;
 
 /** Feedback on its way to AiREC. */
@@ -35,20 +34,6 @@ function Burst() {
     </mesh>
   );
 }
-
-/** A flat ring, filled as far as the match goes. */
-const MatchRing = ({ score, color }) => (
-  <group rotation={[-Math.PI / 2, 0, 0]}>
-    <mesh position={[0, 0, 0.01]}>
-      <ringGeometry args={[0.64, 0.78, 64]} />
-      <meshStandardMaterial color={C.cyan950} />
-    </mesh>
-    <mesh position={[0, 0, 0.02]}>
-      <ringGeometry args={[0.64, 0.78, 64, 1, Math.PI / 2 - score * TAU, score * TAU]} />
-      <meshStandardMaterial color={color} />
-    </mesh>
-  </group>
-);
 
 function Result({ item, rank, position, selected, feedback, onPick }) {
   const [hovered, handlers] = usePick(onPick);

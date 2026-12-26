@@ -5,8 +5,10 @@ import { rateLimit } from "express-rate-limit";
 import { initDb } from "./db/index.js";
 import { connectProducer, disconnectProducer } from "./kafka/producer.js";
 import { requireApiKey, requireInternalKey, requireUser } from "./middlewares/auth.js";
+import agentRoutes from "./routes/agent.js";
 import appRoutes from "./routes/apps.js";
 import eventRoutes from "./routes/events/index.js";
+import meRoutes from "./routes/me.js";
 import modelRoutes from "./routes/models.js";
 import notifyRoutes from "./routes/notify.js";
 import recommendRoutes from "./routes/recommend.js";
@@ -72,13 +74,9 @@ app.use("/api/notify", requireInternalKey, notifyRoutes);
 app.post("/api/models", limiter(uploadLimit));
 app.use("/api/models", limiter(trafficLimit), requireApiKey, modelRoutes);
 app.use("/api/recommend", limiter(trafficLimit), requireApiKey, recommendRoutes);
+app.use("/api/agent", limiter(trafficLimit), requireApiKey, agentRoutes);
 app.use("/api/events", limiter(trafficLimit), requireApiKey, eventRoutes);
-
-/** Lets a customer's server check its API key. */
-app.get("/api/me", limiter(trafficLimit), requireApiKey, (req, res) => {
-  const { app_name, webhook_url } = req.registeredApp;
-  res.json({ app_name, webhook_url });
-});
+app.use("/api/me", limiter(trafficLimit), requireApiKey, meRoutes);
 
 app.get("/", (req, res) => res.send("Webhook service running 🚀"));
 app.get("/health", (req, res) => res.json({ ok: true, service: "webhooks" }));

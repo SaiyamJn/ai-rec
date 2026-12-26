@@ -27,11 +27,13 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import desc, or_
+from sqlalchemy import desc, func, or_
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 import database
+import dataset_agent
 import experiment_service as exp_svc
 import models
 import schemas
@@ -328,8 +330,21 @@ def _queue_recommendation_event(
 # Super agent
 # =========================
 
+def _recall(db: Session, session_id: str) -> Dict[str, Any]:
+    """What an agent wanted to remember about a conversation."""
+    session = db.query(models.SuperAgentSession).filter(models.SuperAgentSession.session_id == session_id).first()
+    return json.loads(session.payload_json) if session else {}
+
+
+def _remember(db: Session, session_id: str, memory: Dict[str, Any]) -> None:
+    row = insert(models.SuperAgentSession).values(session_id=session_id, payload_json=json.dumps(memory))
+    changed = {"payload_json": row.excluded.payload_json, "updated_at": func.now()}
+    db.execute(row.on_conflict_do_update(index_elements=["session_id"], set_=changed))
+    db.commit()
+
+
 class SuperAgentChatRequest(BaseModel):
-    session_id: Optional[str] = None
+    session_id: Optional[str] = Field(None, max_length=200, pattern=r"^[\w-]+$")  # no "/": the dataset agent's ids have one
     message: str = Field(min_length=1, max_length=2000)
     target_domain: Optional[str] = None  # overrules what the message is about
     n: int = Field(10, ge=1, le=50)  # results per domain, unless the message asks for a number
@@ -355,12 +370,7 @@ def superagent_chat(
     if req.target_domain:
         _get_preset(req.target_domain)
     session_id = req.session_id or uuid.uuid4().hex
-    session = db.query(models.SuperAgentSession).filter(models.SuperAgentSession.session_id == session_id).first()
-    if not session:
-        session = models.SuperAgentSession(session_id=session_id, payload_json="{}")
-        db.add(session)
-    memory = json.loads(session.payload_json)
-
+    memory = _recall(db, session_id)
     project_ids = _pick_projects_for_domains(db=db, current_user_id=current_user_id, domains=list(AGENT_PRESETS))
 
     @lru_cache(maxsize=None)
@@ -376,13 +386,10 @@ def superagent_chat(
         req.message, memory.get("messages", []), memory.get("domains", []), req.target_domain, table_for
     )
     if plan.question:
-        db.commit()
         options = list(AGENT_PRESETS) if plan.question == superagent.ASK_DOMAIN else []
         return SuperAgentChatResponse(session_id=session_id, status="clarify", answer_text=plan.question, options=options)
 
-    session.payload_json = json.dumps({"messages": plan.messages, "domains": plan.domains})
-    db.commit()
-
+    _remember(db, session_id, {"messages": plan.messages, "domains": plan.domains})
     readings = {domain: read(plan.messages, table) for domain in plan.domains if (table := table_for(domain))}
     notes = superagent.shared_notes(list(readings.values()))
     results = []
@@ -396,9 +403,9 @@ def superagent_chat(
         answer["criteria"] = superagent.criteria(reading, table_for(domain))
         answer["notes"] = [note for note in reading.notes if note not in notes]
         if reading.asks_average:
-            answer["summary"] = superagent.average(domain, reading, model)
+            answer["summary"] = superagent.average(superagent.NOUNS[domain], reading, model)
         elif reading.asks_count:
-            answer["summary"] = superagent.count(domain, reading, model)
+            answer["summary"] = superagent.count(superagent.NOUNS[domain], reading, model)
         else:
             found = _predict_project(
                 db=db,
@@ -408,11 +415,12 @@ def superagent_chat(
                     "wanted": reading.wanted,
                     "prefer": reading.prefer,
                     "item_title": reading.like,
+                    "without": reading.without,
                     "worst": reading.worst,
                     "n": count_for(domain, plan.messages, req.n),
                 },
             )["recommendations"]
-            answer.update(summary=superagent.summary(domain, reading, found), recommendations=found)
+            answer.update(summary=superagent.summary(superagent.NOUNS[domain], reading, found), recommendations=found)
             _queue_recommendation_event(
                 background_tasks,
                 api_route="/superagent/v1/chat",
@@ -554,6 +562,10 @@ def _serving_path(db: Session, project_id: int) -> str:
     if champion and os.path.isdir(champion.model_path):
         return champion.model_path
     return os.path.join(PROJECT_MODELS_DIR, f"project_{project_id}")
+
+
+def _is_sample(db_project: models.RecommenderProject) -> bool:
+    return any((f.original_filename or "").startswith(_BUNDLED) for f in db_project.uploaded_files)
 
 
 def _has_model(project_id: int) -> bool:
@@ -903,8 +915,7 @@ def _train_project(project_id: int) -> Optional[Dict[str, Any]]:
 
         return {
             "owner_id": db_project.owner_id,
-            "for_everyone": not db_project.owner_id
-            or any((f.original_filename or "").startswith(_BUNDLED) for f in db_project.uploaded_files),
+            "for_everyone": not db_project.owner_id or _is_sample(db_project),
             "project_name": db_project.project_name,
             "model_type": db_project.model_type,
             "mlflow_model_name": db_project.mlflow_model_name,
@@ -1261,6 +1272,8 @@ def delete_project(
     db.delete(db_project)
     db.query(models.ModelRegistryEntry).filter(models.ModelRegistryEntry.project_id == project_id).delete()
     db.query(models.ServingControl).filter(models.ServingControl.project_id == project_id).delete()
+    session = models.SuperAgentSession
+    db.query(session).filter(session.session_id.startswith(f"{project_id}/")).delete(synchronize_session=False)
     db.commit()
     evict_vector_store(project_id)
     _api_cache.clear()
@@ -1572,6 +1585,94 @@ def get_recommendations(
 
 
 # =========================
+# Dataset agent
+# =========================
+
+class DatasetChatRequest(BaseModel):
+    session_id: Optional[str] = Field(None, max_length=200)
+    message: str = Field(min_length=1, max_length=2000)
+    n: int = Field(10, ge=1, le=50)  # results, unless the message asks for a number
+
+
+class DatasetChatResponse(BaseModel):
+    session_id: str
+    status: str  # "ok", or "clarify" when the answer_text is a question
+    answer_text: str
+    notes: List[str]  # what did not count or was read differently
+    criteria: List[Dict[str, str]]  # what counted: {"name": column, "label", "text"}
+    recommendations: List[Dict[str, Any]]
+    examples: List[str]  # things to ask, with a question
+
+
+def _dataset(project_id: int, user_id: int, db: Session) -> Tuple[dataset_agent.Dataset, Dict[MLflowRecommenderWrapper, int]]:
+    """
+    What the dataset agent talks about, and the project of each model it asks. One model knows the items, another
+    who likes what. They are two projects of one name when a dataset has both, so either finds the other.
+    """
+    db_project, model = _ready_model(project_id, user_id, db)
+    knows_people, project = model.model_type == "collaborative", models.RecommenderProject
+    others = db.query(project).filter(
+        project.id != project_id,
+        project.project_name == db_project.project_name,
+        project.owner_id.is_not_distinct_from(db_project.owner_id),
+        project.status == models.ProjectStatus.READY,
+        (project.model_type != "collaborative") if knows_people else (project.model_type == "collaborative"),
+    )
+    for other in sorted(others, key=lambda p: abs(p.id - project_id)):  # made together: ids next to each other
+        if not _has_model(other.id) or (_is_sample(db_project) and not _is_sample(other)):
+            continue  # the sample data is for everyone, the other data of its owner is not
+        partner = _load_model(_serving_path(db, other.id))
+        items, people = (partner, model) if knows_people else (model, partner)
+        if dataset_agent.same_items(items, people):
+            return dataset_agent.dataset_of(db_project.project_name, items, people), {model: project_id, partner: other.id}
+    items, people = (None, model) if knows_people else (model, None)
+    return dataset_agent.dataset_of(db_project.project_name, items, people), {model: project_id}
+
+
+@app.get("/project/{project_id}/chat")
+def get_chat_examples(
+    project_id: int,
+    current_user_id: int = Depends(get_current_user_id),
+    db: Session = Depends(database.get_db),
+):
+    """What someone can ask about a project's data: a sentence, and examples that have an answer."""
+    dataset, _ = _dataset(project_id, current_user_id, db)
+    return {"about": dataset.about, "examples": dataset.examples}
+
+
+@app.post("/project/{project_id}/chat", response_model=DatasetChatResponse)
+def chat_about_project(
+    project_id: int,
+    req: DatasetChatRequest,
+    background_tasks: BackgroundTasks,
+    current_user_id: int = Depends(get_current_user_id),
+    db: Session = Depends(database.get_db),
+):
+    """Answers a request in plain words with a project's model, whatever its data is about, and remembers the conversation."""
+    dataset, project_ids = _dataset(project_id, current_user_id, db)
+    session_id = req.session_id or uuid.uuid4().hex
+    memory_id = f"{project_id}/{current_user_id}/{session_id}"
+
+    def recommend(model: MLflowRecommenderWrapper, request: Dict[str, Any]) -> List[Dict[str, Any]]:
+        answer = _predict_project(db=db, current_user_id=current_user_id, project_id=project_ids[model], request=request)
+        return answer["recommendations"]
+
+    answer, memory = dataset_agent.chat(dataset, req.message, _recall(db, memory_id), req.n, recommend)
+    _remember(db, memory_id, memory)
+    # The webhooks service logs its own event (with the app name) for calls it proxies here.
+    if answer["recommendations"] and current_user_id != -1:
+        _queue_recommendation_event(
+            background_tasks,
+            api_route=f"/project/{project_id}/chat",
+            project_id=project_id,
+            user_id=None,
+            recommendations=answer["recommendations"],
+            metadata={"session_id": session_id},
+        )
+    return {"session_id": session_id, **answer}
+
+
+# =========================
 # Domain agents
 # =========================
 
@@ -1654,7 +1755,7 @@ def _predict_project(*, db: Session, current_user_id: int, project_id: int, requ
     """
     db_project, model = _ready_model(project_id, current_user_id, db)
     unknown = model.unknown_filters(request.get("wanted"))
-    if unknown:
+    if unknown and not request.get("freely"):  # the dataset agent only asks for columns there are, of any model
         names = ", ".join(f"“{name}”" for name in unknown)
         raise HTTPException(status_code=400, detail=f"This project has no column {names} to filter by.")
 
