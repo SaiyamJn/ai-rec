@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" width="760" height="456" role="img" aria-label="How the message &quot;a light laptop for travel under 60000 with at least 16 GB&quot; is read. Light becomes a wish: weight, lowest first. The rest must fit: good for travel, price at most 60,000, RAM at least 16 GB. Of 600 laptops, 232 are good for travel, 171 of them cost at most 60,000 and 82 of those have at least 16 GB. The best three: Corvid Go 13 Mk 8, Corvid Air 13 Mk 19 and Halden Go 13 Mk 14.">
+<!-- Icons: Lucide, ISC License, https://lucide.dev/license -->
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#9198a1;font-size:13px}.h{font-size:19px;font-weight:600;fill:#f0f6fc}.s{font-size:14px}.n{font-size:15.5px;font-weight:600;fill:#fff}.p{fill:#fff;fill-opacity:.82}.i{font-size:15px;font-weight:600;fill:#f0f6fc}.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:11.5px;fill:#f0f6fc}.c{font-size:13px;font-weight:600;fill:#fff}</style><defs><marker id="wire" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7 4 0 7.4z" fill="#7d8590"/></marker><marker id="up" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7 4 0 7.4z" fill="#22d3ee"/></marker><marker id="down" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7 4 0 7.4z" fill="#fb7185"/></marker></defs>
+<rect x=".5" y=".5" width="759" height="455" rx="12" fill="none" stroke="#3d444d"/>
+<text x="24" y="36" class="h">How one message is read</text>
+<rect x="24" y="50" width="11" height="11" rx="3" fill="#fb7185"/>
+<text x="42" y="60" class="s">must fit</text>
+<rect x="112" y="50" width="11" height="11" rx="3" fill="#22d3ee"/>
+<text x="130" y="60" class="s">a wish: rules nothing out, but the best ones come first</text>
+<text x="24" y="112">You write</text>
+<rect x="190.75" y="84.75" width="544.5" height="44.5" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="206.0" y="112" textLength="9.7" lengthAdjust="spacingAndGlyphs" style="font-size:19px;fill:#f0f6fc">a</text>
+<text x="220.8" y="112" textLength="37.6" lengthAdjust="spacingAndGlyphs" style="font-size:19px;fill:#f0f6fc">light</text>
+<rect x="220.8" y="119" width="37.6" height="3" rx="1.5" fill="#22d3ee"/>
+<text x="263.6" y="112" textLength="54.3" lengthAdjust="spacingAndGlyphs" style="font-size:19px;fill:#f0f6fc">laptop</text>
+<text x="323.0" y="112" textLength="75.2" lengthAdjust="spacingAndGlyphs" style="font-size:19px;fill:#f0f6fc">for travel</text>
+<rect x="323.0" y="119" width="75.2" height="3" rx="1.5" fill="#fb7185"/>
+<text x="403.4" y="112" textLength="105.8" lengthAdjust="spacingAndGlyphs" style="font-size:19px;fill:#f0f6fc">under 60000</text>
+<rect x="403.4" y="119" width="105.8" height="3" rx="1.5" fill="#fb7185"/>
+<text x="514.4" y="112" textLength="35.5" lengthAdjust="spacingAndGlyphs" style="font-size:19px;fill:#f0f6fc">with</text>
+<text x="555.0" y="112" textLength="114.6" lengthAdjust="spacingAndGlyphs" style="font-size:19px;fill:#f0f6fc">at least 16 GB</text>
+<rect x="555.0" y="119" width="114.6" height="3" rx="1.5" fill="#fb7185"/>
+<circle cx="713" cy="107" r="13" fill="#be123c"/><g transform="translate(705 99) scale(0.666667)" fill="none" stroke="#fff" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g>
+<text x="24" y="205">It looks for</text>
+<text x="24" y="257">Laptops left</text>
+<path d="M239.6 124C239.6 150 255.2 142 255.2 170" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<rect x="190.0" y="170" width="130.5" height="58" rx="10" fill="#0b2530"/>
+<g transform="translate(202 181) scale(0.666667)" fill="none" stroke="#22d3ee" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></g>
+<text x="224" y="194">Weight</text>
+<text style="font-size:14px" x="202" y="215" class="i">lowest first</text>
+<text x="202" y="257" class="i">600</text>
+<rect x="236.0" y="248" width="72.5" height="7" rx="3.5" fill="#3d444d"/>
+<rect x="236.0" y="248" width="72.5" height="7" rx="3.5" fill="#22d3ee"/>
+<path d="M360.7 124C360.7 150 393.8 142 393.8 170" fill="none" stroke="#fb7185" stroke-width="2"/>
+<rect x="328.5" y="170" width="130.5" height="58" rx="10" fill="#2a1118"/>
+<g transform="translate(340.5 181) scale(0.666667)" fill="none" stroke="#fb7185" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></g>
+<text x="362.5" y="194">Good for</text>
+<text style="font-size:14px" x="340.5" y="215" class="i">travel</text>
+<text x="340.5" y="257" class="i">232</text>
+<rect x="374.5" y="248" width="72.5" height="7" rx="3.5" fill="#3d444d"/>
+<rect x="374.5" y="248" width="28.0" height="7" rx="3.5" fill="#fb7185"/>
+<path d="M456.3 124C456.3 150 532.2 142 532.2 170" fill="none" stroke="#fb7185" stroke-width="2"/>
+<rect x="467.0" y="170" width="130.5" height="58" rx="10" fill="#2a1118"/>
+<g transform="translate(479 181) scale(0.666667)" fill="none" stroke="#fb7185" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="501" y="194">Price</text>
+<text style="font-size:14px" x="479" y="215" class="i">at most 60,000</text>
+<text x="479" y="257" class="i">171</text>
+<rect x="513.0" y="248" width="72.5" height="7" rx="3.5" fill="#3d444d"/>
+<rect x="513.0" y="248" width="20.7" height="7" rx="3.5" fill="#fb7185"/>
+<path d="M612.3 124C612.3 150 670.8 142 670.8 170" fill="none" stroke="#fb7185" stroke-width="2"/>
+<rect x="605.5" y="170" width="130.5" height="58" rx="10" fill="#2a1118"/>
+<g transform="translate(617.5 181) scale(0.666667)" fill="none" stroke="#fb7185" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-3"/><path d="M10 19v-3"/><path d="M14 19v-3"/><path d="M18 19v-3"/><path d="M8 11V9"/><path d="M16 11V9"/><path d="M12 11V9"/><path d="M2 15h20"/><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></g>
+<text x="639.5" y="194">RAM</text>
+<text style="font-size:14px" x="617.5" y="215" class="i">at least 16 GB</text>
+<text x="617.5" y="257" class="i">82</text>
+<rect x="651.5" y="248" width="72.5" height="7" rx="3.5" fill="#3d444d"/>
+<rect x="651.5" y="248" width="9.9" height="7" rx="3.5" fill="#fb7185"/>
+<path d="M24 282H736" stroke="#3d444d"/>
+<text x="24" y="306" class="i">Corvid Go 13 Mk 8</text>
+<text x="24" y="324">96% match, rated 4.2</text>
+<text x="202" y="315" class="i">0.89 kg</text>
+<g transform="translate(338.5 300) scale(0.75)" fill="none" stroke="#f0f6fc" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text x="479" y="315" class="i">37,790</text>
+<text x="617.5" y="315" class="i">16 GB</text>
+<path d="M24 336H736" stroke="#3d444d"/>
+<text x="24" y="360" class="i">Corvid Air 13 Mk 19</text>
+<text x="24" y="378">96% match, rated 3.5</text>
+<text x="202" y="369" class="i">0.86 kg</text>
+<g transform="translate(338.5 354) scale(0.75)" fill="none" stroke="#f0f6fc" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text x="479" y="369" class="i">32,890</text>
+<text x="617.5" y="369" class="i">16 GB</text>
+<path d="M24 390H736" stroke="#3d444d"/>
+<text x="24" y="414" class="i">Halden Go 13 Mk 14</text>
+<text x="24" y="432">95% match, rated 4.2</text>
+<text x="202" y="423" class="i">0.91 kg</text>
+<g transform="translate(338.5 408) scale(0.75)" fill="none" stroke="#f0f6fc" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text x="479" y="423" class="i">35,190</text>
+<text x="617.5" y="423" class="i">16 GB</text>
+</svg>

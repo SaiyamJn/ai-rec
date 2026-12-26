@@ -19,7 +19,7 @@ from places import AREAS, CITY_COUNTRY, COUNTRY_NAMES, OTHER_NAMES
 from words import (
     ABOUT, ADDS, AFTER, AFTER_A_NO, ASKS_VALUES, AT_LEAST, AT_MOST, BEFORE, BETTER, CHANGES, COMPARED, CONCEPT_WORDS, CONVERSIONS,
     CURRENCY, DECADES, DOMAIN_WORDS, EXCEPT, FILLER, HAD, LANGUAGES, LESS_OF, LIKE, LIKED, MEASURES, MORE_OF, NEGATIONS, NUMBER_WORDS,
-    OBJECT_WORDS, OR_LESS, OR_MORE, PASSED_OVER, PERSON_WORDS, PREFERENCES, REFERS_BACK, REGION_WORDS, SAID_FOR, SAME_FLAG, SAME_VALUE,
+    OBJECT_WORDS, OR_LESS, OR_MORE, ORDERS, PASSED_OVER, PERSON_WORDS, PREFERENCES, REFERS_BACK, REGION_WORDS, SAID_FOR, SAME_FLAG, SAME_VALUE,
     SAYS_MORE_BEFORE_A_THING, SHIPPING_TALK, STRICTLY, THINGS, TIME_UNITS, TIMES, UNDO, UNIT_NAMES, UNITS, WEAK_VALUES,
 )
 
@@ -103,6 +103,10 @@ class Message:
         self.quoted = {word for name in re.findall(r'"([^"]+)"', text) for word in tokens(name)}
         self.refused: Set[int] = set()  # where the things that are not wanted end
 
+    def clause(self, i: int) -> Tuple[int, int]:
+        """Where the part between commas that a word is in starts and ends."""
+        return max((s for s in self.starts if s <= i), default=0), min((s for s in self.starts if s > i), default=len(self.words))
+
     def find(self, phrase: List[str]) -> Iterable[int]:
         """Where a phrase starts, ignoring words that are taken."""
         for i in range(len(self.words) - len(phrase) + 1):
@@ -169,7 +173,7 @@ class Table:
     steps: Dict[str, List[float]] = field(default_factory=dict)  # the values of numeric columns with only a few
     texts: Dict[str, int] = field(default_factory=dict)  # how many names and descriptions have a word. Empty: they are not searched
     people: Dict[str, str] = field(default_factory=dict)  # who can be recommended to, by key
-    nouns: Set[str] = field(default_factory=set)  # what the rows are called: "movie", "movies"
+    nouns: Set[str] = field(default_factory=set)  # what the rows are called: "movie", "movies", "film", "films"
     person_words: Set[str] = field(default_factory=lambda: PERSON_WORDS)  # and what the people are
 
     @cached_property
@@ -252,15 +256,28 @@ class Table:
         return found
 
     @cached_property
-    def titles(self) -> Dict[str, str]:
+    def spelled(self) -> Dict[str, str]:
         """What can be recommended, also by its name without an article or what is in brackets: "Heat (1995)" is "heat"."""
-        found = {key(words.split()): name for words, name in self.names.items()}
+        found = dict(self.names)
         for name in self.names.values():
             short = re.sub(r"\s*[(\[].*$", "", name)
             for way in (short, re.sub(r"^(the|an?)\s+", "", short, flags=re.IGNORECASE)):
-                found.setdefault(key(tokens(way)), name)
+                found.setdefault(" ".join(tokens(way)), name)
         found.pop("", None)
         return found
+
+    @cached_property
+    def titles(self) -> Dict[str, str]:
+        """The same by key, for "the dark knights"."""
+        found: Dict[str, str] = {}
+        for words, name in self.spelled.items():
+            found.setdefault(key(words.split()), name)
+        found.pop("", None)
+        return found
+
+    def title(self, words: List[str]) -> Optional[str]:
+        """The item with this name. "Alien" is not "Aliens" when there are both."""
+        return self.spelled.get(" ".join(words)) or self.titles.get(key(words))
 
     @cached_property
     def common(self) -> Set[str]:
@@ -636,8 +653,8 @@ def _read_name(message: Message, table: Table, reading: Reading):
                 reading.notes.append(f"I compare with one at a time, so “{also[1]}” did not count.")
             return
     # Only a name, or a name somewhere next to "similar".
-    whole = words if key(words) in table.titles else [w for w in words if w not in THINGS]
-    name = table.titles.get(key(whole))
+    whole = words if table.title(words) else [w for w in words if w not in THINGS]
+    name = table.title(whole)
     topic = len(whole) == 1 and table.texts.get(stem(whole[0]), 0) > 2  # "batman" is more than the one film called that
     if name and not topic and key(whole) not in table.by_key and not table.quiet.issuperset(whole):
         reading.like = name
@@ -645,7 +662,7 @@ def _read_name(message: Message, table: Table, reading: Reading):
     elif alike:
         for size in range(min(len(words), MAX_PHRASE), 1, -1):
             for start in range(len(words) - size + 1):
-                name = table.titles.get(key(words[start:start + size]))
+                name = table.title(words[start:start + size])
                 if name and not table.quiet.issuperset(words[start:start + size]):
                     message.take(start, size)
                     reading.like = name
@@ -667,10 +684,10 @@ def _name_at(message: Message, start: int, table: Table, loosely: bool) -> Optio
     words = message.words[start:start + MAX_PHRASE + 4]
     plain = [size for size in range(len(words), 0, -1) if size > 1 or not _is_ordinary(words[0], message, table)]
     for size in plain:
-        name = table.titles.get(key(words[:size]))
+        name = table.title(words[:size])
         if name and (loosely or {*words[:size]} <= {*tokens(name)}):  # "love stories" is not the film Love Story
             return size, name
-    if not loosely or not words or words[0] in PASSED_OVER | {"to", "for"}:
+    if not loosely or not words or words[0] in PASSED_OVER | {"to"}:
         return None
     for size in (size for size in plain if size <= 5):
         begins = " ".join(words[:size]) + " "
@@ -842,8 +859,8 @@ def _find_values(message: Message, table: Table) -> List[Hit]:
             end = start + size
             found = table.by_part.get(key(words[start:end])) if end <= len(words) and not any(message.used[start:end]) else None
             column = found and _pick_column(found, message, start, end, table)
-            if not column:
-                continue
+            if not column or (word in table.nouns and not _tells_kinds_apart(column, table)):
+                continue  # "crime films" are not all "Film-Noir"
             rows = sum(table.rows.get((column, value), 0) for value in found[column])
             if word not in message.names and table.texts.get(stem(word), 0) > rows:
                 break  # an ordinary word that is also part of somebody's name
@@ -856,6 +873,12 @@ def _find_values(message: Message, table: Table) -> List[Hit]:
             use(start, end, column, values)
             break
     return hits
+
+
+def _tells_kinds_apart(column: str, table: Table) -> bool:
+    """Whether a column says what a row is, as in "Movie" and "TV Show"."""
+    options = table.values[column]
+    return table.kinds[column] == "choice" and len(options) <= 3 and any(value.lower() in THINGS for value in options)
 
 
 def _names_a_column(message: Message, at: int, table: Table) -> bool:
@@ -1005,8 +1028,9 @@ def _column_for(
     `limited`: words say that it is about something; `dated`: they fit a year.
     """
     words = message.words
-    lead = _beside(message, range(begin - 1, -1, -1), claimed, table)
-    tail = _beside(message, range(end, len(words)), claimed, table)
+    first, last = message.clause(start)  # the 2000 in "after 2000, best rated" is not a rating
+    lead = _beside(message, range(begin - 1, first - 1, -1), claimed, table)
+    tail = _beside(message, range(end, last), claimed, table)
     unit = UNITS.get("".join(words[end:end + 1]))
     if not unit and words[max(0, start - 1):start] == ["for"]:  # "a game for 2"
         if column := _numeric_column([], table, "persons", number):
@@ -1032,7 +1056,7 @@ def _column_for(
     named = _numeric_column([*lead, *tail, *words[start:start + 1]], table, None, number)
     if table.years and not unit and not money and number == int(number):
         low, high = min(table.ranges[c][0] for c in table.years), max(table.ranges[c][1] for c in table.years)
-        others = named and named not in table.years
+        others = named and named not in table.years and number <= 10 * table.ranges[named][1]
         if 1800 <= number <= 2100 and low - 50 <= number <= high + 50 and dated and not others:
             return _year_column([*lead, *tail], table), 1
     possible = [c for c, (low, high) in table.ranges.items() if low <= number <= high * 1.5 and c not in table.years]
@@ -1153,13 +1177,40 @@ def _ways_to_prefer() -> Dict[str, List[Tuple[List[str], List[Tuple[str, str]]]]
     return found
 
 
+def _read_order(message: Message, table: Table) -> Dict[str, str]:
+    """The numbers with the end that comes first said after them: "price low to high", or "by rating, highest first"."""
+    words, order = message.words, {}
+    for i, word in enumerate(words):
+        if word == "order" and "by" in words[i + 1:i + 3]:  # "order them by price" is not about an order
+            message.take(i)
+    for end, ways in ORDERS.items():
+        for phrase in sorted(phrases(ways), key=len, reverse=True):
+            for at in list(message.find(phrase)):
+                begin, column = at, None
+                for i in range(at - 1, max(at - 7, -1), -1):  # back over the name
+                    longer = None if message.used[i] else _numeric_column(words[i:at], table)
+                    if longer and stem(words[i]) in _said_for(longer, table):
+                        begin, column = i, longer
+                    elif words[i] not in ("per", "of", "from", "in"):
+                        break
+                if column:
+                    order[column] = end
+                    message.take(begin, at + len(phrase) - begin)
+    return order
+
+
 def _read_preferences(message: Message, table: Table, reading: Reading):
-    words, prefer, missing = message.words, {}, []
+    words, prefer, missing, said = message.words, _read_order(message, table), [], set()
     opposite = {"low": "high", "high": "low"}
 
     def better(column: str) -> str:
         concept = concept_of(column)
         return concept.better if concept else "high"
+
+    def choose(column: str, end: str):
+        said.add(i)
+        if column not in prefer or words[i - 1:i] != ["to"]:  # "newest to oldest" starts with the newest
+            prefer[column] = opposite[end] if message.is_negated(i) else end
 
     for i in range(len(words)):
         if message.used[i]:
@@ -1172,8 +1223,7 @@ def _read_preferences(message: Message, table: Table, reading: Reading):
             column = _numeric_column(window, table)
             named = {stem(p) for p in snake(column).split("_")} if column else set()
             if column and (broad or {stem(w) for w in window} & named):
-                end = "high" if words[i] in MORE_OF else "low" if words[i] in LESS_OF else better(column)
-                prefer[column] = opposite[end] if message.is_negated(i) else end
+                choose(column, "high" if words[i] in MORE_OF else "low" if words[i] in LESS_OF else better(column))
                 message.take(i, 1 + sum(1 for _ in takewhile(lambda w: stem(w) in named, window)))
                 continue
             if words[i].endswith("est") and words[i] not in BETTER and not ways:
@@ -1190,20 +1240,30 @@ def _read_preferences(message: Message, table: Table, reading: Reading):
             if not hit:
                 continue
             measure, end = hit
-            end = opposite[end] if message.is_negated(i) else end
             columns = table.years if measure == "year" else [c for c in table.kinds if measure in table.measured[c]]
             numeric = [c for c in columns if table.kinds[c] == "number"]
             levels = next((c for c in columns if {"low", "high"} <= {v.lower() for v in table.values.get(c, [])}), None)
             if numeric:
                 nearby = {stem(w) for w in words[i:i + 5]}
-                prefer[max(numeric, key=lambda c: len({stem(p) for p in snake(c).split("_")} & nearby))] = end
+                choose(max(numeric, key=lambda c: len({stem(p) for p in snake(c).split("_")} & nearby)), end)
             elif levels:
+                end = opposite[end] if message.is_negated(i) else end
                 reading.wanted[levels] = next(v for v in table.values[levels] if v.lower() == end)
             message.take(i, len(phrase))
             break
-    reading.notes += [f"Nothing in this data says what is “{said}”, so that did not count." for said in dict.fromkeys(missing)]
+    said.update(i for i, word in enumerate(words) if word in ("best", "top"))
+    for i in list(message.find(["first"])):  # "newest first" and "the best ones first", but not "a new first contact movie"
+        if said.intersection(range(max(message.clause(i)[0], i - 4), i)) and (i + 1 in message.starts or message.used[i + 1] or words[i + 1] in FILLER):
+            message.take(i)
+    reading.notes += [f"Nothing in this data says what is “{way}”, so that did not count." for way in dict.fromkeys(missing)]
     if prefer:
         reading.prefer = prefer
+
+
+def _said_for(column: str, table: Table) -> Set[str]:
+    """The words that name a column or what it measures."""
+    measured = (word for measure in table.measured.get(column, ()) for word in CONCEPT_WORDS.get(measure, "").split())
+    return {stem(word) for word in (*_name_words(column), *measured)}
 
 
 def _forget(message: Message, table: Table, reading: Reading):
@@ -1213,8 +1273,7 @@ def _forget(message: Message, table: Table, reading: Reading):
             continue
         after = [stem(w) for w in message.words[i + 1:i + 4] if w not in PASSED_OVER][:1]
         for column in {*reading.wanted, *reading.prefer}:
-            called = {stem(w) for measure in table.measured.get(column, ()) for w in CONCEPT_WORDS.get(measure, "").split()}
-            if after and after[0] in {stem(w) for w in _name_words(column)} | called:
+            if after and after[0] in _said_for(column, table):
                 reading.wanted.pop(column, None)
                 reading.prefer = {c: end for c, end in reading.prefer.items() if c != column}
 
@@ -1292,7 +1351,8 @@ def read(conversation: List[str], table: Table) -> Reading:
         for count in find_counts(" ".join(message.words)):
             if not message.used[count.at] and not _numeric_column(message.words[count.at + 1:count.at + 2], table):  # "5 star hotels"
                 reading.count = count.number
-                message.take(count.at)
+                first = message.words[count.at - 1:count.at] == ["first"]  # "the first 5"
+                message.take(count.at - first, 1 + first)
         if table.texts and message.used[1:2] == [True] and not message.used[0] and 0 < _small_number(message.words[0]) <= 50:
             reading.count = _small_number(message.words[0])  # "5 comedies"
             message.take(0)
@@ -1309,7 +1369,7 @@ def read(conversation: List[str], table: Table) -> Reading:
             if reading.values_of and stem(word) in {stem(w) for w in _name_words(reading.values_of)}:
                 message.take(i)
         _read_preferences(message, table, reading)
-        reading.worst = bool(words & {"worst", "bottom", "poorest"})
+        reading.worst = bool(words & {"worst", "bottom", "poorest"}) and not message.has("best to worst")
         _forget(message, table, reading)
         topics, refused = _find_topics(message, table)
         if topics:

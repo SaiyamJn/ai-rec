@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 572" width="760" height="572" role="img" aria-label="Diagram of AiREC. The dashboard talks to the auth service, the ML backend and the webhooks service. Your app sends requests to the webhooks service and receives webhooks from it. The webhooks service asks the ML backend for recommendations. Both send events to Kafka; a consumer reads them, stores them and can start a retraining. Redis caches answers. PostgreSQL has one schema per service.">
+<!-- Icons: Lucide, ISC License, https://lucide.dev/license -->
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#59636e;font-size:13px}.h{font-size:19px;font-weight:600;fill:#1f2328}.s{font-size:14px}.n{font-size:15.5px;font-weight:600;fill:#fff}.p{fill:#fff;fill-opacity:.82}.i{font-size:15px;font-weight:600;fill:#1f2328}.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:11.5px;fill:#1f2328}.c{font-size:13px;font-weight:600;fill:#fff}</style><defs><marker id="wire" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7 4 0 7.4z" fill="#8c959f"/></marker><marker id="up" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7 4 0 7.4z" fill="#0e7490"/></marker><marker id="down" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7 4 0 7.4z" fill="#e11d48"/></marker></defs>
+<rect x=".5" y=".5" width="759" height="571" rx="12" fill="none" stroke="#d1d9e0"/>
+<text x="24" y="36" class="h">Three services, one event stream</text>
+<text x="24" y="60" class="s">Solid lines are requests and events. Dotted lines are stored data.</text>
+<path d="M106 152V222" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M318 152V222" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M532 152V222" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M604 152V222" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#down)"/>
+<path d="M706 222V156" fill="none" stroke="#0e7490" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#up)"/>
+<path d="M520 246H424" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M412 278H516" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M356 300V378" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M560 300V378" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M690 300V378" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M256 408H184" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M140 380V338H200V262H216" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#wire)"/>
+<path d="M41 300V492" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="2 4" marker-end="url(#wire)"/>
+<path d="M116 436V492" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="2 4" marker-end="url(#wire)"/>
+<path d="M236 300V492" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="2 4" marker-end="url(#wire)"/>
+<path d="M620 300V492" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="2 4" marker-end="url(#wire)"/>
+<rect x="24" y="88" width="520" height="64" rx="12" fill="#be123c"/>
+<g transform="translate(40 109) scale(0.916667)" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></g>
+<text x="74" y="117" class="n">Dashboard</text>
+<text x="74" y="136" class="p">Next.js and three.js · 5173</text>
+<rect x="562.75" y="88.75" width="172.5" height="62.5" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<g transform="translate(578 109) scale(0.916667)" fill="none" stroke="#1f2328" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></g>
+<text x="612" y="117" class="i">Your app</text>
+<text x="612" y="136">or the demo shop</text>
+<rect x="24" y="226" width="156" height="74" rx="12" fill="#262626"/>
+<g transform="translate(40 252) scale(0.916667)" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="74" y="260" class="n">Auth</text>
+<text x="74" y="279" class="p">Express · 8080</text>
+<rect x="220" y="226" width="196" height="74" rx="12" fill="#0e7490"/>
+<g transform="translate(236 252) scale(0.916667)" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></g>
+<text x="270" y="260" class="n">ML backend</text>
+<text x="270" y="279" class="p">FastAPI · 8000</text>
+<rect x="520" y="226" width="216" height="74" rx="12" fill="#262626"/>
+<g transform="translate(536 252) scale(0.916667)" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></g>
+<text x="570" y="260" class="n">Webhooks</text>
+<text x="570" y="279" class="p">Express · 3001</text>
+<rect x="260.75" y="382.75" width="332.5" height="52.5" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<g transform="translate(276 398) scale(0.916667)" fill="none" stroke="#1f2328" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></g>
+<text x="310" y="406" class="i">Kafka</text>
+<text x="310" y="425">events</text>
+<rect x="642.75" y="382.75" width="92.5" height="52.5" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<g transform="translate(654 398) scale(0.916667)" fill="none" stroke="#1f2328" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g>
+<text x="685" y="406" class="i">Redis</text>
+<text x="685" y="425">cache</text>
+<rect x="58.75" y="382.75" width="120.5" height="52.5" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<g transform="translate(70 398) scale(0.916667)" fill="none" stroke="#1f2328" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></g>
+<text x="101" y="406" class="i">Consumer</text>
+<text x="101" y="425">worker</text>
+<rect x="24.75" y="496.75" width="710.5" height="52.5" rx="12" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<g transform="translate(40 512) scale(0.916667)" fill="none" stroke="#1f2328" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="74" y="520" class="i">PostgreSQL</text>
+<text x="74" y="539">one schema per service</text>
+<text x="116" y="192">sign in</text>
+<text x="328" y="192">train, try, chat</text>
+<text x="522" y="192" text-anchor="end">apps, keys</text>
+<text x="614" y="180">requests</text>
+<text x="696" y="204" text-anchor="end">webhooks</text>
+<text x="470" y="238" text-anchor="middle">recommend</text>
+<text x="464" y="296" text-anchor="middle">model ready</text>
+<text x="366" y="344">events</text>
+<text x="570" y="344">events</text>
+<text x="150" y="331">retrain</text>
+</svg>

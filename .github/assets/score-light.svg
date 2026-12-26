@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="760" height="282" role="img" aria-label="Bar chart of score weights: Like an item you name 4, Fits the person 4, Cheaper, newer, lighter… 2.5, About a topic 2.5, Good overall 1.">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#59636e;font-size:14px}.h{font-size:19px;font-weight:600;fill:#1f2328}.v{font-size:15px;font-weight:600;fill:#1f2328}.i{fill:#1f2328}.n{font-variant-numeric:tabular-nums}</style>
+<rect x=".5" y=".5" width="759" height="281" rx="12" fill="none" stroke="#d1d9e0"/>
+<text x="24" y="36" class="h">What moves a result up</text>
+<text x="24" y="60">Weight of each part of the score, among results that meet the same requirements</text>
+<text x="214" y="103" class="i" text-anchor="end">Like an item you name</text>
+<path d="M226 88h246.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-246.0z" fill="#e11d48"/>
+<text x="484" y="103" class="v">4</text>
+<text x="736" y="103" text-anchor="end">“something like Toy Story”</text>
+<text x="214" y="139" class="i" text-anchor="end">Fits the person</text>
+<path d="M226 124h246.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-246.0z" fill="#e11d48"/>
+<text x="484" y="139" class="v">4</text>
+<text x="736" y="139" text-anchor="end">“for user 42”</text>
+<text x="214" y="175" class="i" text-anchor="end">Cheaper, newer, lighter…</text>
+<path d="M226 160h152.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-152.2z" fill="#e11d48"/>
+<text x="390.25" y="175" class="v">2.5</text>
+<text x="736" y="175" text-anchor="end">“the cheapest one”</text>
+<text x="214" y="211" class="i" text-anchor="end">About a topic</text>
+<path d="M226 196h152.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-152.2z" fill="#e11d48"/>
+<text x="390.25" y="211" class="v">2.5</text>
+<text x="736" y="211" text-anchor="end">“about space”</text>
+<text x="214" y="247" class="i" text-anchor="end">Good overall</text>
+<path d="M226 232h58.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-58.5z" fill="#e11d48"/>
+<text x="296.5" y="247" class="v">1</text>
+<text x="736" y="247" text-anchor="end">ratings, reliability, cost</text>
+<path d="M225.5 82L225.5 258" stroke="#c2c8cf" stroke-width="1" fill="none"/>
+</svg>

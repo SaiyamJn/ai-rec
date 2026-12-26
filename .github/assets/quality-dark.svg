@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" width="760" height="412" role="img" aria-label="Line chart. The hidden favourite is among the first 10 suggestions for 24% of people with AiREC, 11% with the most popular films and 3% with the best rated films. Among the first 50: 44%, 26% and 13%.">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#9198a1;font-size:14px}.h{font-size:19px;font-weight:600;fill:#f0f6fc}.v{font-size:15px;font-weight:600;fill:#f0f6fc}.i{fill:#f0f6fc}.n{font-variant-numeric:tabular-nums}</style>
+<rect x=".5" y=".5" width="759" height="411" rx="12" fill="none" stroke="#3d444d"/>
+<text x="24" y="36" class="h">Finds twice as many favourites as a list of popular films</text>
+<text x="24" y="60">Share of people for whom a film they like, hidden from the model, is in the list</text>
+<path d="M58 350L560 350" stroke="#474e57" stroke-width="1" fill="none"/>
+<text x="48" y="355" class="n" text-anchor="end">0%</text>
+<path d="M58 299.2L560 299.2" stroke="#232a33" stroke-width="1" fill="none"/>
+<text x="48" y="304.2" class="n" text-anchor="end">10%</text>
+<path d="M58 248.4L560 248.4" stroke="#232a33" stroke-width="1" fill="none"/>
+<text x="48" y="253.4" class="n" text-anchor="end">20%</text>
+<path d="M58 197.6L560 197.6" stroke="#232a33" stroke-width="1" fill="none"/>
+<text x="48" y="202.6" class="n" text-anchor="end">30%</text>
+<path d="M58 146.8L560 146.8" stroke="#232a33" stroke-width="1" fill="none"/>
+<text x="48" y="151.8" class="n" text-anchor="end">40%</text>
+<path d="M58 96L560 96" stroke="#232a33" stroke-width="1" fill="none"/>
+<text x="48" y="101" class="n" text-anchor="end">50%</text>
+<text x="58" y="372" class="n" text-anchor="middle">1</text>
+<text x="150.204" y="372" class="n" text-anchor="middle">10</text>
+<text x="252.653" y="372" class="n" text-anchor="middle">20</text>
+<text x="355.102" y="372" class="n" text-anchor="middle">30</text>
+<text x="457.551" y="372" class="n" text-anchor="middle">40</text>
+<text x="560" y="372" class="n" text-anchor="middle">50</text>
+<text x="309" y="394" text-anchor="middle">Suggestions shown</text>
+<path d="M58.0 314.4L68.2 297.3L78.5 283.8L88.7 271.8L99.0 263.3L109.2 253.5L119.5 245.5L129.7 237.6L140.0 233.2L150.2 228.2L160.4 223.5L170.7 219.8L180.9 215.0L191.2 211.7L201.4 207.9L211.7 203.0L221.9 199.5L232.2 196.1L242.4 191.5L252.7 187.6L262.9 184.7L273.1 182.9L283.4 179.8L293.6 175.2L303.9 172.7L314.1 169.3L324.4 167.6L334.6 165.3L344.9 163.7L355.1 161.5L365.3 159.7L375.6 157.0L385.8 154.6L396.1 152.7L406.3 150.9L416.6 148.0L426.8 145.1L437.1 143.2L447.3 141.9L457.6 139.5L467.8 137.5L478.0 135.8L488.3 133.8L498.5 132.7L508.8 132.1L519.0 130.7L529.3 129.4L539.5 128.3L549.8 127.2L560.0 126.0L560 350L58 350z" fill="#f43f5e" opacity=".1"/>
+<path d="M150.2 350V228.2" stroke="#474e57"/>
+<path d="M58.0 344.1L68.2 343.4L78.5 342.2L88.7 340.2L99.0 338.7L109.2 338.0L119.5 337.5L129.7 337.0L140.0 335.4L150.2 334.6L160.4 333.6L170.7 332.7L180.9 331.4L191.2 329.7L201.4 326.8L211.7 324.8L221.9 323.9L232.2 322.9L242.4 321.7L252.7 320.2L262.9 317.5L273.1 315.1L283.4 314.9L293.6 313.4L303.9 312.2L314.1 310.9L324.4 308.9L334.6 306.8L344.9 305.8L355.1 304.6L365.3 302.6L375.6 301.7L385.8 301.6L396.1 299.5L406.3 298.7L416.6 297.5L426.8 296.2L437.1 295.3L447.3 293.6L457.6 292.8L467.8 291.2L478.0 288.4L488.3 287.9L498.5 287.9L508.8 287.0L519.0 285.8L529.3 285.0L539.5 284.1L549.8 283.3L560.0 282.8" fill="none" stroke="#535b65" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58.0 335.4L68.2 326.1L78.5 319.9L88.7 315.5L99.0 310.2L109.2 306.0L119.5 303.6L129.7 301.4L140.0 298.4L150.2 294.3L160.4 290.7L170.7 288.0L180.9 284.5L191.2 282.1L201.4 280.9L211.7 276.5L221.9 274.0L232.2 271.9L242.4 268.2L252.7 267.4L262.9 265.7L273.1 263.8L283.4 261.4L293.6 258.7L303.9 256.7L314.1 254.3L324.4 253.1L334.6 251.6L344.9 249.4L355.1 248.1L365.3 246.5L375.6 244.5L385.8 242.3L396.1 240.6L406.3 238.9L416.6 236.7L426.8 234.9L437.1 233.0L447.3 231.8L457.6 230.1L467.8 228.2L478.0 226.9L488.3 225.5L498.5 224.9L508.8 223.8L519.0 221.8L529.3 220.8L539.5 219.6L549.8 218.4L560.0 216.4" fill="none" stroke="#7d8590" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58.0 314.4L68.2 297.3L78.5 283.8L88.7 271.8L99.0 263.3L109.2 253.5L119.5 245.5L129.7 237.6L140.0 233.2L150.2 228.2L160.4 223.5L170.7 219.8L180.9 215.0L191.2 211.7L201.4 207.9L211.7 203.0L221.9 199.5L232.2 196.1L242.4 191.5L252.7 187.6L262.9 184.7L273.1 182.9L283.4 179.8L293.6 175.2L303.9 172.7L314.1 169.3L324.4 167.6L334.6 165.3L344.9 163.7L355.1 161.5L365.3 159.7L375.6 157.0L385.8 154.6L396.1 152.7L406.3 150.9L416.6 148.0L426.8 145.1L437.1 143.2L447.3 141.9L457.6 139.5L467.8 137.5L478.0 135.8L488.3 133.8L498.5 132.7L508.8 132.1L519.0 130.7L529.3 129.4L539.5 128.3L549.8 127.2L560.0 126.0" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.2" cy="294.3" r="5" fill="#7d8590" stroke="#0d1117" stroke-width="2"/>
+<text x="146.204" y="282.289" class="v" text-anchor="end">11%</text>
+<circle cx="150.2" cy="228.2" r="5" fill="#f43f5e" stroke="#0d1117" stroke-width="2"/>
+<text x="146.204" y="214.249" class="v" text-anchor="end">24%</text>
+<circle cx="560.0" cy="126.0" r="5" fill="#f43f5e" stroke="#0d1117" stroke-width="2"/>
+<text x="574" y="122.972" class="v">AiREC</text>
+<text x="574" y="140.972">44% within 50</text>
+<circle cx="560.0" cy="216.4" r="5" fill="#7d8590" stroke="#0d1117" stroke-width="2"/>
+<text x="574" y="213.396" class="i">Most popular films</text>
+<text x="574" y="231.396">26% within 50</text>
+<circle cx="560.0" cy="282.8" r="5" fill="#535b65" stroke="#0d1117" stroke-width="2"/>
+<text x="574" y="279.775" class="i">Best rated films</text>
+<text x="574" y="297.775">13% within 50</text>
+</svg>

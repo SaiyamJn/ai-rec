@@ -16,7 +16,7 @@ import superagent
 from columns import concept_of, label_and_unit, snake, stem
 from dynamic_recommender import MLflowRecommenderWrapper
 from understanding import Message, Reading, Table, is_language, key, read, tokens
-from words import CHANGES, COMPARED, EXAMPLE_TOPICS, MORE, NUMBER_WORDS, OPENERS, PERSON_WORDS, POINTS_BACK, RESETS, SHOWS, THINGS
+from words import CHANGES, COMPARED, EXAMPLE_TOPICS, MORE, NUMBER_WORDS, OPENERS, PERSON_WORDS, POINTS_BACK, RESETS, SAME_THING, SHOWS, THINGS
 
 NOTHING_NEW = "I found nothing new to go by in that."
 MAX_EXAMPLES = 4
@@ -81,7 +81,7 @@ def dataset_of(name: str, items: Optional[MLflowRecommenderWrapper], people: Opt
         table.person_words = PERSON_WORDS | {w for w in snake(people.model.ratings.index.name).split("_") if w not in _SAYS_NOTHING}
     columns = [items.id_column, items.title_column] if items else [people.id_column]
     nouns = _nouns(name, [c for c in columns if c])
-    table.nouns = set(nouns)
+    table.nouns = set(nouns).union(*(words for words in SAME_THING if words.intersection(nouns)))
     return Dataset(table, nouns, items, people)
 
 

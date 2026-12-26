@@ -152,6 +152,10 @@ PREFERENCES = [  # what a column measures, which end is asked for, how people sa
 MORE_OF = set("highest most greatest longest maximum biggest largest high higher more big bigger large larger long longer huge".split())
 LESS_OF = set("lowest least fewest minimum smallest shortest low lower less fewer small smaller short shorter little".split())
 BETTER = {"good", "best", "better", "great", "by"}  # the better end, where a column has one
+ORDERS = {  # after the name of a number, the end that comes first: "price low to high"
+    "low": "low to high, lowest to highest, ascending order, ascending, lowest first, smallest first, shortest first, least first",
+    "high": "high to low, highest to lowest, descending order, descending, highest first, largest first, biggest first, longest first, most first",
+}
 CONCEPT_WORDS = {
     "cost": "cost costs price prices priced rate rates charge charges fee spend budget usd dollar dollars eur euro euros gbp inr rupees rupee "
             "rs $ € £ ₹",
@@ -268,7 +272,7 @@ HAD = "seen, watched, played, visited, finished, tried, have read, already read,
 UNDO = {"any", "forget", "ignore", "remove", "drop", "clear"}  # before a column or a value that no longer matters
 ADDS = "also, too, as well, add, plus, in addition"  # next to what was asked for before, not instead of it
 # What can stand between a negation and what it is about: "I do not want any horror".
-PASSED_OVER = set("a an any anything the want like about by in from with of be is are too very much really show me see have having include "
+PASSED_OVER = set("a an any anything the want like about for by in from with of be is are too very much really show me see have having include "
                   "including contain containing need watch only fan through via near at around".split())
 REFERS_BACK = "there, same, also, too, instead, those, these, that route, this route, what about, how about, for it, and a, and the, now"
 # For conversations about one table. A message with one of these changes the request before it ...
@@ -300,6 +304,22 @@ THINGS = set(
     "choices result results entry entries row rows record records pick picks idea ideas suggestion suggestions recommendation "
     "recommendations".split()
 )
+# Different words for the same rows.
+SAME_THING = [set(words.split()) for words in (
+    "movie movies film films picture pictures",
+    "car cars vehicle vehicles automobile automobiles auto autos",
+    "bike bikes motorcycle motorcycles motorbike motorbikes",
+    "book books novel novels",
+    "app apps application applications software softwares program programs tool tools platform platforms",
+    "game games videogame videogames",
+    "song songs track tracks",
+    "phone phones mobile mobiles smartphone smartphones handset handsets",
+    "laptop laptops computer computers",
+    "recipe recipes dish dishes meal meals",
+    "course courses class classes",
+    "job jobs role roles position positions",
+    "home homes property properties",
+)]
 # Filler, but not in "a love story" or "family movies".
 SAYS_MORE_BEFORE_A_THING = {"love", "family", "friend", "friends", "wife", "husband", "parents", "team", "night", "morning", "weekend"}
 # Talk about shipping: filler for the prebuilt domains, but in other data "space" or "business" can be what something is about.
@@ -331,6 +351,7 @@ FILLER = SHIPPING_TALK | set(
     "again already hated disliked never plot named called name names title come comes coming work works working worth keep keeps look looks "
     "put run wise range popular outside anywhere everywhere "
     "directed directs starring stars star actor actors actress acted acting featuring written wrote sung singer produced published speaking "
-    "spoken released built manufactured onwards onward plus prefer preferably preferred ideally basically mostly mainly especially".split()
+    "spoken released built manufactured onwards onward plus prefer preferably preferred ideally basically mostly mainly especially "
+    "sorted sorting ordered rank ranked ranking arrange arranged".split()
 )
 
