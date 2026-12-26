@@ -280,23 +280,23 @@ export default function CustomerApp() {
   };
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_520px] min-h-screen">
-      <div className="relative lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-between">
-        <header className="relative z-10 pointer-events-none px-5 sm:px-8 pt-6 lg:pt-8">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 lg:py-10 lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-8 lg:items-start">
+      <div className="relative lg:sticky lg:top-10 lg:h-[min(calc(100vh-5rem),620px)] lg:flex lg:flex-col lg:justify-between">
+        <header className="relative z-10 pointer-events-none">
           <p className="flex items-center gap-3 mb-4 font-main text-xl font-bold text-neutral-900">
             <span className="grid place-items-center w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-700 via-neutral-950 to-cyan-700">
               <Layers className="w-5 h-5 text-white" />
             </span>
             AiREC customer demo
           </p>
-          <h1 className="font-main text-3xl sm:text-5xl font-bold tracking-tight text-balance text-neutral-900">
+          <h1 className="font-main text-3xl sm:text-4xl font-bold tracking-tight text-balance text-neutral-900">
             Add recommendations to your app
           </h1>
         </header>
         <Stage
           station={busy || learning ? "plaza" : STATIONS[current]}
           label="A 3D view of the current step. Everything in it can also be done in the panel."
-          className="h-[360px] sm:h-[460px] lg:!absolute lg:inset-0 lg:h-full"
+          className="h-[300px] sm:h-[400px] lg:!absolute lg:inset-0 lg:h-full"
           plaza={{
             shop,
             open: isConnected,
@@ -321,12 +321,12 @@ export default function CustomerApp() {
           }}
           shelf={{ items: results, active, onActive: setActive, feedback }}
         />
-        <p className="relative z-10 pointer-events-none font-sec text-sm text-slate-600 px-5 sm:px-8 pb-5 lg:pb-8 text-center lg:text-left">
+        <p className="relative z-10 pointer-events-none font-sec text-sm text-slate-600 pb-5 lg:pb-0 text-center lg:text-left">
           {HINTS[hint]}
         </p>
       </div>
 
-      <main className="px-3 sm:px-8 lg:pl-0 pb-10 lg:py-8 space-y-4 min-w-0">
+      <main className="space-y-4 min-w-0">
         <Steps
           step={current}
           open={open}

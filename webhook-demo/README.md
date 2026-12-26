@@ -51,6 +51,6 @@ Training a model also sends a "Model ready" webhook to its owner's apps. A new m
 
 ## Good to know
 
-An app that was registered before apps had owners cannot upload data. Register it again on AiREC and use the new key.
+An app that was registered before apps had owners cannot upload data until you save its webhook URL once on AiREC's Webhooks page. The key stays the same.
 
 This is a tool for your own machine: nothing asks for a login. The key is kept in `.airec-key` (not in Git), or comes from `AIREC_API_KEY`. Received webhooks stay in memory until the website restarts.

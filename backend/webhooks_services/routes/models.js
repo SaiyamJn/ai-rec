@@ -61,7 +61,7 @@ router.post("/", async (req, res) => {
   if (req.registeredApp.owner_id == null) {
     return res.status(403).json({
       error:
-        "This app was registered before apps had owners, so AiREC cannot tell whose data this is. Register it again.",
+        "This app was registered before apps had owners, so AiREC cannot tell whose data this is. On AiREC's Webhooks page, click Change URL for this app and save. Then upload again.",
     });
   }
   if (!req.is("multipart/form-data")) return res.status(415).json({ error: "Send the files as multipart/form-data." });

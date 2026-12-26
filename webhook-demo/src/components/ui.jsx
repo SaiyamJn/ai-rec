@@ -1,9 +1,9 @@
 import { Loader2 } from "lucide-react";
 
 export const Panel = ({ title, aside, className = "", children }) => (
-  <section className={`min-w-0 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 ${className}`}>
+  <section className={`min-w-0 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 ${className}`}>
     <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <h2 className="font-main text-2xl font-bold tracking-tight text-neutral-900">{title}</h2>
+      <h2 className="font-main text-xl font-bold tracking-tight text-neutral-900">{title}</h2>
       {aside}
     </div>
     {children}

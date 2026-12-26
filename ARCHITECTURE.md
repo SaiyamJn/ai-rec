@@ -61,6 +61,6 @@ Applications send feedback to `/api/events/{click|rating|skip|dwell}`. The consu
 
 ## Known limits
 
-- An API key can use its owner's projects, models trained on the sample data, and projects without an owner. Applications registered before they had an owner can still use every trained model, but cannot upload data. Sample models trained before uploads through the API existed count as their owner's until they are trained again.
+- An API key can use its owner's projects, models trained on the sample data, and projects without an owner. Applications registered before they had an owner can still use every trained model, but cannot upload data. Saving one on the Webhooks page makes it the user's own. Sample models trained before uploads through the API existed count as their owner's until they are trained again.
 - Applications registered before they had an owner are visible to every signed-in user, with their API keys.
 - Uploads and models are on local disk, so the ML backend runs as a single instance.

@@ -26,11 +26,16 @@ export async function callAirec(url, { key = apiKey(), json, form } = {}) {
       signal: AbortSignal.timeout(form ? UPLOAD_TIMEOUT_MS : TIMEOUT_MS),
     });
     const text = await res.text();
-    let body = text;
+    let body;
     try {
       body = JSON.parse(text);
     } catch {
-      // keep the text
+      // AiREC always answers in JSON. Anything else comes from a version without this address, or from another server.
+      const error =
+        res.status === 404
+          ? "This AiREC is an older version that cannot do this yet. Rebuild it with: docker compose up -d --build"
+          : `AiREC answered ${res.status} with something this website cannot read.`;
+      return { ok: false, status: res.status, body: { error }, startedAt, finishedAt: Date.now() };
     }
     return { ok: res.ok, status: res.status, body, startedAt, finishedAt: Date.now() };
   } catch (error) {
