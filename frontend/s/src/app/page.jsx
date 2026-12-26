@@ -71,7 +71,7 @@ const MODELS = {
   },
 };
 
-const TEAM = ["Rohit R Bhat", "Sai Vinyas BS", "Saiyam Jn", "Sourabh Katti"];
+const TEAM = ["Saiyam Jn", "Rohit R Bhat", "Sai Vinyas BS", "Sourabh Katti"];
 const TOUR_MS = 3800;
 
 const PRIMARY_LINK =
@@ -96,9 +96,8 @@ function Nav() {
 
   return (
     <nav
-      className={`fixed top-2 inset-x-3 sm:inset-x-6 z-50 rounded-3xl border transition-colors duration-300 ${
-        scrolled || menuOpen ? "bg-white/90 backdrop-blur-xl border-gray-200 shadow-lg" : "border-transparent"
-      }`}
+      className={`fixed top-2 inset-x-3 sm:inset-x-6 z-50 rounded-3xl border transition-colors duration-300 ${scrolled || menuOpen ? "bg-white/90 backdrop-blur-xl border-gray-200 shadow-lg" : "border-transparent"
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a
@@ -272,18 +271,16 @@ function HowItWorks() {
                 <li key={title} className="relative pl-6">
                   <span className="absolute left-0 inset-y-0 w-1 rounded-full bg-slate-200 overflow-hidden">
                     <span
-                      className={`block w-full h-full bg-gradient-to-b from-rose-600 to-cyan-700 origin-top transition-transform duration-500 ${
-                        active ? "scale-y-100" : "scale-y-0"
-                      }`}
+                      className={`block w-full h-full bg-gradient-to-b from-rose-600 to-cyan-700 origin-top transition-transform duration-500 ${active ? "scale-y-100" : "scale-y-0"
+                        }`}
                     />
                   </span>
                   <button
                     type="button"
                     aria-current={active ? "step" : undefined}
                     onClick={() => goTo(i)}
-                    className={`py-1.5 text-left font-main text-xl lg:text-2xl font-bold cursor-pointer transition-colors ${
-                      active ? "text-gray-900" : "text-gray-500 hover:text-gray-800"
-                    }`}
+                    className={`py-1.5 text-left font-main text-xl lg:text-2xl font-bold cursor-pointer transition-colors ${active ? "text-gray-900" : "text-gray-500 hover:text-gray-800"
+                      }`}
                   >
                     {title}
                   </button>
@@ -342,9 +339,8 @@ function VersionsDemo() {
             type="button"
             aria-pressed={version === champion}
             onClick={() => setChampion(version)}
-            className={`rounded-xl py-2.5 text-sm font-bold cursor-pointer transition-colors ${
-              version === champion ? "bg-neutral-900 text-white" : "bg-white text-gray-800 hover:bg-rose-100"
-            }`}
+            className={`rounded-xl py-2.5 text-sm font-bold cursor-pointer transition-colors ${version === champion ? "bg-neutral-900 text-white" : "bg-white text-gray-800 hover:bg-rose-100"
+              }`}
           >
             {version === champion ? `v${version} is live` : `Promote v${version}`}
           </button>
@@ -366,9 +362,8 @@ function ShadowDemo() {
         {Array.from({ length: 40 }, (_, i) => (
           <span
             key={i}
-            className={`aspect-square rounded-full transition-colors duration-300 ${
-              i < (share / 100) * 40 ? "bg-cyan-700" : "bg-cyan-200"
-            }`}
+            className={`aspect-square rounded-full transition-colors duration-300 ${i < (share / 100) * 40 ? "bg-cyan-700" : "bg-cyan-200"
+              }`}
           />
         ))}
       </div>
@@ -428,9 +423,8 @@ function Api() {
                 type="button"
                 aria-pressed={id === model}
                 onClick={() => setModel(id)}
-                className={`relative font-sec px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer ${
-                  id === model ? "text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                }`}
+                className={`relative font-sec px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer ${id === model ? "text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  }`}
               >
                 {id === model && <motion.span layoutId="model" className="absolute inset-0 rounded-xl bg-rose-800" />}
                 <span className="relative">{label}</span>
