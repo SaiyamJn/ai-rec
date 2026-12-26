@@ -25,6 +25,7 @@ services:
       AUTH_BASE_URL: ${AUTH_BASE_URL:?set it in .env}
       FRONTEND_URL: ${FRONTEND_URL:?set it in .env}
       CORS_ORIGINS: ${CORS_ORIGINS:?set it in .env}
+      TRUST_PROXY: 1
     networks: [default, edge]
 
   back2:
@@ -46,6 +47,8 @@ services:
       BACK2_INTERNAL_KEY: ${BACK2_INTERNAL_KEY:?set it in .env}
       # Webhook URLs must not reach the server itself
       WEBHOOK_LOCALHOST: ""
+      WEBHOOK_PUBLIC_ONLY: "true"
+      TRUST_PROXY: 1
     extra_hosts: !reset []
     networks: [default, edge]
 

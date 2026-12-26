@@ -15,6 +15,9 @@ if (!process.env.JWT_SECRET) {
 await connectDB();
 
 const app = express();
+// Behind a reverse proxy every request comes from its address. TRUST_PROXY=1 reads the visitor's own from
+// X-Forwarded-For, so that rate limits count each visitor. Leave it unset without a proxy: anyone can send that header.
+app.set("trust proxy", Number(process.env.TRUST_PROXY) || false);
 const PORT = process.env.PORT || 8080;
 
 // Explicit origins so browser gets a concrete Access-Control-Allow-Origin (avoids CORS errors)
