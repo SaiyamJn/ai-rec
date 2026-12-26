@@ -71,7 +71,7 @@ const MODELS = {
   },
 };
 
-const TEAM = ["Saiyam Jn", "Rohit R Bhat", "Sai Vinyas BS", "Sourabh Katti"];
+const TEAM = ["Saiyam Jain", "Rohit R Bhat", "Sai Vinyas BS", "Sourabh Katti"];
 const TOUR_MS = 3800;
 
 const PRIMARY_LINK =
