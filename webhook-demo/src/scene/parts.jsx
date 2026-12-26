@@ -13,7 +13,7 @@ const LABEL =
 const LABEL_LOOK = {
   plain: "bg-white/90 text-slate-800",
   strong: "z-10 bg-neutral-900 text-white",
-  quiet: "bg-cyan-900/90 text-cyan-100",
+  quiet: "bg-slate-200/90 text-slate-600",
 };
 
 /** Boxes taken by labels in the current frame, per canvas, so that later labels can move out of the way. */

@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from functools import lru_cache
 from threading import RLock
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
 from dotenv import load_dotenv
 
@@ -36,8 +36,8 @@ import experiment_service as exp_svc
 import models
 import schemas
 import superagent
-from columns import concept_of, is_blank, label_and_unit, snake
-from dynamic_recommender import MLflowRecommenderWrapper, fit_model, join_ratings, name_columns
+from columns import concept_of, is_blank, label_and_unit, snake, tidy
+from dynamic_recommender import MLflowRecommenderWrapper, fit_model, join_ratings, name_columns, target_column
 from feature_store import FeatureStore
 from kafka.producer import emit_event, emit_event_bg, get_kafka_status, get_recent_events, shutdown_producer
 from ParameterDriven import RATING_COUNT, ParameterDrivenRecommender
@@ -90,14 +90,17 @@ def _path_to_file_uri(path: str) -> str:
     return "file://" + path
 
 
-async def notify_webhooks(event_type: str, payload: dict):
-    """Has the webhooks service send an event to every registered app. A failure is only logged."""
+async def notify_webhooks(event_type: str, payload: dict, owner_id: Optional[int]):
+    """
+    Has the webhooks service send an event to this user's apps, or to every registered app when there is no
+    owner. A failure is only logged.
+    """
     base = (os.getenv("WEBHOOK_SERVICE_URL") or "http://localhost:3001").rstrip("/")
     try:
         async with httpx.AsyncClient(timeout=10) as client:
             res = await client.post(
                 f"{base}/api/notify",
-                json={"event": event_type, "data": payload},
+                json={"event": event_type, "data": payload, "owner_id": owner_id},
                 headers={"X-Internal-Key": os.getenv("BACK2_INTERNAL_KEY", "")},
             )
             res.raise_for_status()
@@ -141,6 +144,7 @@ AGENT_PRESETS: Dict[str, Dict[str, str]] = {
         "description": "SKUs by product, brand, lead time, stock levels, demand and price.",
     },
 }
+_BUNDLED = "bundled/"  # starts the stored file name of the sample data: models trained on it are for everyone
 
 
 def _upload_search_dirs() -> List[str]:
@@ -268,10 +272,12 @@ BACK2_INTERNAL_KEY = os.getenv("BACK2_INTERNAL_KEY", "")
 def get_current_user_id(
     authorization: Optional[str] = Header(None, alias="Authorization"),
     x_internal_key: Optional[str] = Header(None, alias="X-Internal-Key"),
+    x_owner_id: Optional[int] = Header(None, alias="X-Owner-Id"),
 ) -> int:
-    # Server-to-server: webhook service calls with X-Internal-Key to get recommendations without user JWT
+    # Server-to-server: webhook service calls with X-Internal-Key to get recommendations without user JWT,
+    # and adds X-Owner-Id to act for the user who registered the app.
     if BACK2_INTERNAL_KEY and x_internal_key and x_internal_key.strip() == BACK2_INTERNAL_KEY:
-        return -1
+        return -1 if x_owner_id is None else x_owner_id
     secret = os.getenv("JWT_SECRET")
     if not secret:
         raise HTTPException(
@@ -665,12 +671,19 @@ REQUIRED_COLUMNS = {
     "collaborative": {"interaction": ["user_id", "item_id", "rating"]},
     "hybrid": {"content": ["item_id"], "interaction": ["item_id", "rating"]},
 }
+MAX_RATINGS_TABLE = 50_000_000  # people times items a collaborative model can hold in memory
 MODEL_CODE = ("dynamic_recommender.py", "columns.py", "Content.py", "Collaborative.py", "ParameterDriven.py")
 
 
 def _read_csv(path: str, text_columns: List[str]) -> pd.DataFrame:
-    """A CSV whose ids and names stay text: "001" is not 1."""
-    options = {"dtype": {column: str for column in text_columns}, "low_memory": False}
+    """
+    A CSV whose ids and names stay text: "001" is not 1. The header row tells whether commas, semicolons, tabs or
+    bars separate the columns. Lines that do not fit the header are skipped, and named in the log.
+    """
+    with open(path, encoding="utf-8-sig", errors="replace") as file:
+        header = file.readline()
+    separator = max(",;\t|", key=header.count)
+    options = {"dtype": {column: str for column in text_columns}, "low_memory": False, "sep": separator, "on_bad_lines": "warn"}
     try:
         return pd.read_csv(path, **options)
     except UnicodeDecodeError:
@@ -693,9 +706,12 @@ def _read_upload(db: Session, db_project: models.RecommenderProject, file_type: 
     mapped = [(m.app_schema_key, m.user_csv_column) for m in file.schema_mappings if (m.user_csv_column or "").strip()]
     schema = {key: column for key, column in mapped if key != "feature_col"}
     table = _read_csv(path, name_columns({file_type: schema}))
+    renamed = tidy(table, keep=schema.values())
+    table = table.rename(columns=renamed)
     schema = {key: column for key, column in schema.items() if column in table.columns}
-    schema["feature_cols"] = [column for key, column in mapped if key == "feature_col" and column in table.columns]
-    missing = [key for key in REQUIRED_COLUMNS[db_project.model_type][file_type] if key not in schema]
+    chosen = [renamed.get(column, column) for key, column in mapped if key == "feature_col"]
+    schema["feature_cols"] = [column for column in chosen if column in table.columns]
+    missing = [key for key in REQUIRED_COLUMNS[db_project.model_type].get(file_type, ["item_id"]) if key not in schema]
     if missing:
         wanted = dict(mapped)
         names = ", ".join(f"{wanted[key]!r} ({key})" if key in wanted else key for key in missing)
@@ -719,6 +735,16 @@ def _training_table(db: Session, db_project: models.RecommenderProject) -> Tuple
         raise ValueError(f"The ratings file has no numbers in the column {schema['rating']!r}.")
     schema["rating_range"] = [float(ratings[schema["rating"]].min()), float(ratings[schema["rating"]].max())]
     if "content" not in tables:
+        people, items = ratings[schema["user_id"]].nunique(), ratings[schema["item_id"]].nunique()
+        if people * items > MAX_RATINGS_TABLE:
+            raise ValueError(
+                f"The ratings file is too large: {people:,} people times {items:,} items. "
+                f"The most is {MAX_RATINGS_TABLE:,}. Leave out people or items with few ratings."
+            )
+        if any(file.file_type == "content" for file in db_project.uploaded_files):
+            items, columns = _read_upload(db, db_project, "content")
+            named = items.dropna(subset=[columns["item_id"], target_column(columns)])
+            schema["item_names"] = dict(zip(named[columns["item_id"]], named[target_column(columns)]))
         return ratings, schemas_by_file
     joined = join_ratings(tables["content"], schemas_by_file["content"], ratings, schema)
     if not joined[RATING_COUNT].any():
@@ -776,6 +802,10 @@ def _fill_feature_store(db: Session, project_id: int, model_type: str, model: An
     FeatureStore.bulk_upsert_item_features(db, project_id, rows)
 
 
+# Why the last training of a project failed, until the server restarts.
+_training_errors: Dict[int, str] = {}
+
+
 async def process_project(project_id: int):
     """
     Background task: train the project's model, then announce it on Kafka and to webhooks.
@@ -797,7 +827,7 @@ async def process_project(project_id: int):
         "project_name": summary["project_name"],
         "model_type": summary["model_type"],
         "timestamp": datetime.now(timezone.utc).isoformat(),
-    })
+    }, None if summary["for_everyone"] else summary["owner_id"])
 
 
 def _train_project(project_id: int) -> Optional[Dict[str, Any]]:
@@ -873,6 +903,8 @@ def _train_project(project_id: int) -> Optional[Dict[str, Any]]:
 
         return {
             "owner_id": db_project.owner_id,
+            "for_everyone": not db_project.owner_id
+            or any((f.original_filename or "").startswith(_BUNDLED) for f in db_project.uploaded_files),
             "project_name": db_project.project_name,
             "model_type": db_project.model_type,
             "mlflow_model_name": db_project.mlflow_model_name,
@@ -885,6 +917,7 @@ def _train_project(project_id: int) -> Optional[Dict[str, Any]]:
         if db_project:
             db_project.status = models.ProjectStatus.ERROR
             db.commit()
+        _training_errors[project_id] = str(e) if isinstance(e, ValueError) else "Something went wrong on our side."
         return None
     finally:
         db.close()
@@ -901,8 +934,14 @@ async def create_project(
     content_schema_json: str = Form(None),
     interaction_file: UploadFile = File(None),
     interaction_schema_json: str = Form(None),
+    model_type: Optional[Literal["collaborative"]] = Form(None),
     db: Session = Depends(database.get_db)
 ):
+    """
+    Trains a model on the uploaded files. They decide its type: both files make a hybrid model, ratings alone a
+    collaborative one, items with a `target_column` a parameter_driven one and other items a content one.
+    With `model_type` "collaborative", an items file only gives the recommended items their names.
+    """
     if not content_file and not interaction_file:
         raise HTTPException(status_code=400, detail="At least one file (content or interaction) must be provided.")
     if content_file and not content_schema_json:
@@ -923,10 +962,12 @@ async def create_project(
         if label == "content":
             content_schema = parsed
 
-    if content_file and interaction_file:
-        model_type = models.ModelType.HYBRID
-    elif interaction_file:
+    if model_type and not interaction_file:
+        raise HTTPException(status_code=400, detail="A collaborative model needs a ratings file.")
+    if interaction_file and (model_type or not content_file):
         model_type = models.ModelType.COLLABORATIVE
+    elif interaction_file:
+        model_type = models.ModelType.HYBRID
     elif content_schema.get("target_column"):
         model_type = models.ModelType.PARAMETER_DRIVEN  # feature_cols optional (default: all other columns)
     else:
@@ -981,21 +1022,35 @@ def get_projects(
 
 
 @app.get("/internal/models")
-def list_ready_models(
+def list_models_for_apps(
+    owner_id: Optional[int] = None,
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
-    """Every model that can serve recommendations. For the webhooks service only, never for users."""
+    """
+    The models an app may use, newest first. For the webhooks service only, never for users.
+    With the `owner_id` of the app: this user's own models with their training status, models trained on
+    the sample data and models without an owner. Without it (apps registered before they had owners): every trained model.
+    """
     if current_user_id != -1:
         raise HTTPException(status_code=403, detail="Only the internal key can list all models.")
     project = models.RecommenderProject
-    rows = (
-        db.query(project.id, project.project_name, project.model_type)
-        .filter(project.status == models.ProjectStatus.READY, project.mlflow_model_name.isnot(None))
-        .order_by(desc(project.id))
-        .all()
-    )
-    return [{"id": r.id, "name": r.project_name, "model_type": r.model_type} for r in rows if _has_model(r.id)]
+    file = models.UploadedFile
+    samples = {f.project_id for f in db.query(file.project_id).filter(file.original_filename.startswith(_BUNDLED))}
+    found = []
+    for row in db.query(project).order_by(desc(project.id)):
+        own = owner_id is not None and row.owner_id == owner_id
+        if owner_id is not None and not own and row.owner_id and row.id not in samples:
+            continue
+        model = {"id": row.id, "name": row.project_name, "model_type": row.model_type}
+        if row.status == models.ProjectStatus.READY:
+            if row.mlflow_model_name and _has_model(row.id):
+                found.append({**model, "status": "ready"})
+        elif own and row.status == models.ProjectStatus.ERROR:
+            found.append({**model, "status": "failed", "error": _training_errors.get(row.id, "Training failed.")})
+        elif own:
+            found.append({**model, "status": "training"})
+    return found
 
 
 @app.get("/kafka/status")
@@ -1375,9 +1430,18 @@ def _cache_key(namespace: str, payload: Dict[str, Any]) -> str:
     return f"{namespace}:{json.dumps(safe_payload, sort_keys=True, default=str)}"
 
 
+def _matching(values: List[str], search: str) -> List[str]:
+    """The values that contain the text, those that start with it first. At most MAX_OPTIONS."""
+    text = search.strip().lower()
+    if text:
+        values = sorted((v for v in values if text in v.lower()), key=lambda v: not v.lower().startswith(text))
+    return values[:MAX_OPTIONS]
+
+
 @app.get("/project/{project_id}/target-values", response_model=schemas.TargetValuesResponse)
 def get_project_target_values(
     project_id: int,
+    search: str = "",
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
@@ -1385,12 +1449,13 @@ def get_project_target_values(
     _, model = _ready_model(project_id, current_user_id, db)
     if model.model_type == "collaborative":
         raise HTTPException(status_code=400, detail="This project recommends to users, not from items.")
-    return schemas.TargetValuesResponse(target_column=model.title_column, target_values=model.titles()[:MAX_OPTIONS])
+    return schemas.TargetValuesResponse(target_column=model.title_column, target_values=_matching(model.titles(), search))
 
 
 @app.get("/project/{project_id}/users", response_model=List[schemas.ProjectUserResponse])
 def get_project_users(
     project_id: int,
+    search: str = "",
     current_user_id: int = Depends(get_current_user_id),
     db: Session = Depends(database.get_db),
 ):
@@ -1398,12 +1463,12 @@ def get_project_users(
     _, model = _ready_model(project_id, current_user_id, db)
     if model.model_type != "collaborative":
         raise HTTPException(status_code=400, detail="Only collaborative projects recommend to users.")
-    return [{"id": str(user)} for user in model.model.user_ids[:MAX_OPTIONS]]
+    return [{"id": user} for user in _matching([str(user) for user in model.model.user_ids], search)]
 
 
 def _describe_column(model: ParameterDrivenRecommender, column: str) -> schemas.ContextOptionColumn:
     """A column a request can filter by, and what it can be set to."""
-    label, unit = label_and_unit(column)
+    label, unit = model.labels.get(column) or label_and_unit(column)
     kind, concept = model.kinds[column], concept_of(column)
     described = {"name": column, "label": label, "unit": unit, "column_type": COLUMN_TYPES[kind]}
     if kind == "number":
@@ -1784,7 +1849,7 @@ def _bundled_csv(filename: str) -> UploadFile:
     if not os.path.isfile(path):
         raise HTTPException(status_code=404, detail=f"Dataset file missing on server: {filename}")
     with open(path, "rb") as f:
-        return UploadFile(filename=filename, file=io.BytesIO(f.read()))
+        return UploadFile(filename=_BUNDLED + filename, file=io.BytesIO(f.read()))
 
 
 async def _train_domain(

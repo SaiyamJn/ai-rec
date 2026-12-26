@@ -14,7 +14,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${bricolage.variable} ${spaceGrotesk.variable} ${redHat.variable}`}>
-      <body>{children}</body>
+      <body className="min-h-screen bg-gradient-to-br from-rose-50/60 via-white to-cyan-50/60 text-neutral-900">
+        {children}
+      </body>
     </html>
   );
 }

@@ -17,7 +17,11 @@ export default function Stage({ station, label, plaza, gallery, picker, shelf, c
       <group position={[0, -0.5, 0]}>
         <mesh position={[0, -0.2, 0]}>
           <cylinderGeometry args={[RADIUS, RADIUS + 0.1, 0.4, 128]} />
-          <meshStandardMaterial color={C.cyan700} roughness={0.8} />
+          <meshStandardMaterial color={C.white} roughness={0.8} />
+        </mesh>
+        <mesh position={[0, -0.41, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[60, 60]} />
+          <shadowMaterial opacity={0.14} />
         </mesh>
         <Station active={station === "plaza"}>
           <Plaza {...plaza} />

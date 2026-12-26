@@ -25,7 +25,7 @@ const WEBHOOK_START = [2.1, 0.7, 0.5];
 const webhookPath = (to) => curve(WEBHOOK_START, [1.4, 3.2, 2], to);
 
 const SHOP_LIGHT = { ok: C.cyan500, error: C.rose500, slow: C.amber500 };
-const FLIGHT_COLOR = { request: C.cream, response: C.cyan300, failed: C.ink, event: C.rose300 };
+const FLIGHT_COLOR = { request: C.rose500, response: C.cyan500, failed: C.ink, event: C.amber500 };
 const PARCEL_COLOR = { recommendations: C.rose500, model_ready: C.cyan500, test: C.amber500, other: C.amber500 };
 
 /** The customer's app. It springs open once it is registered. */
@@ -197,8 +197,8 @@ export default function Plaza({ shop, open, mode, busy, flights, onLanded, deliv
   const webhookLine = useMemo(() => webhookPath([TRAY[0], 0.2, TRAY[2]]).getPoints(48), []);
   return (
     <Rig sway={0.12}>
-      <Wire points={apiLine} color={C.cyan300} open={open} />
-      <Wire points={webhookLine} color={C.rose300} open={open} />
+      <Wire points={apiLine} color={C.cyan500} open={open} />
+      <Wire points={webhookLine} color={C.rose500} open={open} />
       {open && <Label position={API_PATH.getPoint(0.5)} text="API" />}
       {open && <Label position={webhookPath(TRAY).getPoint(0.45)} text="Webhook" />}
       <Shop {...shop} open={open} mode={mode} onPick={onShop} />

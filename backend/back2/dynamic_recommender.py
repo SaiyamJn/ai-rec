@@ -12,7 +12,7 @@ import mlflow.pyfunc
 import pandas as pd
 
 from Collaborative import CollaborativeFilteringRecommender
-from columns import is_blank, label_and_unit, options
+from columns import is_blank, label_and_unit, options, rating_labels
 from Content import ContentBasedRecommender
 from ParameterDriven import MEAN_RATING, RATING_COUNT, ParameterDrivenRecommender
 
@@ -63,6 +63,7 @@ def fit_model(model_type: str, table: pd.DataFrame, schemas: Dict[str, dict]):
         })
     else:
         raise ValueError(f"Unknown model type: {model_type!r}")
+    model.labels = rating_labels(ratings_schema.get("rating"))
     return model
 
 
@@ -79,6 +80,7 @@ class MLflowRecommenderWrapper(mlflow.pyfunc.PythonModel):
         if path.endswith(".pkl"):  # an earlier collaborative model: ratings as a users x items table
             self.model = CollaborativeFilteringRecommender()
             self.model.fit_ratings(pd.read_pickle(path))
+            self.model.labels = rating_labels(None)
         else:
             table = pd.read_csv(path, dtype={c: str for c in name_columns(schemas)}, low_memory=False)
             self.model = fit_model(self.model_type, table, schemas)
@@ -88,7 +90,7 @@ class MLflowRecommenderWrapper(mlflow.pyfunc.PythonModel):
         columns = [schema.get("item_id"), schema.get("item_title")]
         if self.model_type in ("parameter_driven", "hybrid"):
             columns = [self.model.target_col, schema.get("item_id")]
-        self.names = {}
+        self.names = schemas.get("interaction", {}).get("item_names", {})
         if self.model_type != "collaborative" and all(columns):
             pairs = self.model.df.dropna(subset=columns).astype({c: str for c in columns})
             self.names = dict(zip(pairs[columns[0]].str.strip()[::-1], pairs[columns[1]].str.strip()[::-1]))  # first row wins
@@ -134,7 +136,7 @@ class MLflowRecommenderWrapper(mlflow.pyfunc.PythonModel):
             found = self.model.recommend(wanted, n, like=like, prefer=prefer, worst=worst)
             found = [{"item_id": self.names.get(r["value"], r["value"]), "title": r["value"], **r} for r in found]
         for fact in (fact for r in found for fact in r["facts"]):
-            fact["label"], fact["unit"] = label_and_unit(fact["name"])
+            fact["label"], fact["unit"] = self.model.labels.get(fact["name"]) or label_and_unit(fact["name"])
         return found
 
     def predict(self, context, model_input):

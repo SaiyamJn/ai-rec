@@ -5,13 +5,13 @@ import { db } from "../db/index.js";
 import { apps } from "../db/schema.js";
 import { emitEvent } from "../kafka/producer.js";
 import { cacheGetOrSet } from "../utils/cache.js";
-import { mlGet, sendMlError } from "../utils/mlBackend.js";
+import { mlGet, modelsFor, sendMlError } from "../utils/mlBackend.js";
 import { deliver } from "../utils/webhook.js";
 
 const router = express.Router();
 
 const MAX_RESULTS = 50;
-const RESERVED = ["item_title", "user_id", "n"]; // sent to the ML backend next to the filters
+export const RESERVED = ["item_title", "user_id", "n"]; // sent to the ML backend next to the filters
 
 const id = z.union([z.string(), z.number()]).nullish();
 const value = z.union([z.string(), z.number()]);
@@ -50,6 +50,8 @@ router.post("/", async (req, res) => {
 
   let data;
   try {
+    const usable = (await modelsFor(app)).some((m) => m.id === project_id && m.status === "ready");
+    if (!usable) return res.status(404).json({ error: "Model not found or not ready" });
     data = await cacheGetOrSet(query, () => fetchRecommendations(query));
   } catch (err) {
     return sendMlError(res, err, "Failed to get recommendations");

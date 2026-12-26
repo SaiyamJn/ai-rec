@@ -64,10 +64,12 @@ function limiter(max) {
 // server, so all of its end users share one IP and need a much higher limit.
 const dashboardLimit = parseInt(process.env.RATE_LIMIT_DASHBOARD || "120", 10);
 const trafficLimit = parseInt(process.env.RATE_LIMIT_TRAFFIC || "1000", 10);
+const uploadLimit = parseInt(process.env.RATE_LIMIT_UPLOADS || "20", 10); // each one trains a model
 
 app.use("/api/webhooks", limiter(dashboardLimit), webhookRoutes);
 app.use("/api/apps", limiter(dashboardLimit), requireUser, appRoutes);
 app.use("/api/notify", requireInternalKey, notifyRoutes);
+app.post("/api/models", limiter(uploadLimit));
 app.use("/api/models", limiter(trafficLimit), requireApiKey, modelRoutes);
 app.use("/api/recommend", limiter(trafficLimit), requireApiKey, recommendRoutes);
 app.use("/api/events", limiter(trafficLimit), requireApiKey, eventRoutes);

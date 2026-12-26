@@ -1,7 +1,8 @@
-/** Calls AiREC through this website's own server. Resolves to { ok, status, body, startedAt, finishedAt }. */
-export async function airec(path, json) {
+/** Calls AiREC through this website's own server, with JSON or a form with files. Resolves to { ok, status, body, startedAt, finishedAt }. */
+export async function airec(path, data) {
   try {
-    const res = await fetch(`/api/airec/${path}`, json && { method: "POST", body: JSON.stringify(json) });
+    const body = data instanceof FormData ? data : JSON.stringify(data);
+    const res = await fetch(`/api/airec/${path}`, data && { method: "POST", body });
     return await res.json();
   } catch {
     const now = Date.now();

@@ -17,11 +17,11 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix, issparse
 from sklearn.compose import ColumnTransformer
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from columns import column_kind, concept_of, is_blank, is_comparable, options, split_values, to_numbers
+from columns import column_kind, concept_of, is_blank, is_comparable, is_prose, options, split_values, to_numbers
 
 # Columns the hybrid model adds to the table.
 MEAN_RATING = "mean_rating"
@@ -34,6 +34,7 @@ RATINGS_TO_TRUST = 3
 # Weight of each part of the score that is not a hard requirement.
 SIMILARITY_WEIGHT, PREFERENCE_WEIGHT, QUALITY_WEIGHT = 4.0, 2.5, 1.0
 
+MAX_WORDS = 10_000  # bounds the vocabulary of descriptions
 NEARBY = 0.25  # numbers this close, in standard deviations, count as "what was asked for"
 ROWS_PER_TARGET = 3  # a target value that covers many rows is judged by its best ones
 MAX_FACTS = 6
@@ -68,6 +69,7 @@ class ParameterDrivenRecommender:
         self.target_col: Optional[str] = None
         self.kinds: Dict[str, str] = {}  # feature column -> "number", "choice" or "list"
         self.comparable: List[str] = []  # the features worth asking for or comparing rows by
+        self.prose: List[str] = []  # descriptions: they tell how alike two rows are, but nobody asks for one
         self.rating_range: Optional[List[float]] = None  # lowest and highest rating a user gave
         self.feature_matrix_ = None  # encoded rows, for the vector index
         self._cache: Dict[Any, Any] = {}
@@ -100,7 +102,9 @@ class ParameterDrivenRecommender:
             raise ValueError("At least one column besides the target is needed.")
 
         self.kinds = {c: column_kind(self.df[c]) for c in features}
-        self.comparable = [c for c in features if is_comparable(self.df[c], self.kinds[c])] or features
+        self.prose = [c for c in features if self.kinds[c] == "choice" and is_prose(self.df[c])]
+        others = [c for c in features if c not in self.prose]
+        self.comparable = [c for c in others if is_comparable(self.df[c], self.kinds[c])] or others
         self.feature_matrix_ = self._encode(self.comparable)
         if self.rating_range:
             self._learn_ratings()
@@ -120,7 +124,7 @@ class ParameterDrivenRecommender:
             ("number", StandardScaler(), of_kind["number"]),
             ("choice", OneHotEncoder(min_frequency=2, handle_unknown="ignore"), of_kind["choice"]),
             *((f"list {c}", CountVectorizer(analyzer=split_values), c) for c in of_kind["list"]),
-        ]).fit_transform(table)
+        ]).fit_transform(table) if features else self._words(self.prose[0])
         return csr_matrix(encoded, dtype=np.float64) if issparse(encoded) else np.nan_to_num(encoded)
 
     def _learn_ratings(self):
@@ -203,6 +207,7 @@ class ParameterDrivenRecommender:
                 raise ValueError(f"There is no “{like}” to compare with.")
             seed = self.df.iloc[int(np.flatnonzero(same)[0])]
             likeness = {c: self._fit(c, seed[c]) for c in self.comparable if not is_blank(seed[c])}
+            likeness |= {c: self._fit_words(c, int(np.flatnonzero(same)[0])) for c in self.prose if not is_blank(seed[c])}
             usable = ~same
 
         fits, meets_all, met = self._meet(wanted)
@@ -308,6 +313,16 @@ class ParameterDrivenRecommender:
         needed = max(1, min(len(asked), max(map(len, cells))))  # one value per cell: any of them will do
         fit = np.array([len(asked & held) / needed for held in cells])[codes]
         return fit, fit >= 1
+
+    def _words(self, column: str):
+        """A column of descriptions as TF-IDF vectors of length 1."""
+        words = TfidfVectorizer(stop_words="english", max_features=MAX_WORDS, sublinear_tf=True)
+        return self._remember(("words", column), lambda: words.fit_transform(self.df[column].fillna("").astype(str)))
+
+    def _fit_words(self, column: str, row: int) -> Fit:
+        """How much the descriptions have in common with the one in this row. They never count as the same."""
+        words = self._words(column)
+        return (words @ words[row].T).toarray().ravel(), np.zeros(len(self.df), dtype=bool)
 
     def _fit_number(self, column: str, goals: List[Any]) -> Fit:
         numbers = self._numbers(column)

@@ -22,9 +22,19 @@ export const KINDS = [
     id: "parameter_driven",
     title: "Match my needs",
     text: "Set the values you want and get the closest matches.",
-    data: "one file with a column to recommend",
+    data: "an items file",
   },
 ];
+
+/** "logistics_carriers_20261225_183504" -> "Logistics carriers". */
+export const readable = (name) => {
+  const words = name
+    .replace(/_\d{8}_\d{6}$/, "")
+    .replace(/^([a-z]+)_\1_/, "$1_") // "logistics_logistics_carriers"
+    .replaceAll("_", " ")
+    .trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
 
 export const kindOf = (id) => KINDS.find((kind) => kind.id === id);
 

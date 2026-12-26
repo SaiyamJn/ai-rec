@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Copy, Eye, Loader2, MousePointerClick, SkipForward, Star } from "lucide-react";
 import { itemName, matchPercent } from "@/lib/delivery";
+import { plainNumber } from "@/lib/filters";
 import { Button, Panel, Problem } from "./ui";
 
 const ACTIONS = [
@@ -62,9 +63,9 @@ function Facts({ facts }) {
       {facts.map(({ name, label, value, unit, ok, count }) => (
         <li key={name} className={ok === undefined ? "" : ok ? "font-bold text-cyan-800" : "font-bold text-rose-700"}>
           {ok !== undefined && (ok ? "✓ " : "✗ ")}
-          {label}: {typeof value === "number" ? value.toLocaleString() : value}
+          {label}: {typeof value === "number" ? plainNumber(value) : value}
           {unit && (unit === "%" ? "%" : ` ${unit}`)}
-          {count !== undefined && ` (${count} rating${count === 1 ? "" : "s"})`}
+          {count !== undefined && ` (${count} ${count === 1 ? "person" : "people"})`}
         </li>
       ))}
     </ul>
@@ -178,7 +179,7 @@ export default function ResultsStep({
                       {item.score != null && (
                         <span className="block h-1.5 rounded-full bg-slate-200 overflow-hidden">
                           <span
-                            className="block h-full rounded-full bg-rose-600"
+                            className="block h-full rounded-full bg-gradient-to-r from-rose-600 to-cyan-600"
                             style={{ width: `${item.score * 100}%` }}
                           />
                         </span>

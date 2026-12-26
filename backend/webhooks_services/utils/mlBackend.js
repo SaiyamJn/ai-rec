@@ -2,15 +2,35 @@ import axios from "axios";
 
 const FASTAPI_URL = (process.env.FASTAPI_URL || "http://localhost:8000").replace(/\/$/, "");
 const TIMEOUT_MS = 30000;
+const UPLOAD_TIMEOUT_MS = 120000;
+const internalKey = () => (process.env.BACK2_INTERNAL_KEY ? { "X-Internal-Key": process.env.BACK2_INTERNAL_KEY } : {});
 
 /** Calls the ML backend as this service. */
 export async function mlGet(path, params) {
-  const headers = process.env.BACK2_INTERNAL_KEY ? { "X-Internal-Key": process.env.BACK2_INTERNAL_KEY } : {};
-  const res = await axios.get(`${FASTAPI_URL}${path}`, { params, headers, timeout: TIMEOUT_MS });
+  const res = await axios.get(`${FASTAPI_URL}${path}`, { params, headers: internalKey(), timeout: TIMEOUT_MS });
   return res.data;
 }
 
-/** Turns a failed `mlGet` into a response for the customer. */
+/** Passes a request with files on to the ML backend, for the user who registered the app. */
+export async function mlUpload(path, req) {
+  const res = await axios.post(`${FASTAPI_URL}${path}`, req, {
+    headers: {
+      ...internalKey(),
+      "X-Owner-Id": req.registeredApp.owner_id,
+      "Content-Type": req.get("content-type"),
+      "Content-Length": req.get("content-length"),
+    },
+    maxBodyLength: Infinity, // the route has checked the length
+    maxRedirects: 0, // otherwise axios keeps the whole body in memory
+    timeout: UPLOAD_TIMEOUT_MS,
+  });
+  return res.data;
+}
+
+/** The models an app may use: its owner's, the prebuilt ones, and for apps without an owner all trained ones. */
+export const modelsFor = ({ owner_id }) => mlGet("/internal/models", owner_id == null ? {} : { owner_id });
+
+/** Turns a failed call into a response for the customer. */
 export function sendMlError(res, err, message) {
   const status = err.response?.status;
   const details = err.response?.data?.detail || err.message;

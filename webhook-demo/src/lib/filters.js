@@ -18,11 +18,14 @@ export function roundFor({ min, max }, value) {
   return Number(value.toFixed(range > 50 ? 0 : range > 5 ? 1 : 3));
 }
 
+/** "12,000", but "1999": four digits are often a year. */
+export const plainNumber = (value) => value.toLocaleString(undefined, { useGrouping: "min2" });
+
 /** What a value asks for, in words: "At most 4 days". */
 export function inWords({ type, unit, better }, value) {
   if (value === undefined) return "Any";
   if (type !== "number") return [value].flat().join(" and ");
-  return `${BOUNDS[better] || "About"} ${value.toLocaleString()}${unit === "%" ? "" : " "}${unit}`.trim();
+  return `${BOUNDS[better] || "About"} ${plainNumber(value)}${unit === "%" ? "" : " "}${unit}`.trim();
 }
 
 /** The value to send to AiREC. Where lower or higher is better, a number is a limit; elsewhere it is a goal. */

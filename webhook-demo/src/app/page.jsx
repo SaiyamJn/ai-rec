@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useReducedMotion } from "framer-motion";
+import { Layers } from "lucide-react";
 import AskStep from "@/components/AskStep";
 import ConnectStep from "@/components/ConnectStep";
 import Inbox from "@/components/Inbox";
@@ -12,10 +13,11 @@ import Steps from "@/components/Steps";
 import { airec, errorText } from "@/lib/airec";
 import { eventOf, itemName, matchingCall } from "@/lib/delivery";
 import { toRequest } from "@/lib/filters";
-import { kindOf, SHOP_COLORS } from "@/lib/kinds";
+import { kindOf, readable, SHOP_COLORS } from "@/lib/kinds";
 import useConnection from "@/lib/useConnection";
 import useInbox from "@/lib/useInbox";
-import { useInputs, useModels } from "@/lib/useModels";
+import { useChoices, useInputs, useModels } from "@/lib/useModels";
+import useTraining from "@/lib/useTraining";
 
 const Stage = dynamic(() => import("@/scene/Stage"), { ssr: false });
 
@@ -37,6 +39,7 @@ const HINTS = {
   results: "Click a product to pick it up.",
   webhooks: "Click a parcel to open it.",
   busy: "Your request is on its way to AiREC.",
+  training: "AiREC is learning from your data.",
 };
 
 let nextFlight = 0;
@@ -48,6 +51,7 @@ export default function CustomerApp() {
   const { mode, deliveries, connected } = useInbox();
   const [step, setStep] = useState("app");
   const [color, setColor] = useState(COLORS[0]);
+  const [tab, setTab] = useState(null);
   const [kindId, setKindId] = useState(null);
   const [pickedModelId, setPickedModelId] = useState(null);
   const [query, setQuery] = useState(EMPTY_QUERY);
@@ -63,7 +67,7 @@ export default function CustomerApp() {
 
   const isConnected = Boolean(connection?.connected);
   const trained = deliveries.filter((d) => eventOf(d) === "model_ready").length;
-  const { models, error: modelsError, reload } = useModels(isConnected, trained);
+  const { models, error: modelsError, add, reload } = useModels(isConnected, trained);
   const model = models.find((m) => m.id === pickedModelId) || models.find((m) => m.model_type === kindId);
   const { inputs, error: inputsError } = useInputs(isConnected, model?.id);
   const availableKinds = useMemo(() => new Set(models.map((m) => m.model_type)), [models]);
@@ -74,9 +78,11 @@ export default function CustomerApp() {
   const webhook = latest && deliveries.find((d) => matchingCall(d, [latest]));
   const results = latest?.body.recommendations || [];
 
-  const allChoices = (people ? inputs?.users : inputs?.items) || NO_INPUTS.items;
+  const firstChoices = (people ? inputs?.users : inputs?.items) || NO_INPUTS.items;
+  const allChoices = useChoices(model?.id, firstChoices, query.choice.trim());
   const turntable = useMemo(() => {
-    const shown = allChoices.slice(offset, offset + ON_TURNTABLE);
+    const start = offset < allChoices.length ? offset : 0; // a search can leave fewer
+    const shown = allChoices.slice(start, start + ON_TURNTABLE);
     if (!query.choice || shown.includes(query.choice)) return shown;
     return allChoices.includes(query.choice) ? [query.choice, ...shown.slice(1)] : shown;
   }, [allChoices, offset, query.choice]);
@@ -98,11 +104,22 @@ export default function CustomerApp() {
   };
 
   const startModel = (kind, id) => {
+    setTab("models");
     setKindId(kind);
     setPickedModelId(id);
     setQuery(EMPTY_QUERY);
     setOffset(0);
     setAskError("");
+  };
+  const { training, start } = useTraining((ready) => {
+    add(ready);
+    fly("response");
+    startModel(ready[0].model_type, ready[0].id);
+    setStep((now) => (now === "kind" ? "ask" : now));
+  });
+  const upload = (name, uploads) => {
+    fly("request");
+    start(name, uploads);
   };
   const setFilter = (name, value) => setQuery((q) => ({ ...q, filters: { ...q.filters, [name]: value } }));
 
@@ -185,7 +202,8 @@ export default function CustomerApp() {
   }, [current, busy, reduced]);
 
   const askHint = people ? "person" : inputs?.filters.length ? "needs" : "item";
-  const hint = busy ? "busy" : current === "ask" ? askHint : current;
+  const learning = current === "kind" && Boolean(training) && training.status !== "failed";
+  const hint = busy ? "busy" : learning ? "training" : current === "ask" ? askHint : current;
 
   const panels = {
     app: () =>
@@ -201,6 +219,10 @@ export default function CustomerApp() {
       ),
     kind: () => (
       <KindStep
+        tab={tab || (models.length ? "models" : "upload")}
+        onTab={setTab}
+        training={training}
+        onUpload={upload}
         models={models}
         error={modelsError}
         kindId={kindId}
@@ -215,6 +237,8 @@ export default function CustomerApp() {
       <AskStep
         key={model.id}
         kind={kindOf(kindId)}
+        modelName={readable(model.name)}
+        choices={allChoices}
         inputs={inputs}
         inputsError={inputsError}
         query={query}
@@ -256,22 +280,28 @@ export default function CustomerApp() {
   };
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_520px] min-h-screen text-white">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_520px] min-h-screen">
       <div className="relative lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-between">
         <header className="relative z-10 pointer-events-none px-5 sm:px-8 pt-6 lg:pt-8">
-          <h1 className="font-main text-3xl sm:text-5xl font-extrabold tracking-tight text-balance">
+          <p className="flex items-center gap-3 mb-4 font-main text-xl font-bold text-neutral-900">
+            <span className="grid place-items-center w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-700 via-neutral-950 to-cyan-700">
+              <Layers className="w-5 h-5 text-white" />
+            </span>
+            AiREC customer demo
+          </p>
+          <h1 className="font-main text-3xl sm:text-5xl font-bold tracking-tight text-balance text-neutral-900">
             Add recommendations to your app
           </h1>
         </header>
         <Stage
-          station={busy ? "plaza" : STATIONS[current]}
+          station={busy || learning ? "plaza" : STATIONS[current]}
           label="A 3D view of the current step. Everything in it can also be done in the panel."
           className="h-[360px] sm:h-[460px] lg:!absolute lg:inset-0 lg:h-full"
           plaza={{
             shop,
             open: isConnected,
             mode,
-            busy,
+            busy: busy || learning,
             flights,
             onLanded: land,
             deliveries,
@@ -291,7 +321,7 @@ export default function CustomerApp() {
           }}
           shelf={{ items: results, active, onActive: setActive, feedback }}
         />
-        <p className="relative z-10 pointer-events-none font-sec text-sm text-cyan-100 px-5 sm:px-8 pb-5 lg:pb-8 text-center lg:text-left">
+        <p className="relative z-10 pointer-events-none font-sec text-sm text-slate-600 px-5 sm:px-8 pb-5 lg:pb-8 text-center lg:text-left">
           {HINTS[hint]}
         </p>
       </div>

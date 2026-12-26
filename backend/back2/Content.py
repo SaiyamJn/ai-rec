@@ -6,7 +6,7 @@ from scipy.sparse import hstack
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
-from columns import column_kind, filled, is_blank, is_comparable, split_values, to_numbers
+from columns import column_kind, filled, is_blank, is_comparable, is_prose, split_values, to_numbers
 
 MAX_WORDS = 10_000  # bounds the vocabulary on large datasets
 WORDS_WEIGHT, NUMBERS_WEIGHT = 0.7, 0.3
@@ -15,10 +15,6 @@ MAX_FACTS = 5
 
 def _whole_values(text: str) -> List[str]:
     return [value.lower() for value in split_values(text)]
-
-
-def _is_prose(series: pd.Series) -> bool:
-    return filled(series).str.split().str.len().mean() > 4
 
 
 class ContentBasedRecommender:
@@ -51,7 +47,7 @@ class ContentBasedRecommender:
         self.df = df[~df[schema_map["item_id"]].map(is_blank)].reset_index(drop=True)
         self.schema_map = schema_map
         kinds = {c: column_kind(self.df[c]) for c in features}
-        features = [c for c in features if is_comparable(self.df[c], kinds[c]) or _is_prose(self.df[c])] or features
+        features = [c for c in features if is_comparable(self.df[c], kinds[c]) or is_prose(self.df[c])] or features
         self.features = features
         numeric = [c for c in features if kinds[c] == "number"]
         blocks = [b for b in (self._word_block(c) for c in features if c not in numeric) if b is not None]
@@ -66,7 +62,7 @@ class ContentBasedRecommender:
         text = self.df[column].fillna("").astype(str)
         if filled(text).empty:
             return None
-        sentences = _is_prose(text)
+        sentences = is_prose(text)
         tfidf = TfidfVectorizer(
             analyzer="word" if sentences else _whole_values,
             stop_words="english" if sentences else None,

@@ -1,6 +1,8 @@
 """What the columns of any table hold and mean. Shared by the engine, the API and the Super agent."""
+import ast
+import json
 import re
-from typing import List, NamedTuple, Optional, Tuple
+from typing import Dict, Iterable, List, NamedTuple, Optional, Tuple
 
 import pandas as pd
 
@@ -38,6 +40,8 @@ CONCEPTS = [
 _UNITS = {
     "pct": "%", "percent": "%", "days": "days", "hours": "hours", "minutes": "minutes", "km": "km", "kg": "kg", "tons": "tons",
     "sqft": "sq ft", "cbm": "m³", "teu": "TEU", "pallets": "pallets", "kmpl": "km/l", "usd": "USD", "eur": "EUR", "gbp": "GBP", "inr": "INR",
+    "cc": "cc", "bhp": "bhp", "hp": "hp", "rpm": "rpm", "kwh": "kWh", "mah": "mAh", "gb": "GB", "mb": "MB", "mm": "mm", "cm": "cm",
+    "kmph": "km/h", "mph": "mph", "mpg": "mpg",
 }
 _WORDS = {
     "avg": "average", "mean": "average", "min": "minimum", "max": "maximum", "qty": "quantity", "dest": "destination",
@@ -66,6 +70,13 @@ def label_and_unit(column: str) -> Tuple[str, str]:
     return text[:1].upper() + text[1:], unit
 
 
+def rating_labels(column: Optional[str]) -> Dict[str, Tuple[str, str]]:
+    """How to show the ratings a model works out, by fact name. People may have given hours or amounts instead of stars."""
+    label, unit = label_and_unit(column or "rating")
+    label = "rating" if re.search(r"rating|stars|score|review", snake(column or "rating")) else label[:1].lower() + label[1:]
+    return {"mean_rating": (f"Average {label}", unit), "predicted_rating": (f"Predicted {label}", unit)}
+
+
 def is_blank(value) -> bool:
     return value is None or str(value).strip().lower() in BLANKS
 
@@ -79,6 +90,59 @@ def filled(series: pd.Series) -> pd.Series:
 def split_values(cell) -> List[str]:
     """'a|b, c' -> ['a', 'b', 'c']."""
     return [] if is_blank(cell) else [part for part in _SEPARATOR.split(str(cell).strip()) if part]
+
+
+_CURRENCY = r"(?:[$€£₹]|rs\.?|inr|usd|eur|gbp)?\s*"
+_AMOUNT = r"(-?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?)"
+_MEASURE = re.compile(rf"^{_CURRENCY}{_AMOUNT}\s*([a-z][a-z/]*|%)?\.?$", re.IGNORECASE)
+_UNIT_NAMES = {"%": "pct", "min": "minutes", "mins": "minutes", "hrs": "hours", "km/l": "kmpl", "km/h": "kmph"}
+
+
+def _names_in(cell: str) -> str:
+    """'[{"id": 1, "name": "Action"}]' or "['Action']" -> 'Action'; several names are joined with '|'."""
+    try:
+        parts = ast.literal_eval(cell)
+    except (ValueError, SyntaxError, RecursionError, MemoryError):
+        try:
+            parts = json.loads(cell)
+        except (ValueError, RecursionError):
+            return cell
+    if not isinstance(parts, list):
+        return cell
+    names = (part.get("name") if isinstance(part, dict) else part for part in parts)
+    return "|".join(str(name).strip() for name in names if not is_blank(name))
+
+
+def tidy(table: pd.DataFrame, keep: Iterable[str]) -> Dict[str, str]:
+    """
+    Makes the text columns of an uploaded table comparable, in place: lists written as code become 'a|b', and
+    amounts such as '1,248 CC' or '$12,000' become numbers. Leaves the columns in `keep` alone.
+    Returns new names for columns whose values had a unit: {'engine': 'engine_cc'}.
+    """
+    names = {}
+    for column in table.columns.difference(list(keep), sort=False):
+        text = filled(table[column]) if not pd.api.types.is_numeric_dtype(table[column]) else pd.Series(dtype=str)
+        if text.empty:
+            continue
+        if (text.str.startswith("[") & text.str.endswith("]")).mean() > 0.9:
+            table[column] = text.map(_names_in).reindex(table.index)
+            continue
+        parts = text.str.extract(_MEASURE)
+        units = parts[1].fillna("").str.lower()[parts[0].notna()]
+        if units.empty or units.value_counts().iloc[0] < 0.9 * len(text):
+            continue  # not amounts, or in units that cannot be compared
+        unit = units.mode()[0]
+        table[column] = pd.to_numeric(parts[0].str.replace(",", "")[units.index[units == unit]]).reindex(table.index)
+        unit = _UNIT_NAMES.get(unit, unit.replace("/", "_per_"))
+        name = f"{column} ({unit})" if " " in column else f"{column}_{unit}"
+        if unit and not snake(column).endswith(unit) and name not in table.columns:
+            names[column] = name
+    return names
+
+
+def is_prose(series: pd.Series) -> bool:
+    """Whether a text column holds sentences, such as descriptions."""
+    return filled(series).str.split().str.len().mean() > 4
 
 
 def to_numbers(series: pd.Series) -> pd.Series:

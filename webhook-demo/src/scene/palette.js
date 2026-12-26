@@ -5,6 +5,8 @@ export const C = {
   rose700: "#be123c",
   ink: "#171717",
   cream: "#fff1f2",
+  white: "#ffffff",
+  slate200: "#e2e8f0",
   slate300: "#cbd5e1",
   slate400: "#94a3b8",
   cyan300: "#67e8f9",

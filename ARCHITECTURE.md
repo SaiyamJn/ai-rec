@@ -36,14 +36,14 @@
 2. Training runs in a worker thread, so the API keeps responding. The project goes from `pending` to `processing`, then `ready` or `error`.
 3. The fitted model is wrapped by `dynamic_recommender.py`, logged to MLflow, and saved under `project_models/`.
 4. The run is added to the model registry. The first version becomes the **champion**, which serves requests. Later versions start as **challengers** until they are promoted.
-5. A `training_completed` event is sent to Kafka, and `POST /api/notify` on webhooks (internal key) sends a "model ready" webhook to every registered application.
+5. A `training_completed` event is sent to Kafka, and `POST /api/notify` on webhooks (internal key) sends a "model ready" webhook to the owner's applications, or to every application for models trained on the sample data.
 
 With shadow testing on, a share of requests also runs the challenger. Its results are not returned; only latency and errors are recorded.
 
 ## Recommendations
 
 - **Dashboard:** `GET /project/{id}/recommendations` on the ML backend.
-- **External application:** `GET /api/models` on webhooks shows what is available (webhooks asks the ML backend with the internal key), then `POST /api/recommend`. After the response is sent, webhooks counts the request, logs an event, and posts the result to the application's webhook URL, once, signed with its API key.
+- **External application:** `POST /api/models` on webhooks passes uploaded files on to the ML backend, with the internal key and the application's owner in `X-Owner-Id`; the project then belongs to that user. `GET /api/models` shows what is available (webhooks asks the ML backend with the internal key), then `POST /api/recommend`. After the response is sent, webhooks counts the request, logs an event, and posts the result to the application's webhook URL, once, signed with its API key.
 - **Domain agents:** `/agent/v1/*` answers for a logistics or supply chain domain by picking the user's matching trained project.
 - **Super agent:** `/superagent/v1/chat` works out the domains, requirements, preferences and result count from a message using rules and the values in the trained tables, then uses the same path, once per domain. Chat sessions are stored in the database.
 
@@ -61,6 +61,6 @@ Applications send feedback to `/api/events/{click|rating|skip|dwell}`. The consu
 
 ## Known limits
 
-- An API key is not limited to its owner's projects: any valid key can request any trained model by ID.
+- An API key can use its owner's projects, models trained on the sample data, and projects without an owner. Applications registered before they had an owner can still use every trained model, but cannot upload data. Sample models trained before uploads through the API existed count as their owner's until they are trained again.
 - Applications registered before they had an owner are visible to every signed-in user, with their API keys.
 - Uploads and models are on local disk, so the ML backend runs as a single instance.

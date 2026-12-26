@@ -7,21 +7,67 @@ import { Button, Field, Panel, Problem, Select } from "./ui";
 
 const FIRST_FILTERS = 6;
 
+/** A filter with more values than a list can show: type one, or pick a suggestion. */
+function TypedValue({ filter, value, placeholder, onChange }) {
+  const listId = useId();
+  const [text, setText] = useState(value);
+  const commit = (next) => next.trim() !== value && onChange(next.trim());
+  return (
+    <>
+      <Field
+        label={filter.label}
+        list={listId}
+        value={text}
+        placeholder={placeholder}
+        autoComplete="off"
+        onChange={(e) => {
+          setText(e.target.value);
+          // A picked suggestion counts at once; while typing, "Dan" may still become "Daniel".
+          const { inputType } = e.nativeEvent;
+          if (!inputType || inputType === "insertReplacementText") commit(e.target.value);
+        }}
+        onBlur={() => commit(text)}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" || text.trim() === value) return;
+          e.preventDefault();
+          commit(text);
+        }}
+      />
+      <datalist id={listId}>
+        {filter.values.map((v) => (
+          <option key={v} value={v} />
+        ))}
+      </datalist>
+    </>
+  );
+}
+
 function FilterControl({ filter, value, onChange }) {
   const set = value !== undefined;
+  const many = filter.total > filter.values?.length;
   if (filter.type === "list") {
     const chosen = value || [];
     const change = (next) => onChange(next.length ? next : undefined);
     return (
       <div className="min-w-0">
-        <Select label={filter.label} value="" onChange={(e) => change([...chosen, e.target.value])}>
-          <option value="">{set ? "Add another…" : "Any"}</option>
-          {filter.values
-            .filter((v) => !chosen.includes(v))
-            .map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-        </Select>
+        {many ? (
+          <TypedValue
+            key={chosen.length} // empty again after each value
+            filter={filter}
+            value=""
+            placeholder={set ? "Add another…" : "Any"}
+            onChange={(v) => !chosen.includes(v) && change([...chosen, v])}
+          />
+        ) : (
+          <Select label={filter.label} value="" onChange={(e) => change([...chosen, e.target.value])}>
+            <option value="">{set ? "Add another…" : "Any"}</option>
+            {filter.values
+              .filter((v) => !chosen.includes(v))
+              .map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+          </Select>
+        )}
         {chosen.map((v) => (
           <button
             key={v}
@@ -34,6 +80,17 @@ function FilterControl({ filter, value, onChange }) {
           </button>
         ))}
       </div>
+    );
+  }
+  if (filter.type === "choice" && many) {
+    return (
+      <TypedValue
+        key={value} // it can also change in the 3D view
+        filter={filter}
+        value={value ?? ""}
+        placeholder="Any"
+        onChange={(v) => onChange(v || undefined)}
+      />
     );
   }
   if (filter.type === "choice") {
@@ -79,7 +136,19 @@ function FilterControl({ filter, value, onChange }) {
   );
 }
 
-export default function AskStep({ kind, inputs, inputsError, query, onQuery, onShuffle, busy, error, onSend }) {
+export default function AskStep({
+  kind,
+  modelName,
+  choices,
+  inputs,
+  inputsError,
+  query,
+  onQuery,
+  onShuffle,
+  busy,
+  error,
+  onSend,
+}) {
   const listId = useId();
   const [showAll, setShowAll] = useState(false);
 
@@ -99,7 +168,6 @@ export default function AskStep({ kind, inputs, inputsError, query, onQuery, onS
 
   const byPerson = kind.id === "collaborative";
   const { filters } = inputs;
-  const choices = byPerson ? inputs.users : inputs.items;
   const shown = showAll ? filters : filters.slice(0, FIRST_FILTERS);
   const setFilter = (name, value) => onQuery({ ...query, filters: { ...query.filters, [name]: value } });
   const wanted = Object.values(query.filters).filter((v) => v !== undefined).length;
@@ -111,7 +179,7 @@ export default function AskStep({ kind, inputs, inputsError, query, onQuery, onS
   };
 
   return (
-    <Panel title={kind.title}>
+    <Panel title={kind.title} aside={<span className="text-sm text-slate-600">{modelName}</span>}>
       <form onSubmit={submit} className="space-y-5">
         <div className="flex items-end gap-2">
           <div className="flex-1 min-w-0">

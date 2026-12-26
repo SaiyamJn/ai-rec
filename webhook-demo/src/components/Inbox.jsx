@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Trash2 } from "lucide-react";
 import { eventOf, EVENTS, matchingCall } from "@/lib/delivery";
-import { Button, Panel } from "./ui";
+import { Button, Panel, Tabs } from "./ui";
 
 const MODES = [
   { id: "ok", label: "Accept", text: "Your app answers 200." },
@@ -54,21 +54,7 @@ export default function Inbox({ mode, deliveries, calls, selectedId, onSelect, o
         )
       }
     >
-      <div role="group" aria-label="How your app answers" className="flex gap-1 p-1 rounded-2xl bg-slate-100">
-        {MODES.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={mode === id}
-            onClick={() => onMode(id)}
-            className={`flex-1 px-3 py-2 rounded-xl text-sm font-bold cursor-pointer ${
-              mode === id ? "bg-neutral-900 text-white" : "text-slate-700 hover:text-slate-950"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <Tabs label="How your app answers" tabs={MODES} current={mode} onChange={onMode} />
       <p className="text-sm text-slate-600 mt-2 mb-5">{MODES.find((m) => m.id === mode).text}</p>
 
       {deliveries.length === 0 ? (

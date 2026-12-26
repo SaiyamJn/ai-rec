@@ -1,31 +1,20 @@
 "use client";
 
 import { ArrowRight, RefreshCw } from "lucide-react";
-import { KINDS } from "@/lib/kinds";
-import { Button, Panel, Problem, Select } from "./ui";
+import { KINDS, readable } from "@/lib/kinds";
+import UploadForm from "./UploadForm";
+import { Button, Panel, Problem, Select, Tabs } from "./ui";
 
-/** "logistics_carriers_20261225_183504" -> "Logistics carriers". */
-const readable = (name) => {
-  const words = name
-    .replace(/_\d{8}_\d{6}$/, "")
-    .replaceAll("_", " ")
-    .trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-};
+const TABS = [
+  { id: "upload", label: "Upload my data" },
+  { id: "models", label: "Use a trained model" },
+];
 
-export default function KindStep({ models, error, kindId, onKind, modelId, onModel, onReload, onNext }) {
+function Models({ models, kindId, onKind, modelId, onModel, onNext }) {
   const ofKind = (id) => models.filter((m) => m.model_type === id);
   const choices = kindId ? ofKind(kindId) : [];
   return (
-    <Panel title="What do you want to recommend?">
-      {error && (
-        <div className="mb-4 space-y-3">
-          <Problem>{error}</Problem>
-          <Button look="secondary" Icon={RefreshCw} onClick={onReload}>
-            Try again
-          </Button>
-        </div>
-      )}
+    <>
       <div role="group" aria-label="Kind of recommendation" className="space-y-2">
         {KINDS.map(({ id, title, text, data }) => {
           const available = ofKind(id).length > 0;
@@ -49,7 +38,7 @@ export default function KindStep({ models, error, kindId, onKind, modelId, onMod
                 {title}
               </span>
               <span className="block text-sm text-slate-600">
-                {available ? text : `No trained model yet. To add one, upload ${data} in AiREC's Recommender Studio.`}
+                {available ? text : `No trained model yet. It needs ${data}.`}
               </span>
             </button>
           );
@@ -69,6 +58,28 @@ export default function KindStep({ models, error, kindId, onKind, modelId, onMod
           </Button>
         </div>
       )}
+    </>
+  );
+}
+
+export default function KindStep({ tab, onTab, error, onReload, training, onUpload, ...models }) {
+  return (
+    <Panel title="What do you want to recommend?">
+      <Tabs label="Data source" tabs={TABS} current={tab} onChange={onTab} />
+      <div className="mt-5">
+        {tab === "upload" ? (
+          <UploadForm training={training} onUpload={onUpload} />
+        ) : error ? (
+          <div className="space-y-3">
+            <Problem>{error}</Problem>
+            <Button look="secondary" Icon={RefreshCw} onClick={onReload}>
+              Try again
+            </Button>
+          </div>
+        ) : (
+          <Models {...models} />
+        )}
+      </div>
     </Panel>
   );
 }

@@ -38,12 +38,12 @@ function Tube({ filter, value, position, onChange }) {
   const height = set ? Math.max(levelOf(filter, value) * TUBE, 0.08) : 0.001;
   return (
     <group position={position} {...handlers}>
-      <Plate radius={0.52} height={0.12} color={set ? C.rose700 : C.cyan900} lit={hovered} />
+      <Plate radius={0.52} height={0.12} color={set ? C.rose700 : C.cyan800} lit={hovered} />
       <group position={[0, 0.12, 0]}>
         <mesh position={[0, TUBE / 2, 0]}>
           <cylinderGeometry args={[0.36, 0.36, TUBE, 40, 1, true]} />
           <meshBasicMaterial
-            color={C.cyan300}
+            color={C.cyan500}
             transparent
             opacity={hovered ? 0.4 : 0.22}
             side={BackSide}
@@ -91,7 +91,7 @@ export default function Picker({ choices, people, chosen, onChoose, filters, val
         ))}
       </Rig>
       {choices.length > 0 && tubes.length === 0 && (
-        <Plate radius={1} height={0.25} color={chosen ? C.rose500 : C.cream} />
+        <Plate radius={1} height={0.25} color={chosen ? C.rose500 : C.white} />
       )}
       {tubes.map((filter, i) => (
         <Tube

@@ -58,7 +58,7 @@ function Result({ item, rank, position, selected, feedback, onPick }) {
   const scored = score != null;
   return (
     <group position={position} {...handlers}>
-      <Plate radius={0.58} height={0.08} color={clicked ? C.rose500 : C.cream} lit={hovered || selected} />
+      <Plate radius={0.58} height={0.08} color={clicked ? C.rose500 : C.white} lit={hovered || selected} />
       {scored && <MatchRing score={score} color={matches_all === false ? C.slate400 : C.rose500} />}
       <Eased
         position={[0, selected ? 1 : hovered ? 0.75 : 0.58, 0]}

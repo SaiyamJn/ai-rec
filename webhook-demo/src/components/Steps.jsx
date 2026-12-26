@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Gift, MessageCircleQuestion, Package, Store, Shapes } from "lucide-react";
+import { Database, Gift, MessageCircleQuestion, Package, Store } from "lucide-react";
 
 export const STEPS = [
   { id: "app", label: "Your app", Icon: Store },
-  { id: "kind", label: "Kind", Icon: Shapes },
+  { id: "kind", label: "Data", Icon: Database },
   { id: "ask", label: "Ask", Icon: MessageCircleQuestion },
   { id: "results", label: "Results", Icon: Gift },
   { id: "webhooks", label: "Webhooks", Icon: Package },
@@ -15,7 +15,7 @@ export const STEPS = [
 export default function Steps({ step, open, counts, onStep }) {
   return (
     <nav aria-label="Steps">
-      <ol className="flex gap-1 p-1.5 rounded-3xl bg-cyan-900">
+      <ol className="flex gap-1 p-1.5 rounded-3xl bg-white border border-slate-200 shadow-sm">
         {STEPS.map(({ id, label, Icon }) => {
           const current = id === step;
           return (
@@ -26,14 +26,19 @@ export default function Steps({ step, open, counts, onStep }) {
                 disabled={!open[id]}
                 onClick={() => onStep(id)}
                 className={`relative w-full flex flex-col items-center gap-1 px-1 py-2.5 rounded-2xl text-xs font-bold cursor-pointer disabled:cursor-not-allowed ${
-                  current ? "text-neutral-950" : open[id] ? "text-white hover:bg-cyan-800" : "text-cyan-200/60"
+                  current ? "text-white" : open[id] ? "text-slate-700 hover:bg-slate-100" : "text-slate-500"
                 }`}
               >
-                {current && <motion.span layoutId="step" className="absolute inset-0 rounded-2xl bg-white" />}
+                {current && (
+                  <motion.span
+                    layoutId="step"
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-r from-rose-600 to-cyan-950"
+                  />
+                )}
                 <Icon className="relative w-5 h-5" />
                 <span className="relative">{label}</span>
                 {counts[id] > 0 && (
-                  <span className="absolute top-1 right-1 sm:right-3 min-w-5 px-1 rounded-full bg-rose-600 text-white text-center leading-5">
+                  <span className="absolute top-0.5 right-0 sm:right-2 min-w-5 px-1 rounded-full bg-cyan-700 ring-2 ring-white text-white text-center leading-5">
                     {counts[id]}
                   </span>
                 )}

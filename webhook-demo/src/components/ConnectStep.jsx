@@ -159,7 +159,7 @@ export default function ConnectStep({ connection, color, onColor, onConnect, onD
       </dl>
       <div className="flex flex-wrap gap-2">
         <Button Icon={ArrowRight} onClick={onNext}>
-          Choose a recommendation
+          Choose the data
         </Button>
         <Button look="secondary" onClick={onDisconnect}>
           Use another key

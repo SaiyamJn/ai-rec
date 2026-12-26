@@ -3,6 +3,7 @@ import path from "node:path";
 
 const AIREC_URL = (process.env.AIREC_WEBHOOK_URL || "http://localhost:3001").replace(/\/$/, "");
 const TIMEOUT_MS = 35_000;
+const UPLOAD_TIMEOUT_MS = 130_000;
 const KEY_FILE = path.join(process.cwd(), ".airec-key");
 
 /** This website's AiREC API key. It stays on the server: the browser never gets to see it. */
@@ -14,15 +15,15 @@ export function apiKey() {
 export const saveKey = (key) => fs.writeFileSync(KEY_FILE, key);
 export const forgetKey = () => fs.rmSync(KEY_FILE, { force: true });
 
-/** Calls AiREC with the API key. Resolves to { ok, status, body, startedAt, finishedAt }, also when it cannot be reached. */
-export async function callAirec(url, { key = apiKey(), json } = {}) {
+/** Calls AiREC with the API key, sending `json` or a `form` = { type, body }. Resolves to { ok, status, body, startedAt, finishedAt }, also when it cannot be reached. */
+export async function callAirec(url, { key = apiKey(), json, form } = {}) {
   const startedAt = Date.now();
   try {
     const res = await fetch(`${AIREC_URL}${url}`, {
-      method: json ? "POST" : "GET",
-      headers: { "Content-Type": "application/json", "x-api-key": key },
-      body: json && JSON.stringify(json),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      method: json || form ? "POST" : "GET",
+      headers: { "Content-Type": form?.type || "application/json", "x-api-key": key },
+      body: form?.body || (json && JSON.stringify(json)),
+      signal: AbortSignal.timeout(form ? UPLOAD_TIMEOUT_MS : TIMEOUT_MS),
     });
     const text = await res.text();
     let body = text;

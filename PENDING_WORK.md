@@ -32,7 +32,8 @@ This file tracks pending and completed work against the target SuperAgent archit
 
 ## High Priority Pending
 
-- `[ ]` Limit an API key to its owner's projects (any key can currently use every trained model).
+- `[x]` Limit an API key to its owner's projects and the sample models (applications without an owner still see all)
+- `[x]` Upload data and train models through the public API
 - `[ ]` Resilience controls: retry policy, circuit breaker, timeout, fallback strategy.
 - `[ ]` Unified cache strategy for frequently requested recommendation/context option endpoints.
 

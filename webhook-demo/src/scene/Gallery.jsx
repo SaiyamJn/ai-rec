@@ -91,7 +91,7 @@ function Stand({ kind, position, available, selected, onPick }) {
       <Plate
         radius={1.2}
         height={0.3}
-        color={selected ? C.rose500 : available ? C.cream : C.cyan900}
+        color={selected ? C.rose500 : available ? C.white : C.slate300}
         lit={hovered && !selected}
       />
       <Eased
