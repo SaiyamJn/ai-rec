@@ -13,6 +13,7 @@ import Steps from "@/components/Steps";
 import { airec, errorText } from "@/lib/airec";
 import { eventOf, itemName, matchingCall } from "@/lib/delivery";
 import { toRequest } from "@/lib/filters";
+import { newId } from "@/lib/id";
 import { kindOf, readable, SHOP_COLORS } from "@/lib/kinds";
 import useAgent from "@/lib/useAgent";
 import useConnection from "@/lib/useConnection";
@@ -137,7 +138,7 @@ export default function CustomerApp() {
       ...(choice && { [people ? "user_id" : "item_title"]: choice }),
       ...(Object.keys(filters).length > 0 && { filters }),
       n: query.n,
-      correlation_id: crypto.randomUUID(), // comes back in the webhook
+      correlation_id: newId(), // comes back in the webhook
     };
     const flight = reduced ? 0 : FLIGHT_MS;
     setAskError("");

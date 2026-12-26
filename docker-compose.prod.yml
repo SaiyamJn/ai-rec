@@ -62,6 +62,25 @@ services:
       - "127.0.0.1:5173:80"
     networks: [default, edge]
 
+  # The demo has no login. The reverse proxy asks for a password, except at /api/webhook.
+  webhook-demo:
+    image: ai-rec-webhook-demo:latest
+    build:
+      context: ./webhook-demo
+      args:
+        NEXT_PUBLIC_AIREC_DASHBOARD_URL: ${FRONTEND_URL:?set it in .env}
+    environment:
+      AIREC_WEBHOOK_URL: http://webhooks:3001
+    volumes:
+      - webhook-demo-data:/data
+    depends_on:
+      - webhooks
+    restart: unless-stopped
+    networks: [default, edge]
+
+volumes:
+  webhook-demo-data:
+
 networks:
   edge:
     external: true

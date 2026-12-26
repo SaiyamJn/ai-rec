@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { newId } from "@/lib/id";
 import { airec, errorText } from "./airec";
 
 const RESULTS = 8; // unless the message asks for a number
@@ -30,13 +31,13 @@ export default function useAgent(modelId, open, onAnswer) {
   const change = (changes) => setTalks((all) => ({ ...all, [modelId]: { ...(all[modelId] || SILENT), ...changes } }));
 
   const ask = async (text) => {
-    const { turns, sessionId = crypto.randomUUID() } = talk;
+    const { turns, sessionId = newId() } = talk;
     const json = {
       project_id: modelId,
       message: text,
       session_id: sessionId, // so that the next message can build on this one
       n: RESULTS,
-      correlation_id: crypto.randomUUID(), // comes back in the webhook
+      correlation_id: newId(), // comes back in the webhook
     };
     change({ sessionId, turns: [...turns, { text }], thinking: true, message: "", error: "" });
     const reply = await airec("agent", json);

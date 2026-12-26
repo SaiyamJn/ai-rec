@@ -4,7 +4,7 @@ import path from "node:path";
 const AIREC_URL = (process.env.AIREC_WEBHOOK_URL || "http://localhost:3001").replace(/\/$/, "");
 const TIMEOUT_MS = 35_000;
 const UPLOAD_TIMEOUT_MS = 130_000;
-const KEY_FILE = path.join(process.cwd(), ".airec-key");
+const KEY_FILE = process.env.AIREC_KEY_FILE || path.join(process.cwd(), ".airec-key");
 
 /** This website's AiREC API key. It stays on the server: the browser never gets to see it. */
 export function apiKey() {

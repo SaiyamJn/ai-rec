@@ -58,4 +58,4 @@ An app that was registered before apps had owners cannot upload data until you s
 
 "Talk with the agent" and setting the webhook address need an AiREC of the same version as this website. After updating the code, rebuild it: `docker compose up -d --build` in the folder above.
 
-This is a tool for your own machine: nothing asks for a login. The key is kept in `.airec-key` (not in Git), or comes from `AIREC_API_KEY`. Received webhooks stay in memory until the website restarts.
+This is a tool for your own machine: nothing asks for a login. On a server, put a password in front of everything except `/api/webhook`, which checks signatures. The key is kept in `.airec-key` (not in Git), or comes from `AIREC_API_KEY`. Received webhooks stay in memory until the website restarts.
