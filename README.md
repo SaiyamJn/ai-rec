@@ -74,10 +74,18 @@ docker compose up --build
 2. Train something. **Logistics & supply** has a **Train on sample data** button; **Recommender Studio** takes your own CSV files.
 3. Open **Super agent** and ask: *an air carrier from Bangalore to Delhi under 4 per kg*.
 
-To see AiREC from a customer's side, start the demo shop too (needs Node 20 or later) and open <http://localhost:4000>:
+Two more websites show AiREC from a customer's side. Both need Node 20 or later, and an API key from the **Webhooks** page.
+
+The [**demo shop**](webhook-demo) takes any data you upload. Set filters or talk with the agent, and see the webhooks arrive. Open <http://localhost:4000> after:
 
 ```bash
 cd webhook-demo && npm install && npm run dev
+```
+
+[**Cargo Desk**](logistics-demo) is a logistics platform that recommends by itself, going by what people do on it. Open <http://localhost:4001> after:
+
+```bash
+cd logistics-demo && npm install && npm run dev
 ```
 
 ## Say it in plain words
@@ -268,6 +276,10 @@ An app can also bring its own data:
     <img src=".github/assets/flow-light.svg" width="100%" alt="Six steps between your app and AiREC. 1, your app uploads CSV files to /api/models. 2, a webhook says that the model is trained. 3, your app asks /api/agent in plain words. 4, the response has results with scores and reasons. 5, a webhook brings a signed copy. 6, your app sends clicks and ratings to /api/events.">
   </picture>
 </p>
+
+Nobody has to ask for a recommendation. [Cargo Desk](logistics-demo), a logistics platform in this repository, makes these requests from what people do on it: the route and the goods they choose, and what they save, book and rate.
+
+<img src=".github/assets/cargo-desk.webp" alt="Cargo Desk, on the page for sending a shipment. Fresh food goes from Mumbai to London, and speed matters most. Beside it, AiREC recommends carriers with room for it that keep it cold, the fastest first, and like the one that was saved.">
 
 Filters, uploads, webhooks and every endpoint are described in the [reference](#reference).
 
@@ -490,7 +502,8 @@ frontend/s/src/
 ├─ scenes/                     the 3D scenes
 ├─ components/, hooks/, context/
 └─ api.js                      every request to the three services
-webhook-demo/                  a customer's website, separate from the rest
+webhook-demo/                  a customer's website for any data, separate from the rest
+logistics-demo/                a customer's logistics platform, separate too
 k8s/                           Kubernetes manifests
 scripts/deploy/                deploy.sh, rollback.sh
 scripts/dr/                    backup.sh, restore.sh

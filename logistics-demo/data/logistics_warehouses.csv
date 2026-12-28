@@ -1,0 +1,1201 @@
+item_id,warehouse_id,location,city,country,region,capacity_sqft,capacity_pallets,capacity_volume_cbm,capabilities,temperature_zone,hazmat_capable,automation_level,lead_time_days_receipt,lead_time_days_ship,last_mile_radius_km,storage_cost_per_pallet
+WARI0001,WH-CCU-001,43 Industrial Road,Kolkata,IN,East,71700.0,5634,26781.0,kitting|labelling|returns|cross-dock,chilled,Y,full-auto,0.6,0.6,77.0,13.08
+WARI0002,WH-GIG-001,144 Harbour Way,Rio de Janeiro,BR,East,35400.0,2680,14284.0,cross-dock|kitting|labelling|bonded storage,chilled,N,semi-auto,1.3,1.0,37.0,14.02
+WARI0003,WH-ORD-001,230 Harbour Way,Chicago,US,Central,285600.0,29611,127590.0,bonded storage|kitting|labelling|cross-dock,ambient,N,full-auto,0.7,0.6,47.0,19.74
+WARI0004,WH-LAX-001,187 Harbour Way,Los Angeles,US,West,168200.0,13966,66637.0,bonded storage,ambient,N,manual,2.3,2.3,48.0,15.8
+WARI0005,WH-GRU-001,219 Airport Road,Sao Paulo,BR,South,268600.0,19782,116153.0,returns,ambient,N,full-auto,1.3,0.7,16.0,10.46
+WARI0006,WH-SZX-001,118 Harbour Way,Shenzhen,CN,South,77000.0,5697,25475.0,labelling|pick/pack|kitting,ambient,N,semi-auto,1.7,2.5,38.0,12.19
+WARI0007,WH-SIN-001,13 Market Boulevard,Singapore,SG,Central,138500.0,10265,43131.0,kitting,chilled,N,manual,2.9,2.4,35.0,28.92
+WARI0008,WH-SEA-001,59 Market Boulevard,Seattle,US,West,71300.0,5679,26666.0,kitting|pick/pack,frozen,N,manual,2.5,2.7,53.0,29.28
+WARI0009,WH-CGN-001,115 Industrial Road,Cologne,DE,West,173700.0,16045,66953.0,kitting|labelling,ambient,N,semi-auto,2.1,1.3,39.0,14.06
+WARI0010,WH-LHR-001,86 Industrial Road,London,GB,South,329200.0,33025,114630.0,bonded storage,chilled,N,manual,3.6,1.6,11.0,26.63
+WARI0011,WH-HYD-001,110 Market Boulevard,Hyderabad,IN,South,317500.0,33789,129493.0,pick/pack|returns|cross-dock,frozen,N,manual,2.9,2.6,22.0,19.31
+WARI0012,WH-MTY-001,209 Harbour Way,Monterrey,MX,North,112600.0,11877,43093.0,pick/pack|bonded storage,ambient,Y,full-auto,1.2,0.7,28.0,10.66
+WARI0013,WH-MAN-001,4 Airport Road,Manchester,GB,North,183900.0,18792,71441.0,cross-dock|returns,chilled,N,full-auto,0.9,0.7,54.0,38.99
+WARI0014,WH-AMD-001,51 Market Boulevard,Ahmedabad,IN,West,157800.0,13355,68568.0,bonded storage|pick/pack,ambient,N,semi-auto,1.4,0.9,65.0,13.32
+WARI0015,WH-SIN-002,232 Harbour Way,Singapore,SG,Central,121100.0,13236,39338.0,cross-dock|labelling,ambient,N,full-auto,0.5,0.4,99.0,17.15
+WARI0016,WH-DEL-001,145 Ring Road,Delhi,IN,North,148500.0,15029,51804.0,labelling|cross-dock,chilled,N,manual,2.1,2.9,49.0,13.11
+WARI0017,WH-DXB-001,88 Industrial Road,Dubai,AE,Central,64000.0,5935,26509.0,pick/pack|returns|kitting,ambient,N,manual,2.1,3.1,53.0,17.49
+WARI0018,WH-LHR-002,49 Industrial Road,London,GB,South,37500.0,3067,14031.0,kitting|returns|labelling|cross-dock,frozen,N,full-auto,0.5,0.5,70.0,29.83
+WARI0019,WH-MAA-001,103 Ring Road,Chennai,IN,South,148800.0,11214,64417.0,returns|cross-dock|pick/pack,frozen,N,semi-auto,2.0,1.6,42.0,15.98
+WARI0020,WH-JFK-001,194 Harbour Way,New York,US,East,51000.0,4623,16517.0,pick/pack|labelling|cross-dock,ambient,N,semi-auto,1.7,1.0,38.0,18.42
+WARI0021,WH-CTU-001,235 Market Boulevard,Chengdu,CN,West,60700.0,5648,22380.0,kitting,ambient,N,manual,2.0,2.4,51.0,9.71
+WARI0022,WH-SIN-003,63 Industrial Road,Singapore,SG,Central,80800.0,6966,33545.0,pick/pack|returns|bonded storage,ambient,Y,manual,2.4,2.3,19.0,16.31
+WARI0023,WH-BOM-001,193 Ring Road,Mumbai,IN,West,315100.0,26301,124174.0,bonded storage|cross-dock|labelling|pick/pack,ambient,Y,semi-auto,1.8,1.1,81.0,7.91
+WARI0024,WH-FRA-001,10 Airport Road,Frankfurt,DE,Central,104900.0,9719,33761.0,returns,ambient,N,semi-auto,1.6,1.2,68.0,16.27
+WARI0025,WH-HAM-001,180 Ring Road,Hamburg,DE,North,59300.0,4849,24010.0,kitting|pick/pack|bonded storage|returns,chilled,N,semi-auto,1.8,1.0,63.0,25.54
+WARI0026,WH-SIN-004,202 Market Boulevard,Singapore,SG,Central,46400.0,4217,17710.0,pick/pack|kitting|cross-dock|returns,ambient,Y,semi-auto,1.5,0.9,51.0,14.04
+WARI0027,WH-ORD-002,73 Ring Road,Chicago,US,Central,97100.0,9732,43298.0,pick/pack|kitting|returns|bonded storage,ambient,Y,semi-auto,1.1,1.1,79.0,14.88
+WARI0028,WH-ORD-003,169 Harbour Way,Chicago,US,Central,94600.0,7144,37363.0,cross-dock|labelling|pick/pack,chilled,N,manual,3.7,2.9,44.0,23.58
+WARI0029,WH-PNQ-001,231 Market Boulevard,Pune,IN,West,48500.0,4837,16892.0,cross-dock,ambient,N,semi-auto,1.4,1.1,38.0,8.02
+WARI0030,WH-GRU-002,159 Market Boulevard,Sao Paulo,BR,South,120800.0,9323,46022.0,kitting,chilled,N,full-auto,0.8,0.5,61.0,14.94
+WARI0031,WH-BLR-001,142 Market Boulevard,Bangalore,IN,South,34800.0,2916,11135.0,pick/pack,frozen,N,semi-auto,1.5,1.2,69.0,13.0
+WARI0032,WH-BER-001,20 Market Boulevard,Berlin,DE,East,51700.0,4048,21318.0,pick/pack|labelling|bonded storage,ambient,N,semi-auto,1.4,1.1,68.0,15.83
+WARI0033,WH-MAA-002,52 Industrial Road,Chennai,IN,South,285400.0,31564,122354.0,labelling|pick/pack|cross-dock,chilled,N,full-auto,0.6,0.7,64.0,12.04
+WARI0034,WH-DEL-002,66 Ring Road,Delhi,IN,North,48500.0,4809,18810.0,returns,frozen,N,semi-auto,2.3,1.0,69.0,13.3
+WARI0035,WH-SIN-005,40 Airport Road,Singapore,SG,Central,100000.0,8922,38506.0,kitting|pick/pack|labelling|cross-dock,ambient,Y,semi-auto,1.0,1.0,39.0,14.46
+WARI0036,WH-HYD-002,23 Market Boulevard,Hyderabad,IN,South,143800.0,10779,45485.0,bonded storage|returns|cross-dock|kitting,chilled,N,full-auto,0.6,0.7,62.0,13.24
+WARI0037,WH-PVG-001,211 Harbour Way,Shanghai,CN,East,392500.0,41275,128359.0,kitting|pick/pack|bonded storage|cross-dock,ambient,N,semi-auto,2.1,1.6,38.0,7.46
+WARI0038,WH-PEK-001,47 Harbour Way,Beijing,CN,North,318800.0,26949,141542.0,kitting,ambient,N,full-auto,0.7,0.5,74.0,7.96
+WARI0039,WH-MTY-002,207 Ring Road,Monterrey,MX,North,173100.0,13114,62266.0,cross-dock|pick/pack|kitting,chilled,N,manual,2.7,2.1,50.0,17.08
+WARI0040,WH-FRA-002,224 Industrial Road,Frankfurt,DE,Central,51700.0,5691,21512.0,cross-dock,frozen,N,semi-auto,2.2,1.7,53.0,26.38
+WARI0041,WH-BOM-002,100 Harbour Way,Mumbai,IN,West,56200.0,6115,24367.0,cross-dock|labelling|pick/pack,frozen,N,manual,3.9,3.2,14.0,19.73
+WARI0042,WH-FRA-003,68 Harbour Way,Frankfurt,DE,Central,78500.0,7151,24635.0,cross-dock|kitting,chilled,N,manual,3.8,3.6,22.0,20.82
+WARI0043,WH-MAA-003,192 Industrial Road,Chennai,IN,South,604200.0,63876,261906.0,pick/pack|kitting|returns|cross-dock,frozen,N,manual,2.0,1.8,15.0,12.06
+WARI0044,WH-MUC-001,234 Airport Road,Munich,DE,South,155400.0,16481,50607.0,pick/pack,ambient,N,semi-auto,1.6,1.1,47.0,14.18
+WARI0045,WH-HAM-002,36 Market Boulevard,Hamburg,DE,North,105500.0,10481,43861.0,returns|cross-dock,chilled,N,manual,2.8,1.7,65.0,20.2
+WARI0046,WH-FRA-004,81 Harbour Way,Frankfurt,DE,Central,125100.0,10988,42586.0,cross-dock|labelling|pick/pack,chilled,Y,semi-auto,1.7,2.2,58.0,34.72
+WARI0047,WH-LHR-003,184 Market Boulevard,London,GB,South,284700.0,26693,121624.0,bonded storage|pick/pack|returns,ambient,N,manual,5.4,3.2,23.0,22.25
+WARI0048,WH-ORD-004,2 Harbour Way,Chicago,US,Central,71600.0,5168,26412.0,bonded storage|labelling,ambient,N,manual,3.1,2.1,41.0,13.25
+WARI0049,WH-DXB-002,91 Harbour Way,Dubai,AE,Central,115500.0,10277,42692.0,labelling|kitting,ambient,N,full-auto,0.9,1.0,33.0,23.98
+WARI0050,WH-LHR-004,30 Airport Road,London,GB,South,93400.0,7864,36172.0,bonded storage|returns|cross-dock|kitting,chilled,N,semi-auto,1.2,1.0,68.0,20.55
+WARI0051,WH-ORD-005,195 Ring Road,Chicago,US,Central,66000.0,6071,28251.0,returns|pick/pack,ambient,N,semi-auto,1.8,1.2,66.0,31.66
+WARI0052,WH-LAX-002,62 Market Boulevard,Los Angeles,US,West,92000.0,9665,31727.0,pick/pack,frozen,N,full-auto,0.6,0.6,54.0,32.3
+WARI0053,WH-DEL-003,148 Industrial Road,Delhi,IN,North,140100.0,12624,62592.0,returns|bonded storage|pick/pack,ambient,N,semi-auto,1.4,1.5,33.0,6.83
+WARI0054,WH-LHR-005,138 Harbour Way,London,GB,South,134500.0,11953,57196.0,labelling|cross-dock,chilled,N,semi-auto,1.2,1.5,58.0,29.02
+WARI0055,WH-DXB-003,223 Airport Road,Dubai,AE,Central,291100.0,21161,104206.0,bonded storage|kitting,ambient,N,full-auto,0.8,0.7,38.0,14.68
+WARI0056,WH-MAA-004,19 Harbour Way,Chennai,IN,South,70800.0,5257,21526.0,returns,frozen,N,manual,3.0,2.5,43.0,11.03
+WARI0057,WH-MAA-005,115 Industrial Road,Chennai,IN,South,129200.0,14315,42149.0,labelling|kitting|pick/pack,ambient,Y,semi-auto,1.4,1.1,70.0,7.06
+WARI0058,WH-LHR-006,214 Ring Road,London,GB,South,47500.0,4573,18209.0,labelling|bonded storage|pick/pack|returns,ambient,Y,semi-auto,1.8,1.2,52.0,17.8
+WARI0059,WH-BLR-002,127 Harbour Way,Bangalore,IN,South,103900.0,8745,44116.0,returns|labelling|kitting|pick/pack,ambient,N,semi-auto,1.8,1.5,32.0,5.0
+WARI0060,WH-LHR-007,230 Industrial Road,London,GB,South,37300.0,2976,16465.0,returns|bonded storage|cross-dock|kitting,ambient,N,manual,3.9,2.3,15.0,14.63
+WARI0061,WH-PNQ-002,58 Airport Road,Pune,IN,West,152800.0,13595,54544.0,labelling|bonded storage|cross-dock|kitting,ambient,Y,full-auto,0.7,0.6,51.0,11.38
+WARI0062,WH-HAM-003,115 Industrial Road,Hamburg,DE,North,390000.0,31050,119410.0,labelling|pick/pack,ambient,N,semi-auto,1.8,1.1,50.0,17.48
+WARI0063,WH-HYD-003,192 Market Boulevard,Hyderabad,IN,South,225600.0,17911,91544.0,pick/pack|kitting|cross-dock,ambient,N,manual,2.5,2.8,20.0,4.77
+WARI0064,WH-AMD-002,107 Harbour Way,Ahmedabad,IN,West,83400.0,6642,28917.0,returns|pick/pack,ambient,N,full-auto,1.1,0.5,53.0,7.71
+WARI0065,WH-PVG-002,60 Ring Road,Shanghai,CN,East,216700.0,21119,84317.0,cross-dock,ambient,N,semi-auto,2.6,1.9,31.0,10.53
+WARI0066,WH-NRT-001,27 Harbour Way,Tokyo,JP,East,38700.0,4283,13953.0,labelling|kitting|bonded storage,chilled,N,full-auto,0.9,0.4,42.0,26.17
+WARI0067,WH-SZX-002,203 Ring Road,Shenzhen,CN,South,148900.0,14933,58762.0,labelling,ambient,N,semi-auto,1.3,2.0,14.0,11.47
+WARI0068,WH-PNQ-003,34 Market Boulevard,Pune,IN,West,649000.0,60324,218936.0,kitting|bonded storage|cross-dock,ambient,N,manual,3.4,2.0,53.0,7.27
+WARI0069,WH-PVG-003,32 Ring Road,Shanghai,CN,East,147900.0,13159,47846.0,cross-dock,chilled,Y,manual,3.2,2.4,18.0,18.02
+WARI0070,WH-HYD-004,93 Airport Road,Hyderabad,IN,South,90800.0,9616,29581.0,bonded storage|labelling,frozen,N,semi-auto,1.8,1.2,58.0,14.6
+WARI0071,WH-MUC-002,223 Ring Road,Munich,DE,South,86600.0,6942,37902.0,labelling|bonded storage,ambient,N,manual,2.0,2.0,36.0,17.92
+WARI0072,WH-PNQ-004,139 Industrial Road,Pune,IN,West,132700.0,13659,57088.0,kitting|bonded storage|returns,ambient,N,full-auto,0.6,0.5,64.0,8.25
+WARI0073,WH-LHR-008,87 Ring Road,London,GB,South,105800.0,10141,45280.0,returns|cross-dock,ambient,N,full-auto,1.2,0.8,48.0,20.12
+WARI0074,WH-NRT-002,220 Harbour Way,Tokyo,JP,East,78100.0,7361,30618.0,bonded storage,ambient,Y,full-auto,0.5,0.5,76.0,18.8
+WARI0075,WH-PEK-002,68 Market Boulevard,Beijing,CN,North,97900.0,8199,35372.0,kitting|returns,ambient,N,semi-auto,1.4,1.5,57.0,8.45
+WARI0076,WH-ATL-001,7 Airport Road,Atlanta,US,South,34000.0,2680,11331.0,labelling|pick/pack|returns,chilled,Y,manual,2.0,3.1,26.0,36.17
+WARI0077,WH-RTM-001,86 Ring Road,Rotterdam,NL,West,182100.0,17264,72428.0,returns,ambient,N,manual,1.9,1.7,57.0,14.96
+WARI0078,WH-ORD-006,151 Harbour Way,Chicago,US,Central,231100.0,17518,80402.0,kitting|pick/pack|bonded storage,ambient,N,manual,2.8,2.3,47.0,14.71
+WARI0079,WH-ORD-007,214 Airport Road,Chicago,US,Central,176900.0,16411,68864.0,cross-dock,ambient,N,manual,3.4,1.7,31.0,11.86
+WARI0080,WH-BLR-003,149 Market Boulevard,Bangalore,IN,South,85100.0,6527,30086.0,cross-dock|bonded storage|labelling,chilled,N,full-auto,0.8,0.7,60.0,10.98
+WARI0081,WH-NRT-003,140 Industrial Road,Tokyo,JP,East,139900.0,14283,42276.0,kitting|labelling,chilled,N,manual,2.5,2.4,44.0,23.76
+WARI0082,WH-MAA-006,173 Harbour Way,Chennai,IN,South,144800.0,13419,56936.0,pick/pack|bonded storage,ambient,N,full-auto,1.2,0.7,43.0,7.81
+WARI0083,WH-BSB-001,50 Ring Road,Brasilia,BR,Central,88100.0,7397,39513.0,cross-dock,chilled,Y,semi-auto,2.8,2.0,8.0,12.45
+WARI0084,WH-DXB-004,213 Industrial Road,Dubai,AE,Central,243300.0,21124,90288.0,kitting,ambient,Y,semi-auto,1.3,1.4,31.0,24.34
+WARI0085,WH-RTM-002,141 Harbour Way,Rotterdam,NL,West,195600.0,18096,63127.0,kitting|cross-dock|labelling|bonded storage,ambient,N,manual,4.0,2.3,8.0,15.56
+WARI0086,WH-HAM-004,127 Ring Road,Hamburg,DE,North,219400.0,21805,90385.0,labelling|cross-dock|pick/pack|bonded storage,ambient,Y,semi-auto,1.5,1.4,47.0,15.56
+WARI0087,WH-CCU-002,154 Market Boulevard,Kolkata,IN,East,136900.0,11879,51417.0,bonded storage|returns|kitting,ambient,N,semi-auto,1.7,1.2,22.0,7.59
+WARI0088,WH-BER-002,24 Industrial Road,Berlin,DE,East,38000.0,4011,15435.0,cross-dock|labelling|pick/pack|returns,frozen,N,full-auto,0.8,0.6,76.0,35.84
+WARI0089,WH-MAN-002,151 Market Boulevard,Manchester,GB,North,22900.0,2088,9906.0,bonded storage|kitting|cross-dock,chilled,N,full-auto,1.1,0.8,57.0,33.43
+WARI0090,WH-HAM-005,29 Industrial Road,Hamburg,DE,North,77100.0,8247,26357.0,pick/pack|cross-dock|returns,chilled,N,semi-auto,0.9,1.1,49.0,29.16
+WARI0091,WH-AMD-003,120 Airport Road,Ahmedabad,IN,West,60200.0,5391,20380.0,kitting|labelling|bonded storage|pick/pack,ambient,N,manual,3.0,2.3,23.0,8.52
+WARI0092,WH-PVG-004,197 Ring Road,Shanghai,CN,East,103800.0,7517,38449.0,cross-dock|bonded storage|returns|pick/pack,frozen,N,full-auto,0.9,1.0,50.0,19.07
+WARI0093,WH-DEL-004,36 Industrial Road,Delhi,IN,North,48400.0,4238,15161.0,labelling|bonded storage|returns,ambient,N,full-auto,0.6,0.5,82.0,6.54
+WARI0094,WH-DXB-005,97 Industrial Road,Dubai,AE,Central,48700.0,4078,15342.0,cross-dock|pick/pack|kitting,ambient,N,manual,3.3,2.2,10.0,15.47
+WARI0095,WH-WUH-001,151 Airport Road,Wuhan,CN,Central,26100.0,2264,9805.0,pick/pack|bonded storage|kitting|returns,frozen,N,semi-auto,1.8,1.1,14.0,11.95
+WARI0096,WH-PNQ-005,155 Market Boulevard,Pune,IN,West,41200.0,4086,14811.0,cross-dock|labelling,chilled,N,full-auto,0.8,0.8,31.0,10.85
+WARI0097,WH-PNQ-006,39 Market Boulevard,Pune,IN,West,79400.0,8319,28570.0,bonded storage|cross-dock,chilled,N,semi-auto,1.8,1.4,30.0,13.13
+WARI0098,WH-LHR-009,80 Ring Road,London,GB,South,71700.0,6717,28418.0,bonded storage|cross-dock,frozen,N,semi-auto,1.1,1.5,33.0,31.57
+WARI0099,WH-JFK-002,5 Airport Road,New York,US,East,224600.0,19407,98708.0,kitting,ambient,N,semi-auto,1.2,0.9,52.0,19.08
+WARI0100,WH-PVG-005,191 Airport Road,Shanghai,CN,East,86500.0,6925,38078.0,pick/pack|labelling|cross-dock,ambient,Y,manual,1.9,2.0,47.0,14.33
+WARI0101,WH-PVG-006,195 Ring Road,Shanghai,CN,East,35300.0,2884,12719.0,cross-dock,ambient,N,semi-auto,2.6,1.7,31.0,10.01
+WARI0102,WH-SZX-003,128 Harbour Way,Shenzhen,CN,South,88800.0,7633,35299.0,cross-dock|labelling|bonded storage|returns,ambient,N,full-auto,0.7,0.5,72.0,10.99
+WARI0103,WH-DEL-005,234 Industrial Road,Delhi,IN,North,151200.0,14035,54424.0,kitting|bonded storage|returns,frozen,N,full-auto,0.5,0.8,62.0,14.97
+WARI0104,WH-FRA-005,27 Airport Road,Frankfurt,DE,Central,20700.0,2011,8527.0,kitting|bonded storage,ambient,N,semi-auto,1.5,1.0,40.0,14.86
+WARI0105,WH-LHR-010,153 Industrial Road,London,GB,South,254100.0,19986,95493.0,pick/pack|bonded storage|kitting|cross-dock,ambient,N,full-auto,0.6,0.9,54.0,16.77
+WARI0106,WH-DXB-006,48 Harbour Way,Dubai,AE,Central,145900.0,10848,46535.0,labelling|cross-dock|bonded storage|pick/pack,chilled,N,manual,2.5,2.0,48.0,21.11
+WARI0107,WH-FRA-006,84 Ring Road,Frankfurt,DE,Central,289100.0,23778,110451.0,kitting|labelling,frozen,Y,manual,2.3,2.9,14.0,39.4
+WARI0108,WH-BLR-004,11 Airport Road,Bangalore,IN,South,151500.0,15943,67998.0,returns|cross-dock|labelling,chilled,Y,semi-auto,1.0,1.0,60.0,13.91
+WARI0109,WH-CGN-002,34 Industrial Road,Cologne,DE,West,80400.0,6198,27404.0,kitting|pick/pack,ambient,N,manual,3.5,1.8,8.0,17.18
+WARI0110,WH-SZX-004,88 Industrial Road,Shenzhen,CN,South,104000.0,8700,43173.0,cross-dock|kitting|returns,ambient,N,full-auto,0.6,0.5,70.0,13.96
+WARI0111,WH-RTM-003,137 Harbour Way,Rotterdam,NL,West,77400.0,6311,26551.0,pick/pack|cross-dock|labelling,chilled,Y,manual,3.8,2.8,36.0,25.09
+WARI0112,WH-LHR-011,117 Harbour Way,London,GB,South,194100.0,15576,79350.0,labelling,chilled,N,full-auto,0.5,0.5,49.0,31.26
+WARI0113,WH-ORD-008,234 Ring Road,Chicago,US,Central,62900.0,5562,23354.0,cross-dock|bonded storage,ambient,N,full-auto,0.7,0.5,83.0,16.66
+WARI0114,WH-PEK-003,192 Ring Road,Beijing,CN,North,137700.0,11922,56069.0,pick/pack|cross-dock|bonded storage|returns,frozen,N,manual,2.8,2.6,45.0,20.36
+WARI0115,WH-CGN-003,13 Industrial Road,Cologne,DE,West,242700.0,22979,103142.0,kitting|pick/pack|returns,chilled,N,manual,3.7,1.9,31.0,19.86
+WARI0116,WH-PNQ-007,7 Industrial Road,Pune,IN,West,127600.0,10516,38629.0,kitting,chilled,Y,semi-auto,1.3,1.1,74.0,10.46
+WARI0117,WH-AMD-004,217 Ring Road,Ahmedabad,IN,West,114900.0,10017,45544.0,labelling|returns|kitting,ambient,N,full-auto,0.8,0.6,53.0,7.8
+WARI0118,WH-SIN-006,127 Airport Road,Singapore,SG,Central,146000.0,13633,45288.0,labelling|cross-dock|returns,ambient,N,semi-auto,1.3,1.0,67.0,20.74
+WARI0119,WH-DXB-007,236 Harbour Way,Dubai,AE,Central,67400.0,6643,29829.0,returns|pick/pack,chilled,N,semi-auto,1.9,1.9,56.0,26.5
+WARI0120,WH-SIN-007,10 Market Boulevard,Singapore,SG,Central,23800.0,1964,8997.0,returns|kitting|cross-dock,ambient,N,full-auto,0.9,0.6,48.0,23.0
+WARI0121,WH-LAX-003,220 Market Boulevard,Los Angeles,US,West,54500.0,4849,18739.0,bonded storage|kitting|returns,ambient,N,full-auto,0.6,0.3,74.0,16.28
+WARI0122,WH-MUC-003,161 Market Boulevard,Munich,DE,South,63100.0,6300,25323.0,cross-dock|labelling|kitting|bonded storage,ambient,N,manual,2.5,2.1,14.0,14.54
+WARI0123,WH-HYD-005,115 Harbour Way,Hyderabad,IN,South,138300.0,10722,55637.0,labelling|returns|pick/pack,frozen,N,semi-auto,1.2,1.0,62.0,21.27
+WARI0124,WH-SIN-008,65 Market Boulevard,Singapore,SG,Central,58100.0,4962,21409.0,returns,frozen,N,full-auto,0.9,0.6,77.0,24.55
+WARI0125,WH-ORD-009,122 Airport Road,Chicago,US,Central,63600.0,5229,27663.0,labelling|cross-dock|pick/pack|kitting,ambient,Y,manual,3.1,2.8,35.0,15.11
+WARI0126,WH-LAX-004,167 Airport Road,Los Angeles,US,West,185400.0,15693,82426.0,kitting|bonded storage,ambient,N,manual,3.2,2.6,35.0,17.47
+WARI0127,WH-ORD-010,54 Market Boulevard,Chicago,US,Central,143900.0,11869,53086.0,pick/pack|returns|labelling,chilled,N,manual,4.1,2.2,26.0,24.75
+WARI0128,WH-BOM-003,199 Harbour Way,Mumbai,IN,West,254100.0,26905,103436.0,kitting|bonded storage|pick/pack,chilled,N,manual,3.6,2.5,59.0,11.85
+WARI0129,WH-FRA-007,204 Market Boulevard,Frankfurt,DE,Central,101800.0,9760,30641.0,returns|kitting|labelling,ambient,N,full-auto,0.7,0.6,44.0,17.85
+WARI0130,WH-CGN-004,153 Market Boulevard,Cologne,DE,West,37500.0,2917,12983.0,returns|kitting|pick/pack,ambient,Y,manual,3.4,1.9,27.0,27.15
+WARI0131,WH-BOM-004,123 Harbour Way,Mumbai,IN,West,488100.0,37570,207576.0,returns,frozen,N,full-auto,0.5,0.5,74.0,13.95
+WARI0132,WH-ORD-011,217 Market Boulevard,Chicago,US,Central,167800.0,18135,53466.0,returns|bonded storage,ambient,N,semi-auto,1.2,1.3,51.0,18.81
+WARI0133,WH-MTY-003,87 Harbour Way,Monterrey,MX,North,72600.0,5731,22150.0,pick/pack|returns|labelling|bonded storage,chilled,N,manual,2.4,1.3,80.0,13.79
+WARI0134,WH-FRA-008,149 Industrial Road,Frankfurt,DE,Central,200900.0,19822,80910.0,returns,ambient,N,full-auto,0.6,0.6,91.0,10.76
+WARI0135,WH-ATL-002,107 Ring Road,Atlanta,US,South,125900.0,9556,44838.0,pick/pack,ambient,N,semi-auto,1.8,1.0,54.0,13.76
+WARI0136,WH-SZX-005,75 Industrial Road,Shenzhen,CN,South,257800.0,23573,111660.0,returns,chilled,N,manual,2.4,2.4,52.0,9.44
+WARI0137,WH-ORD-012,222 Ring Road,Chicago,US,Central,129100.0,12305,57425.0,cross-dock|labelling|bonded storage,frozen,Y,full-auto,1.0,0.8,65.0,26.58
+WARI0138,WH-BLR-005,61 Airport Road,Bangalore,IN,South,81800.0,7822,28775.0,bonded storage,chilled,N,full-auto,1.2,0.7,54.0,11.1
+WARI0139,WH-LHR-012,153 Harbour Way,London,GB,South,133100.0,10718,59353.0,pick/pack|bonded storage|kitting|returns,chilled,N,manual,3.4,1.6,55.0,31.0
+WARI0140,WH-LHR-013,67 Ring Road,London,GB,South,216600.0,17462,87559.0,returns|pick/pack,chilled,N,semi-auto,1.0,1.5,36.0,34.12
+WARI0141,WH-DXB-008,145 Airport Road,Dubai,AE,Central,63100.0,5258,23152.0,returns|cross-dock|labelling,ambient,N,semi-auto,1.7,1.2,35.0,28.77
+WARI0142,WH-AMD-005,182 Industrial Road,Ahmedabad,IN,West,114000.0,8286,43553.0,returns|bonded storage|pick/pack|cross-dock,ambient,N,manual,2.3,1.5,64.0,7.79
+WARI0143,WH-PVG-007,108 Ring Road,Shanghai,CN,East,47300.0,4486,20586.0,pick/pack|bonded storage|returns|kitting,frozen,N,manual,2.3,1.5,43.0,18.62
+WARI0144,WH-HAM-006,104 Harbour Way,Hamburg,DE,North,153900.0,12756,48459.0,labelling,chilled,N,manual,2.1,3.0,66.0,19.52
+WARI0145,WH-SIN-009,118 Ring Road,Singapore,SG,Central,114000.0,10178,40216.0,bonded storage|cross-dock,ambient,N,manual,2.8,1.9,49.0,14.23
+WARI0146,WH-SIN-010,129 Airport Road,Singapore,SG,Central,171200.0,14461,61173.0,returns|bonded storage|kitting,chilled,N,semi-auto,1.3,1.8,16.0,30.65
+WARI0147,WH-ATL-003,123 Industrial Road,Atlanta,US,South,222300.0,22837,80315.0,pick/pack|labelling|bonded storage|returns,ambient,N,semi-auto,1.2,1.7,20.0,25.58
+WARI0148,WH-LHR-014,39 Ring Road,London,GB,South,69000.0,5083,26998.0,returns,frozen,N,manual,2.3,3.0,19.0,43.67
+WARI0149,WH-PEK-004,143 Industrial Road,Beijing,CN,North,125300.0,9376,41232.0,bonded storage|cross-dock|labelling,ambient,N,semi-auto,0.9,1.7,64.0,8.61
+WARI0150,WH-DXB-009,182 Harbour Way,Dubai,AE,Central,129000.0,9364,49956.0,kitting,ambient,N,full-auto,0.7,0.4,82.0,13.8
+WARI0151,WH-SIN-011,176 Ring Road,Singapore,SG,Central,69900.0,5512,30821.0,labelling|pick/pack|bonded storage,ambient,N,manual,2.0,2.6,40.0,12.09
+WARI0152,WH-LHR-015,159 Ring Road,London,GB,South,54700.0,4373,20340.0,returns|kitting|cross-dock,frozen,N,semi-auto,1.2,1.0,60.0,32.5
+WARI0153,WH-PVG-008,95 Ring Road,Shanghai,CN,East,320500.0,34589,116175.0,bonded storage|cross-dock|labelling|returns,ambient,N,semi-auto,1.9,1.2,41.0,14.39
+WARI0154,WH-SZX-006,128 Ring Road,Shenzhen,CN,South,82000.0,7315,26043.0,kitting,frozen,N,semi-auto,1.6,1.6,56.0,16.69
+WARI0155,WH-BLR-006,189 Ring Road,Bangalore,IN,South,81700.0,8904,33540.0,pick/pack|returns,ambient,Y,manual,2.8,1.7,38.0,6.73
+WARI0156,WH-CGN-005,34 Market Boulevard,Cologne,DE,West,92000.0,6748,37210.0,pick/pack|cross-dock|labelling|returns,ambient,N,semi-auto,1.3,1.5,59.0,16.52
+WARI0157,WH-GRU-003,115 Market Boulevard,Sao Paulo,BR,South,156700.0,13112,62299.0,returns|kitting|pick/pack|bonded storage,chilled,N,manual,2.7,2.0,37.0,13.8
+WARI0158,WH-JFK-003,112 Harbour Way,New York,US,East,78800.0,8470,34974.0,labelling|bonded storage|pick/pack|cross-dock,ambient,N,semi-auto,1.2,1.4,32.0,17.65
+WARI0159,WH-ATL-004,152 Market Boulevard,Atlanta,US,South,63600.0,5303,22818.0,returns,chilled,N,manual,2.7,2.1,69.0,15.74
+WARI0160,WH-SZX-007,173 Industrial Road,Shenzhen,CN,South,122400.0,10009,47129.0,labelling,chilled,N,semi-auto,1.2,1.0,52.0,11.97
+WARI0161,WH-JFK-004,53 Ring Road,New York,US,East,180200.0,12960,78534.0,bonded storage,chilled,N,manual,2.9,1.6,36.0,24.09
+WARI0162,WH-PNQ-008,45 Airport Road,Pune,IN,West,151400.0,12329,62026.0,cross-dock|labelling,ambient,N,manual,4.5,2.8,15.0,8.07
+WARI0163,WH-GRU-004,37 Market Boulevard,Sao Paulo,BR,South,71100.0,5454,28205.0,labelling,chilled,N,manual,2.9,1.9,30.0,13.01
+WARI0164,WH-BOM-005,153 Airport Road,Mumbai,IN,West,51200.0,3976,20421.0,kitting|pick/pack|bonded storage|returns,chilled,N,semi-auto,1.2,1.3,34.0,11.96
+WARI0165,WH-CCU-003,143 Ring Road,Kolkata,IN,East,55900.0,4432,19064.0,labelling|kitting|cross-dock,ambient,N,manual,3.6,2.6,8.0,6.74
+WARI0166,WH-PEK-005,43 Industrial Road,Beijing,CN,North,138500.0,14519,43600.0,labelling|kitting|bonded storage,chilled,Y,manual,2.9,2.2,13.0,17.26
+WARI0167,WH-RTM-004,144 Airport Road,Rotterdam,NL,West,159300.0,14930,48776.0,labelling,ambient,N,manual,3.1,2.2,34.0,18.52
+WARI0168,WH-MAA-007,188 Harbour Way,Chennai,IN,South,78400.0,6140,31319.0,labelling|cross-dock|pick/pack,ambient,N,manual,3.1,1.5,54.0,7.94
+WARI0169,WH-JFK-005,36 Harbour Way,New York,US,East,75000.0,5571,27962.0,bonded storage|cross-dock|kitting|labelling,ambient,N,full-auto,0.5,0.3,92.0,20.44
+WARI0170,WH-MAN-003,50 Market Boulevard,Manchester,GB,North,47200.0,4811,20446.0,pick/pack|cross-dock|labelling,frozen,N,semi-auto,2.0,1.0,35.0,37.1
+WARI0171,WH-HYD-006,53 Industrial Road,Hyderabad,IN,South,104800.0,11648,31871.0,labelling|pick/pack|cross-dock,chilled,N,semi-auto,1.7,0.9,18.0,10.24
+WARI0172,WH-BOM-006,159 Industrial Road,Mumbai,IN,West,177700.0,13410,70207.0,kitting|bonded storage|pick/pack|cross-dock,ambient,N,full-auto,0.6,0.7,46.0,6.51
+WARI0173,WH-DEL-006,215 Airport Road,Delhi,IN,North,68500.0,6731,22356.0,kitting,chilled,N,manual,2.4,1.7,65.0,15.04
+WARI0174,WH-GRU-005,13 Industrial Road,Sao Paulo,BR,South,229100.0,19695,84104.0,bonded storage,ambient,Y,full-auto,0.9,0.8,53.0,14.4
+WARI0175,WH-RTM-005,206 Ring Road,Rotterdam,NL,West,52800.0,3780,22533.0,returns|kitting,ambient,N,full-auto,0.7,0.6,64.0,22.04
+WARI0176,WH-HAM-007,99 Ring Road,Hamburg,DE,North,63100.0,4956,22668.0,returns,ambient,Y,manual,4.0,3.8,20.0,21.93
+WARI0177,WH-GRU-006,200 Airport Road,Sao Paulo,BR,South,98500.0,10040,37116.0,returns|kitting|labelling,chilled,N,manual,3.3,2.8,50.0,11.94
+WARI0178,WH-BLR-007,199 Ring Road,Bangalore,IN,South,122600.0,8992,51010.0,bonded storage,ambient,N,semi-auto,1.2,0.8,51.0,7.44
+WARI0179,WH-DEL-007,155 Harbour Way,Delhi,IN,North,92300.0,9163,27959.0,returns,chilled,Y,manual,2.9,2.0,65.0,10.87
+WARI0180,WH-BER-003,59 Harbour Way,Berlin,DE,East,132200.0,10072,39805.0,kitting,frozen,Y,manual,2.8,1.7,35.0,31.07
+WARI0181,WH-LHR-016,7 Airport Road,London,GB,South,128600.0,14200,53459.0,labelling|cross-dock|returns,ambient,N,full-auto,0.8,0.5,42.0,14.87
+WARI0182,WH-BOM-007,41 Market Boulevard,Mumbai,IN,West,252300.0,24789,90925.0,bonded storage,frozen,Y,full-auto,1.2,1.2,9.0,15.65
+WARI0183,WH-ORD-013,77 Ring Road,Chicago,US,Central,115600.0,12098,49350.0,returns|bonded storage|kitting|cross-dock,ambient,N,semi-auto,1.5,1.3,56.0,18.76
+WARI0184,WH-MAA-008,185 Market Boulevard,Chennai,IN,South,87100.0,7392,36745.0,bonded storage|kitting,chilled,N,manual,2.0,2.5,39.0,9.61
+WARI0185,WH-SIN-012,171 Industrial Road,Singapore,SG,Central,145600.0,12117,60135.0,cross-dock|bonded storage,frozen,N,full-auto,0.9,0.6,36.0,28.64
+WARI0186,WH-AMD-006,126 Industrial Road,Ahmedabad,IN,West,31700.0,2526,14103.0,kitting|labelling|pick/pack|bonded storage,ambient,N,semi-auto,2.0,1.3,54.0,8.0
+WARI0187,WH-PVG-009,8 Harbour Way,Shanghai,CN,East,42000.0,4012,15883.0,bonded storage|labelling|pick/pack|cross-dock,chilled,N,full-auto,0.6,0.7,59.0,14.59
+WARI0188,WH-DEL-008,29 Harbour Way,Delhi,IN,North,206100.0,14992,66747.0,cross-dock|kitting,chilled,Y,full-auto,1.0,0.5,50.0,10.23
+WARI0189,WH-FRA-009,222 Airport Road,Frankfurt,DE,Central,75400.0,8311,26819.0,labelling,ambient,N,semi-auto,1.3,1.4,41.0,16.79
+WARI0190,WH-BOM-008,172 Market Boulevard,Mumbai,IN,West,62800.0,5929,27192.0,kitting|pick/pack,frozen,N,semi-auto,2.3,2.2,24.0,11.24
+WARI0191,WH-GRU-007,219 Airport Road,Sao Paulo,BR,South,149400.0,16075,59633.0,returns,ambient,N,semi-auto,1.4,1.6,56.0,11.19
+WARI0192,WH-CTU-002,130 Industrial Road,Chengdu,CN,West,100400.0,9262,39144.0,returns,chilled,N,semi-auto,1.8,1.6,39.0,13.57
+WARI0193,WH-PVG-010,14 Ring Road,Shanghai,CN,East,214200.0,15602,66113.0,bonded storage|labelling|pick/pack,ambient,N,semi-auto,2.1,1.5,31.0,8.99
+WARI0194,WH-LAX-005,187 Industrial Road,Los Angeles,US,West,82100.0,7812,33288.0,pick/pack,ambient,N,manual,4.1,2.8,42.0,19.24
+WARI0195,WH-DEL-009,237 Market Boulevard,Delhi,IN,North,267600.0,25422,107301.0,kitting|returns|cross-dock|pick/pack,chilled,N,manual,3.3,1.7,25.0,14.23
+WARI0196,WH-DFW-001,123 Harbour Way,Dallas,US,South,86000.0,8222,35974.0,labelling|cross-dock,chilled,N,semi-auto,1.2,1.9,26.0,26.26
+WARI0197,WH-PNQ-009,21 Airport Road,Pune,IN,West,210500.0,16033,87114.0,bonded storage|cross-dock|returns|kitting,chilled,N,manual,2.3,1.7,30.0,10.19
+WARI0198,WH-BER-004,153 Industrial Road,Berlin,DE,East,116800.0,9779,42374.0,returns|cross-dock|bonded storage|kitting,ambient,N,semi-auto,1.4,1.7,19.0,18.95
+WARI0199,WH-BLR-008,182 Market Boulevard,Bangalore,IN,South,62000.0,5593,19695.0,bonded storage|cross-dock|pick/pack|kitting,ambient,N,semi-auto,1.2,0.8,31.0,7.79
+WARI0200,WH-PVG-011,199 Ring Road,Shanghai,CN,East,104400.0,9637,35305.0,kitting|returns,chilled,N,full-auto,0.8,0.6,59.0,15.65
+WARI0201,WH-RTM-006,180 Airport Road,Rotterdam,NL,West,118600.0,9553,40613.0,returns|kitting|pick/pack|labelling,ambient,Y,full-auto,0.8,0.6,64.0,20.57
+WARI0202,WH-SEA-002,234 Harbour Way,Seattle,US,West,102800.0,7389,45568.0,bonded storage|pick/pack|returns|cross-dock,ambient,N,manual,1.9,1.9,34.0,16.89
+WARI0203,WH-BOM-009,92 Ring Road,Mumbai,IN,West,63600.0,5652,22355.0,kitting|pick/pack|bonded storage|cross-dock,ambient,N,manual,2.2,1.7,43.0,9.45
+WARI0204,WH-PVG-012,177 Airport Road,Shanghai,CN,East,299900.0,29619,95472.0,returns|pick/pack,chilled,Y,manual,3.0,2.2,22.0,13.09
+WARI0205,WH-GIG-002,173 Harbour Way,Rio de Janeiro,BR,East,130400.0,11873,57974.0,returns|cross-dock|pick/pack|bonded storage,ambient,Y,semi-auto,1.3,1.1,28.0,8.54
+WARI0206,WH-BSB-002,92 Industrial Road,Brasilia,BR,Central,23500.0,2377,9674.0,kitting|returns,ambient,N,manual,3.1,1.9,58.0,11.72
+WARI0207,WH-DFW-002,214 Harbour Way,Dallas,US,South,126900.0,10311,44774.0,labelling|returns|cross-dock,ambient,Y,full-auto,0.6,0.6,61.0,19.11
+WARI0208,WH-FRA-010,58 Market Boulevard,Frankfurt,DE,Central,156900.0,17219,47212.0,bonded storage|cross-dock|pick/pack|returns,ambient,N,full-auto,0.8,0.8,57.0,16.95
+WARI0209,WH-JFK-006,163 Market Boulevard,New York,US,East,27100.0,2417,8139.0,cross-dock|labelling,chilled,N,manual,3.5,2.3,47.0,26.17
+WARI0210,WH-GRU-008,98 Harbour Way,Sao Paulo,BR,South,66800.0,7309,24645.0,pick/pack|cross-dock,ambient,N,manual,2.2,2.3,60.0,9.23
+WARI0211,WH-PNQ-010,67 Ring Road,Pune,IN,West,210100.0,22907,90267.0,pick/pack|cross-dock,ambient,N,manual,2.9,1.9,30.0,7.4
+WARI0212,WH-PVG-013,28 Market Boulevard,Shanghai,CN,East,123100.0,11297,48951.0,pick/pack|cross-dock|kitting|labelling,ambient,N,semi-auto,1.7,1.6,20.0,7.66
+WARI0213,WH-BER-005,2 Market Boulevard,Berlin,DE,East,123200.0,9645,37761.0,labelling|pick/pack|cross-dock|kitting,frozen,N,semi-auto,1.5,1.0,45.0,28.48
+WARI0214,WH-BLR-009,54 Ring Road,Bangalore,IN,South,47500.0,3852,15389.0,bonded storage|kitting,ambient,Y,manual,3.2,1.7,32.0,7.47
+WARI0215,WH-BER-006,172 Ring Road,Berlin,DE,East,60500.0,4479,24719.0,bonded storage|labelling|pick/pack|cross-dock,ambient,Y,full-auto,0.7,0.5,79.0,12.79
+WARI0216,WH-PVG-014,113 Market Boulevard,Shanghai,CN,East,42500.0,3813,15574.0,pick/pack|cross-dock,chilled,N,manual,2.9,5.1,32.0,9.54
+WARI0217,WH-AMD-007,183 Harbour Way,Ahmedabad,IN,West,29300.0,2990,11940.0,cross-dock|pick/pack,chilled,N,full-auto,0.9,0.6,62.0,8.36
+WARI0218,WH-HYD-007,232 Market Boulevard,Hyderabad,IN,South,18300.0,1956,7988.0,kitting|bonded storage|pick/pack|cross-dock,ambient,N,manual,2.2,2.6,22.0,9.74
+WARI0219,WH-FRA-011,37 Market Boulevard,Frankfurt,DE,Central,472900.0,46227,193863.0,cross-dock|returns|bonded storage,chilled,N,manual,4.9,4.4,8.0,38.52
+WARI0220,WH-MEX-001,83 Ring Road,Mexico City,MX,Central,66000.0,5737,26313.0,cross-dock,chilled,N,manual,3.2,2.6,8.0,14.43
+WARI0221,WH-MEX-002,50 Airport Road,Mexico City,MX,Central,134100.0,12906,57219.0,bonded storage|pick/pack|cross-dock,ambient,Y,semi-auto,1.3,1.8,33.0,8.78
+WARI0222,WH-DFW-003,140 Industrial Road,Dallas,US,South,241900.0,18910,88605.0,returns|kitting|cross-dock|labelling,chilled,Y,semi-auto,2.0,1.6,43.0,33.01
+WARI0223,WH-LHR-017,184 Industrial Road,London,GB,South,122100.0,9932,48496.0,bonded storage,ambient,Y,semi-auto,1.3,1.5,56.0,14.05
+WARI0224,WH-LHR-018,52 Harbour Way,London,GB,South,102800.0,9227,43405.0,returns|pick/pack,ambient,N,manual,2.5,2.2,49.0,18.6
+WARI0225,WH-BSB-003,191 Industrial Road,Brasilia,BR,Central,141400.0,11248,60710.0,pick/pack,ambient,N,full-auto,0.6,0.7,63.0,10.43
+WARI0226,WH-CTU-003,10 Industrial Road,Chengdu,CN,West,461100.0,40791,164107.0,cross-dock|bonded storage,ambient,N,semi-auto,1.2,1.7,53.0,9.31
+WARI0227,WH-JFK-007,155 Market Boulevard,New York,US,East,114400.0,12405,40072.0,cross-dock|pick/pack|kitting|returns,frozen,N,full-auto,1.1,0.6,44.0,22.93
+WARI0228,WH-MTY-004,203 Industrial Road,Monterrey,MX,North,39600.0,3123,13159.0,pick/pack,chilled,N,semi-auto,1.4,1.2,45.0,17.04
+WARI0229,WH-LAX-006,220 Airport Road,Los Angeles,US,West,51000.0,4141,21914.0,kitting|cross-dock,chilled,N,semi-auto,1.8,1.2,69.0,23.4
+WARI0230,WH-MAA-009,85 Market Boulevard,Chennai,IN,South,56600.0,4877,21890.0,cross-dock|kitting|labelling|returns,ambient,N,full-auto,1.0,0.9,36.0,6.69
+WARI0231,WH-HAM-008,26 Airport Road,Hamburg,DE,North,95600.0,9819,36849.0,returns|pick/pack|bonded storage,ambient,Y,full-auto,0.7,0.7,57.0,12.93
+WARI0232,WH-MEX-003,120 Ring Road,Mexico City,MX,Central,47200.0,4080,15876.0,cross-dock|returns|bonded storage,chilled,Y,manual,3.4,2.1,43.0,15.36
+WARI0233,WH-CTU-004,112 Ring Road,Chengdu,CN,West,72300.0,7020,25527.0,returns|pick/pack|kitting,frozen,N,manual,3.0,2.2,15.0,20.04
+WARI0234,WH-SZX-008,150 Ring Road,Shenzhen,CN,South,97600.0,7043,30434.0,bonded storage|kitting|returns,ambient,Y,semi-auto,2.4,2.0,37.0,10.92
+WARI0235,WH-LAX-007,139 Industrial Road,Los Angeles,US,West,218500.0,19292,75931.0,labelling|cross-dock|bonded storage|kitting,frozen,N,full-auto,0.8,0.8,28.0,30.33
+WARI0236,WH-DXB-010,48 Industrial Road,Dubai,AE,Central,58400.0,4521,26058.0,bonded storage|kitting|returns|pick/pack,ambient,N,full-auto,0.7,0.6,66.0,16.46
+WARI0237,WH-HYD-008,11 Industrial Road,Hyderabad,IN,South,165500.0,13955,64789.0,labelling|bonded storage,ambient,N,semi-auto,1.2,1.1,47.0,6.69
+WARI0238,WH-BLR-010,232 Industrial Road,Bangalore,IN,South,129400.0,9878,52016.0,returns|kitting,chilled,N,full-auto,0.9,0.7,45.0,12.11
+WARI0239,WH-NRT-004,99 Ring Road,Tokyo,JP,East,177300.0,15658,69500.0,labelling|returns|bonded storage,frozen,Y,semi-auto,1.4,1.3,14.0,33.14
+WARI0240,WH-MUC-004,138 Market Boulevard,Munich,DE,South,20600.0,1731,8192.0,kitting,ambient,N,semi-auto,1.8,1.0,63.0,16.41
+WARI0241,WH-KIX-001,9 Industrial Road,Osaka,JP,West,31200.0,2732,13608.0,kitting|labelling|bonded storage,frozen,Y,semi-auto,1.1,1.3,79.0,25.94
+WARI0242,WH-DEL-010,42 Airport Road,Delhi,IN,North,37400.0,2730,16435.0,bonded storage|cross-dock,ambient,Y,manual,2.7,2.4,30.0,7.22
+WARI0243,WH-SIN-013,118 Airport Road,Singapore,SG,Central,280800.0,29122,86042.0,cross-dock,chilled,N,manual,3.1,2.3,21.0,19.5
+WARI0244,WH-BLR-011,109 Market Boulevard,Bangalore,IN,South,63300.0,5889,21532.0,kitting|cross-dock,chilled,N,semi-auto,1.5,1.3,74.0,10.17
+WARI0245,WH-MAA-010,60 Industrial Road,Chennai,IN,South,48000.0,4087,15668.0,labelling|bonded storage|pick/pack,ambient,Y,manual,2.3,2.1,71.0,6.52
+WARI0246,WH-PNQ-011,192 Market Boulevard,Pune,IN,West,100500.0,10635,43835.0,pick/pack|returns|kitting|cross-dock,ambient,N,manual,3.1,2.0,15.0,7.34
+WARI0247,WH-DEL-011,217 Harbour Way,Delhi,IN,North,462500.0,35029,193902.0,kitting|cross-dock|pick/pack|returns,frozen,N,manual,3.3,2.8,47.0,15.42
+WARI0248,WH-MTY-005,70 Harbour Way,Monterrey,MX,North,67800.0,5074,29778.0,returns|bonded storage,chilled,Y,full-auto,0.9,0.7,17.0,13.2
+WARI0249,WH-CTU-005,166 Industrial Road,Chengdu,CN,West,68600.0,6831,20965.0,labelling|kitting|returns,frozen,N,manual,3.3,2.1,8.0,16.5
+WARI0250,WH-GRU-009,39 Industrial Road,Sao Paulo,BR,South,213700.0,15594,83507.0,bonded storage|pick/pack,ambient,N,semi-auto,1.4,1.5,26.0,9.28
+WARI0251,WH-MAA-011,25 Harbour Way,Chennai,IN,South,129300.0,10715,39742.0,pick/pack|bonded storage|kitting|labelling,ambient,N,manual,2.4,2.9,37.0,7.93
+WARI0252,WH-LHR-019,43 Airport Road,London,GB,South,108900.0,9103,35490.0,labelling|pick/pack|kitting,ambient,N,semi-auto,1.5,1.3,18.0,19.04
+WARI0253,WH-BLR-012,36 Industrial Road,Bangalore,IN,South,78500.0,7310,33212.0,bonded storage|returns|labelling|pick/pack,ambient,N,manual,1.8,1.9,63.0,10.07
+WARI0254,WH-MAA-012,117 Industrial Road,Chennai,IN,South,133800.0,11291,52700.0,bonded storage|pick/pack,frozen,Y,manual,3.6,2.4,32.0,23.53
+WARI0255,WH-NRT-005,51 Market Boulevard,Tokyo,JP,East,16500.0,1606,6281.0,pick/pack,chilled,Y,semi-auto,1.1,1.0,63.0,35.09
+WARI0256,WH-HYD-009,62 Industrial Road,Hyderabad,IN,South,131900.0,14380,40121.0,returns|kitting|bonded storage,frozen,N,semi-auto,2.3,1.4,30.0,14.61
+WARI0257,WH-MAN-004,54 Ring Road,Manchester,GB,North,45300.0,3571,15498.0,returns,ambient,Y,manual,2.2,2.2,30.0,14.52
+WARI0258,WH-GRU-010,154 Harbour Way,Sao Paulo,BR,South,302500.0,21940,106928.0,pick/pack,ambient,N,manual,1.6,1.3,48.0,9.1
+WARI0259,WH-DEL-012,221 Airport Road,Delhi,IN,North,226500.0,23971,82424.0,cross-dock|bonded storage|kitting|pick/pack,frozen,N,full-auto,0.5,0.8,85.0,15.23
+WARI0260,WH-GIG-003,67 Industrial Road,Rio de Janeiro,BR,East,185900.0,15520,59281.0,labelling|kitting|pick/pack|bonded storage,ambient,N,semi-auto,2.1,1.6,40.0,9.0
+WARI0261,WH-PVG-015,59 Ring Road,Shanghai,CN,East,436400.0,42455,146941.0,pick/pack|returns,ambient,Y,full-auto,1.1,0.9,56.0,9.17
+WARI0262,WH-SZX-009,30 Airport Road,Shenzhen,CN,South,699800.0,64355,280400.0,bonded storage,ambient,N,semi-auto,1.6,1.0,34.0,11.15
+WARI0263,WH-RTM-007,236 Airport Road,Rotterdam,NL,West,108500.0,10419,42765.0,cross-dock|kitting|returns,chilled,N,semi-auto,1.4,1.8,28.0,25.22
+WARI0264,WH-WUH-002,197 Market Boulevard,Wuhan,CN,Central,111900.0,11984,39510.0,pick/pack|bonded storage,ambient,N,manual,1.9,2.4,34.0,10.44
+WARI0265,WH-MEX-004,88 Harbour Way,Mexico City,MX,Central,180200.0,12933,63591.0,labelling|bonded storage|kitting|returns,chilled,N,semi-auto,1.5,1.1,52.0,13.05
+WARI0266,WH-GRU-011,6 Market Boulevard,Sao Paulo,BR,South,167700.0,14132,70962.0,kitting|labelling,ambient,N,semi-auto,1.8,1.0,52.0,6.56
+WARI0267,WH-CCU-004,127 Ring Road,Kolkata,IN,East,20500.0,1737,7016.0,cross-dock|labelling|pick/pack|kitting,ambient,N,semi-auto,1.2,1.1,31.0,5.15
+WARI0268,WH-DXB-011,47 Harbour Way,Dubai,AE,Central,89400.0,7522,27705.0,bonded storage|returns|cross-dock,ambient,Y,semi-auto,1.1,1.4,55.0,18.87
+WARI0269,WH-DFW-004,4 Market Boulevard,Dallas,US,South,57700.0,6124,20068.0,pick/pack|labelling|kitting|returns,ambient,N,semi-auto,1.4,1.6,52.0,17.19
+WARI0270,WH-BLR-013,94 Industrial Road,Bangalore,IN,South,144500.0,13158,46654.0,pick/pack|bonded storage,ambient,N,manual,2.7,1.9,48.0,7.92
+WARI0271,WH-JFK-008,159 Harbour Way,New York,US,East,148300.0,10890,50748.0,bonded storage|pick/pack,chilled,N,full-auto,1.2,1.2,55.0,27.74
+WARI0272,WH-BOM-010,188 Airport Road,Mumbai,IN,West,109400.0,9305,38002.0,pick/pack,ambient,N,manual,3.0,1.7,48.0,8.04
+WARI0273,WH-CGN-006,62 Industrial Road,Cologne,DE,West,66300.0,6031,21866.0,returns|bonded storage|kitting|cross-dock,ambient,Y,manual,2.9,3.5,29.0,17.32
+WARI0274,WH-DEL-013,116 Ring Road,Delhi,IN,North,73900.0,7348,25466.0,kitting,ambient,N,semi-auto,1.3,0.7,40.0,9.94
+WARI0275,WH-HYD-010,174 Harbour Way,Hyderabad,IN,South,392600.0,38352,154899.0,pick/pack,ambient,Y,semi-auto,2.0,1.1,57.0,8.03
+WARI0276,WH-GDL-001,237 Industrial Road,Guadalajara,MX,West,20000.0,1533,7695.0,returns,chilled,N,manual,2.5,2.4,67.0,14.32
+WARI0277,WH-BSB-004,221 Industrial Road,Brasilia,BR,Central,911300.0,74689,282066.0,cross-dock,frozen,N,full-auto,0.5,0.8,79.0,16.79
+WARI0278,WH-SZX-010,75 Market Boulevard,Shenzhen,CN,South,401700.0,37743,138140.0,kitting|pick/pack|labelling|cross-dock,frozen,N,semi-auto,1.5,1.8,43.0,14.77
+WARI0279,WH-MTY-006,99 Industrial Road,Monterrey,MX,North,96700.0,7172,35593.0,cross-dock,ambient,N,semi-auto,0.8,1.2,49.0,14.04
+WARI0280,WH-HAM-009,222 Market Boulevard,Hamburg,DE,North,170700.0,18755,51896.0,labelling|bonded storage,chilled,N,semi-auto,1.7,1.0,36.0,30.92
+WARI0281,WH-HAM-010,135 Ring Road,Hamburg,DE,North,100400.0,7837,44646.0,kitting|returns|bonded storage,frozen,Y,full-auto,1.2,0.9,23.0,34.94
+WARI0282,WH-FRA-012,3 Market Boulevard,Frankfurt,DE,Central,96600.0,8290,32394.0,kitting,ambient,N,manual,3.6,2.1,51.0,16.69
+WARI0283,WH-DEL-014,172 Airport Road,Delhi,IN,North,79100.0,5868,31339.0,pick/pack|labelling|bonded storage,chilled,Y,semi-auto,1.3,1.5,35.0,13.08
+WARI0284,WH-LAX-008,111 Airport Road,Los Angeles,US,West,68000.0,5081,21557.0,pick/pack|cross-dock,ambient,Y,full-auto,0.6,0.7,61.0,15.81
+WARI0285,WH-CGN-007,182 Harbour Way,Cologne,DE,West,178700.0,16862,63811.0,returns,frozen,N,manual,2.8,2.6,28.0,38.25
+WARI0286,WH-MUC-005,219 Airport Road,Munich,DE,South,59300.0,6460,17967.0,pick/pack|labelling|kitting,chilled,Y,full-auto,0.8,0.6,72.0,35.39
+WARI0287,WH-MUC-006,89 Industrial Road,Munich,DE,South,113500.0,8496,36345.0,bonded storage|labelling|cross-dock|pick/pack,chilled,Y,manual,3.0,1.6,56.0,25.83
+WARI0288,WH-ORD-014,112 Market Boulevard,Chicago,US,Central,82000.0,6241,26140.0,pick/pack,chilled,N,semi-auto,1.6,1.4,41.0,35.78
+WARI0289,WH-SIN-014,106 Market Boulevard,Singapore,SG,Central,427800.0,43654,168599.0,cross-dock,frozen,N,semi-auto,1.0,1.2,49.0,31.53
+WARI0290,WH-MEX-005,93 Market Boulevard,Mexico City,MX,Central,232700.0,19950,70624.0,cross-dock,ambient,N,manual,3.6,3.7,27.0,6.37
+WARI0291,WH-MAN-005,116 Ring Road,Manchester,GB,North,64800.0,5958,22628.0,returns|labelling|cross-dock|bonded storage,ambient,N,semi-auto,1.3,1.7,44.0,20.63
+WARI0292,WH-LAX-009,149 Airport Road,Los Angeles,US,West,270900.0,21441,88821.0,kitting,ambient,Y,manual,2.6,2.3,28.0,17.15
+WARI0293,WH-JFK-009,2 Harbour Way,New York,US,East,143400.0,10744,57458.0,cross-dock,frozen,N,full-auto,1.0,0.8,64.0,39.24
+WARI0294,WH-KIX-002,208 Harbour Way,Osaka,JP,West,237600.0,19596,72689.0,returns|labelling|cross-dock|kitting,frozen,N,full-auto,0.7,0.7,39.0,26.57
+WARI0295,WH-PNQ-012,209 Industrial Road,Pune,IN,West,212000.0,15423,83435.0,bonded storage|kitting|cross-dock,ambient,Y,semi-auto,1.4,1.3,85.0,6.99
+WARI0296,WH-BLR-014,45 Industrial Road,Bangalore,IN,South,39800.0,4304,15474.0,returns|cross-dock|pick/pack|labelling,ambient,N,semi-auto,1.6,1.1,35.0,10.07
+WARI0297,WH-AMD-008,29 Industrial Road,Ahmedabad,IN,West,162500.0,14795,51498.0,pick/pack|bonded storage|returns|cross-dock,chilled,N,semi-auto,1.6,1.5,63.0,12.25
+WARI0298,WH-CGN-008,170 Airport Road,Cologne,DE,West,104600.0,9738,42346.0,cross-dock,chilled,N,semi-auto,1.8,1.7,41.0,35.41
+WARI0299,WH-DEL-015,228 Industrial Road,Delhi,IN,North,425400.0,41416,141147.0,cross-dock,chilled,N,semi-auto,1.6,1.6,34.0,10.19
+WARI0300,WH-HYD-011,36 Airport Road,Hyderabad,IN,South,56900.0,5265,17869.0,returns|bonded storage|labelling|kitting,chilled,N,semi-auto,1.9,1.0,62.0,18.52
+WARI0301,WH-AMD-009,197 Airport Road,Ahmedabad,IN,West,180500.0,18731,55963.0,labelling|pick/pack|cross-dock,ambient,N,manual,2.5,2.6,48.0,12.14
+WARI0302,WH-PVG-016,228 Airport Road,Shanghai,CN,East,46600.0,4053,20786.0,bonded storage|kitting|returns|pick/pack,ambient,N,manual,2.5,2.7,43.0,11.4
+WARI0303,WH-DXB-012,196 Harbour Way,Dubai,AE,Central,499800.0,47127,170991.0,kitting|returns|cross-dock,ambient,Y,manual,2.1,1.9,32.0,18.05
+WARI0304,WH-MTY-007,132 Harbour Way,Monterrey,MX,North,163800.0,13712,70092.0,pick/pack,chilled,N,full-auto,0.8,0.5,86.0,14.89
+WARI0305,WH-HYD-012,221 Airport Road,Hyderabad,IN,South,75800.0,6810,28720.0,pick/pack,chilled,Y,manual,3.5,3.4,20.0,14.23
+WARI0306,WH-SIN-015,4 Harbour Way,Singapore,SG,Central,301200.0,33384,129037.0,bonded storage,chilled,N,manual,3.8,2.3,20.0,27.61
+WARI0307,WH-CCU-005,207 Ring Road,Kolkata,IN,East,377900.0,32455,158734.0,returns|cross-dock,ambient,N,full-auto,1.1,0.6,41.0,7.18
+WARI0308,WH-SZX-011,166 Airport Road,Shenzhen,CN,South,145800.0,12399,49443.0,cross-dock,chilled,N,full-auto,0.8,0.6,80.0,11.97
+WARI0309,WH-AMD-010,94 Ring Road,Ahmedabad,IN,West,95300.0,7209,35542.0,pick/pack|returns,ambient,N,semi-auto,1.1,0.9,47.0,4.99
+WARI0310,WH-HAM-011,206 Airport Road,Hamburg,DE,North,48400.0,4638,16162.0,returns|labelling|kitting,chilled,N,semi-auto,1.2,1.6,46.0,24.75
+WARI0311,WH-HAM-012,177 Industrial Road,Hamburg,DE,North,54000.0,4247,19115.0,pick/pack,ambient,N,semi-auto,1.7,1.4,50.0,11.59
+WARI0312,WH-MEX-006,191 Ring Road,Mexico City,MX,Central,44400.0,3315,19763.0,bonded storage,ambient,N,semi-auto,1.9,1.4,34.0,8.83
+WARI0313,WH-AMD-011,69 Ring Road,Ahmedabad,IN,West,242300.0,19454,86967.0,pick/pack|bonded storage,chilled,Y,full-auto,0.7,0.7,58.0,15.78
+WARI0314,WH-RTM-008,138 Ring Road,Rotterdam,NL,West,250900.0,26250,79870.0,pick/pack,ambient,N,semi-auto,1.8,2.2,24.0,17.25
+WARI0315,WH-DXB-013,86 Ring Road,Dubai,AE,Central,50400.0,4539,19117.0,labelling,chilled,N,full-auto,1.1,0.9,39.0,21.74
+WARI0316,WH-PVG-017,157 Market Boulevard,Shanghai,CN,East,257900.0,23439,104976.0,labelling|kitting|pick/pack,frozen,Y,semi-auto,1.1,0.9,54.0,16.81
+WARI0317,WH-SIN-016,177 Market Boulevard,Singapore,SG,Central,87500.0,8536,30590.0,pick/pack|kitting|cross-dock,ambient,N,semi-auto,1.5,1.3,45.0,14.87
+WARI0318,WH-ORD-015,155 Market Boulevard,Chicago,US,Central,71800.0,6717,26532.0,cross-dock|labelling|bonded storage|pick/pack,ambient,N,semi-auto,1.3,1.6,46.0,24.59
+WARI0319,WH-PEK-006,211 Market Boulevard,Beijing,CN,North,150400.0,12029,63518.0,returns|cross-dock,frozen,N,manual,3.2,2.4,66.0,16.33
+WARI0320,WH-MAA-013,31 Airport Road,Chennai,IN,South,102500.0,9413,35500.0,bonded storage|pick/pack|labelling,ambient,Y,full-auto,0.8,0.6,50.0,5.39
+WARI0321,WH-LHR-020,132 Airport Road,London,GB,South,30300.0,3031,13046.0,bonded storage|kitting|cross-dock,ambient,N,manual,3.0,2.6,27.0,29.13
+WARI0322,WH-LAX-010,129 Airport Road,Los Angeles,US,West,83800.0,6455,34841.0,cross-dock|pick/pack|bonded storage|kitting,chilled,N,manual,2.3,2.5,44.0,25.27
+WARI0323,WH-MTY-008,179 Airport Road,Monterrey,MX,North,40800.0,3735,16904.0,labelling|pick/pack,ambient,N,full-auto,0.9,0.7,60.0,7.63
+WARI0324,WH-FRA-013,116 Harbour Way,Frankfurt,DE,Central,31700.0,2844,13661.0,cross-dock|labelling,ambient,N,manual,2.6,2.6,45.0,17.53
+WARI0325,WH-GIG-004,61 Harbour Way,Rio de Janeiro,BR,East,69100.0,7331,27085.0,returns|cross-dock,ambient,N,manual,2.1,1.6,44.0,9.35
+WARI0326,WH-AMD-012,61 Airport Road,Ahmedabad,IN,West,101000.0,7807,36971.0,returns|kitting|cross-dock,frozen,N,semi-auto,1.4,1.7,55.0,16.07
+WARI0327,WH-JFK-010,81 Ring Road,New York,US,East,41600.0,4410,17849.0,returns|bonded storage,ambient,Y,semi-auto,1.9,1.6,49.0,16.94
+WARI0328,WH-MAN-006,100 Ring Road,Manchester,GB,North,113000.0,9526,43950.0,returns|pick/pack|bonded storage|cross-dock,ambient,N,manual,2.9,1.6,66.0,11.4
+WARI0329,WH-KIX-003,164 Ring Road,Osaka,JP,West,114800.0,8967,39731.0,labelling|cross-dock,ambient,N,semi-auto,2.1,1.5,55.0,16.88
+WARI0330,WH-BER-007,101 Industrial Road,Berlin,DE,East,177100.0,18397,59068.0,bonded storage|labelling|cross-dock|pick/pack,frozen,Y,manual,4.3,2.1,34.0,39.7
+WARI0331,WH-BOM-011,53 Industrial Road,Mumbai,IN,West,94200.0,8961,33356.0,kitting|cross-dock|labelling|bonded storage,ambient,Y,full-auto,1.1,0.6,79.0,6.91
+WARI0332,WH-ORD-016,33 Ring Road,Chicago,US,Central,179700.0,12884,74218.0,labelling|cross-dock|returns|kitting,frozen,N,semi-auto,1.1,1.0,54.0,38.46
+WARI0333,WH-MAN-007,169 Harbour Way,Manchester,GB,North,191000.0,17005,63415.0,pick/pack|bonded storage,ambient,N,full-auto,0.7,0.5,55.0,21.14
+WARI0334,WH-HAM-013,27 Ring Road,Hamburg,DE,North,36500.0,3067,14608.0,pick/pack|kitting,ambient,N,manual,2.0,1.5,56.0,22.15
+WARI0335,WH-SIN-017,71 Market Boulevard,Singapore,SG,Central,371700.0,27906,135225.0,bonded storage|kitting|pick/pack|labelling,chilled,N,semi-auto,1.4,1.5,54.0,21.33
+WARI0336,WH-DFW-005,51 Airport Road,Dallas,US,South,258300.0,19136,83743.0,kitting|bonded storage|cross-dock,ambient,N,semi-auto,1.8,1.8,14.0,14.52
+WARI0337,WH-DEL-016,21 Harbour Way,Delhi,IN,North,88400.0,8261,35058.0,kitting|pick/pack|returns,ambient,N,manual,4.3,2.8,12.0,7.73
+WARI0338,WH-WUH-003,212 Industrial Road,Wuhan,CN,Central,55200.0,4180,24662.0,bonded storage|cross-dock|pick/pack,frozen,Y,full-auto,0.6,0.5,85.0,12.95
+WARI0339,WH-JFK-011,18 Market Boulevard,New York,US,East,198300.0,18664,60423.0,bonded storage|pick/pack|cross-dock,ambient,N,manual,2.9,3.2,22.0,14.1
+WARI0340,WH-BER-008,57 Harbour Way,Berlin,DE,East,67000.0,5139,26493.0,returns|labelling,frozen,N,manual,2.1,1.5,41.0,35.29
+WARI0341,WH-GRU-012,41 Industrial Road,Sao Paulo,BR,South,51500.0,3971,16645.0,bonded storage|labelling,frozen,N,semi-auto,1.2,1.5,66.0,12.27
+WARI0342,WH-PNQ-013,204 Airport Road,Pune,IN,West,85400.0,7177,26010.0,pick/pack|labelling|cross-dock|bonded storage,ambient,N,full-auto,0.8,1.1,37.0,5.38
+WARI0343,WH-ORD-017,214 Ring Road,Chicago,US,Central,254000.0,20742,83658.0,returns|bonded storage|labelling|kitting,ambient,N,semi-auto,2.2,1.1,62.0,19.38
+WARI0344,WH-MAA-014,133 Industrial Road,Chennai,IN,South,306000.0,25824,98391.0,kitting|pick/pack|returns,ambient,N,semi-auto,2.2,1.2,27.0,5.57
+WARI0345,WH-DEL-017,168 Ring Road,Delhi,IN,North,404500.0,42366,137915.0,pick/pack|cross-dock|kitting|labelling,frozen,N,semi-auto,1.9,1.4,61.0,25.06
+WARI0346,WH-SEA-003,202 Airport Road,Seattle,US,West,92200.0,8240,36271.0,pick/pack|kitting|cross-dock,ambient,N,semi-auto,0.8,1.2,61.0,14.27
+WARI0347,WH-BLR-015,74 Industrial Road,Bangalore,IN,South,97900.0,10196,42440.0,returns|kitting|labelling|cross-dock,ambient,N,semi-auto,1.4,0.9,29.0,6.2
+WARI0348,WH-JFK-012,124 Airport Road,New York,US,East,98300.0,10607,30608.0,cross-dock|bonded storage|kitting|returns,chilled,N,full-auto,0.8,0.6,36.0,19.76
+WARI0349,WH-RTM-009,2 Airport Road,Rotterdam,NL,West,69900.0,6101,23495.0,returns|bonded storage,ambient,N,manual,3.1,3.9,10.0,17.37
+WARI0350,WH-DEL-018,60 Industrial Road,Delhi,IN,North,68400.0,6624,20736.0,cross-dock,ambient,N,manual,2.2,2.6,53.0,7.37
+WARI0351,WH-PEK-007,126 Ring Road,Beijing,CN,North,81000.0,7531,30320.0,kitting|cross-dock|labelling|pick/pack,chilled,N,semi-auto,1.3,1.2,62.0,15.82
+WARI0352,WH-DFW-006,80 Market Boulevard,Dallas,US,South,408800.0,33688,144853.0,cross-dock,chilled,N,semi-auto,1.6,1.5,43.0,24.87
+WARI0353,WH-DFW-007,35 Market Boulevard,Dallas,US,South,60300.0,5318,26311.0,labelling|bonded storage|cross-dock|kitting,ambient,N,full-auto,0.6,0.6,55.0,20.96
+WARI0354,WH-BER-009,23 Ring Road,Berlin,DE,East,128200.0,10830,40872.0,cross-dock|pick/pack,ambient,N,manual,2.8,1.5,48.0,16.64
+WARI0355,WH-LAX-011,204 Harbour Way,Los Angeles,US,West,167800.0,13569,62740.0,pick/pack|bonded storage|labelling,ambient,N,semi-auto,0.8,1.1,44.0,16.17
+WARI0356,WH-BOM-012,180 Market Boulevard,Mumbai,IN,West,484700.0,39257,206055.0,cross-dock,chilled,N,full-auto,0.8,0.6,46.0,12.04
+WARI0357,WH-KIX-004,188 Harbour Way,Osaka,JP,West,135700.0,10897,55428.0,labelling|pick/pack|cross-dock,ambient,N,semi-auto,1.8,2.0,45.0,11.77
+WARI0358,WH-HYD-013,163 Ring Road,Hyderabad,IN,South,90500.0,8026,35469.0,cross-dock|kitting|labelling|bonded storage,ambient,N,manual,3.0,3.1,22.0,6.13
+WARI0359,WH-SIN-018,42 Market Boulevard,Singapore,SG,Central,55300.0,4410,22267.0,kitting|bonded storage|labelling,ambient,N,full-auto,0.9,0.8,50.0,24.49
+WARI0360,WH-DXB-014,176 Airport Road,Dubai,AE,Central,58800.0,5691,25038.0,returns,ambient,N,manual,2.8,2.6,38.0,12.2
+WARI0361,WH-PNQ-014,133 Market Boulevard,Pune,IN,West,109100.0,8513,40338.0,cross-dock,ambient,Y,manual,2.4,2.7,26.0,9.14
+WARI0362,WH-MAA-015,4 Market Boulevard,Chennai,IN,South,88700.0,6838,32991.0,bonded storage,ambient,N,semi-auto,1.6,0.9,45.0,4.75
+WARI0363,WH-GRU-013,13 Harbour Way,Sao Paulo,BR,South,105600.0,7830,33541.0,cross-dock|bonded storage|labelling,ambient,N,manual,2.6,1.8,42.0,7.07
+WARI0364,WH-DEL-019,53 Market Boulevard,Delhi,IN,North,165200.0,12039,73559.0,returns|bonded storage|kitting,ambient,Y,semi-auto,1.8,1.1,47.0,6.55
+WARI0365,WH-FRA-014,189 Harbour Way,Frankfurt,DE,Central,69600.0,5998,30438.0,pick/pack|returns|cross-dock,frozen,Y,manual,2.2,2.2,44.0,36.01
+WARI0366,WH-BOM-013,144 Market Boulevard,Mumbai,IN,West,143100.0,12267,57286.0,pick/pack|cross-dock|bonded storage|labelling,ambient,N,semi-auto,1.5,1.3,57.0,7.43
+WARI0367,WH-SEA-004,143 Industrial Road,Seattle,US,West,227700.0,20902,86044.0,cross-dock|kitting,ambient,N,semi-auto,1.2,0.9,50.0,18.81
+WARI0368,WH-HYD-014,236 Harbour Way,Hyderabad,IN,South,30600.0,2377,11833.0,cross-dock|returns|bonded storage,chilled,N,manual,3.1,1.7,24.0,10.31
+WARI0369,WH-GRU-014,119 Market Boulevard,Sao Paulo,BR,South,124500.0,12028,40595.0,returns|pick/pack,frozen,N,semi-auto,1.4,1.4,16.0,17.9
+WARI0370,WH-LAX-012,110 Market Boulevard,Los Angeles,US,West,300600.0,24645,121365.0,cross-dock|bonded storage,ambient,N,manual,3.5,2.3,26.0,17.5
+WARI0371,WH-LHR-021,111 Ring Road,London,GB,South,147700.0,12513,60478.0,cross-dock|returns,ambient,N,full-auto,0.6,0.5,74.0,21.01
+WARI0372,WH-DFW-008,75 Market Boulevard,Dallas,US,South,71000.0,6825,27829.0,returns|pick/pack|cross-dock|kitting,chilled,N,manual,3.2,2.0,31.0,36.86
+WARI0373,WH-CGN-009,53 Airport Road,Cologne,DE,West,169200.0,16440,50943.0,labelling|kitting,ambient,N,semi-auto,1.0,1.4,38.0,14.02
+WARI0374,WH-WUH-004,18 Market Boulevard,Wuhan,CN,Central,76200.0,7776,23734.0,pick/pack|cross-dock,ambient,Y,semi-auto,2.0,0.8,63.0,9.43
+WARI0375,WH-WUH-005,75 Market Boulevard,Wuhan,CN,Central,204300.0,16127,65718.0,cross-dock|returns|kitting,ambient,Y,full-auto,0.9,0.9,30.0,8.98
+WARI0376,WH-RTM-010,29 Market Boulevard,Rotterdam,NL,West,153000.0,11667,62252.0,pick/pack,frozen,N,manual,2.4,1.9,61.0,35.16
+WARI0377,WH-LAX-013,36 Ring Road,Los Angeles,US,West,418400.0,42227,152294.0,kitting|cross-dock|returns,ambient,N,manual,3.4,2.3,8.0,23.05
+WARI0378,WH-BER-010,139 Ring Road,Berlin,DE,East,102300.0,7559,43159.0,labelling|pick/pack,chilled,N,full-auto,0.7,0.6,59.0,26.62
+WARI0379,WH-RTM-011,54 Harbour Way,Rotterdam,NL,West,150200.0,14978,66797.0,pick/pack,chilled,N,manual,3.0,2.3,8.0,23.33
+WARI0380,WH-LAX-014,40 Market Boulevard,Los Angeles,US,West,86800.0,9100,32753.0,labelling|returns|pick/pack|kitting,ambient,N,manual,2.3,2.6,33.0,21.41
+WARI0381,WH-PNQ-015,126 Industrial Road,Pune,IN,West,118700.0,8862,41213.0,bonded storage|returns|labelling|pick/pack,chilled,Y,semi-auto,1.9,1.5,44.0,10.96
+WARI0382,WH-AMD-013,3 Industrial Road,Ahmedabad,IN,West,60600.0,4453,23457.0,kitting|bonded storage|cross-dock|labelling,chilled,N,full-auto,0.6,0.8,61.0,11.17
+WARI0383,WH-LAX-015,138 Market Boulevard,Los Angeles,US,West,278000.0,28304,96968.0,returns|pick/pack|cross-dock,ambient,Y,full-auto,0.6,0.5,69.0,19.68
+WARI0384,WH-MAA-016,93 Industrial Road,Chennai,IN,South,129900.0,13137,46642.0,cross-dock|pick/pack,ambient,N,manual,2.5,2.1,30.0,5.89
+WARI0385,WH-HYD-015,69 Industrial Road,Hyderabad,IN,South,112700.0,10766,34960.0,labelling,frozen,Y,full-auto,0.6,0.7,80.0,11.06
+WARI0386,WH-BOM-014,16 Harbour Way,Mumbai,IN,West,208100.0,22373,72871.0,labelling,frozen,N,semi-auto,1.6,0.7,57.0,11.94
+WARI0387,WH-PNQ-016,58 Industrial Road,Pune,IN,West,321800.0,29000,143545.0,kitting|returns|cross-dock|bonded storage,ambient,Y,full-auto,0.7,0.9,101.0,7.26
+WARI0388,WH-GRU-015,182 Ring Road,Sao Paulo,BR,South,540200.0,42895,222610.0,returns|pick/pack,ambient,N,full-auto,1.2,0.8,65.0,12.03
+WARI0389,WH-SZX-012,101 Harbour Way,Shenzhen,CN,South,60900.0,6469,26836.0,pick/pack,ambient,N,manual,2.8,1.4,34.0,8.56
+WARI0390,WH-LAX-016,154 Market Boulevard,Los Angeles,US,West,179400.0,17078,62270.0,returns|bonded storage|labelling,frozen,N,full-auto,0.6,0.5,54.0,29.94
+WARI0391,WH-MAN-008,203 Airport Road,Manchester,GB,North,215000.0,19937,71657.0,bonded storage|returns,frozen,Y,manual,4.4,2.0,45.0,34.4
+WARI0392,WH-SZX-013,202 Harbour Way,Shenzhen,CN,South,103600.0,7558,32189.0,pick/pack|bonded storage,ambient,N,semi-auto,1.3,0.9,36.0,8.12
+WARI0393,WH-HYD-016,194 Harbour Way,Hyderabad,IN,South,70400.0,5532,27014.0,labelling|returns,chilled,N,semi-auto,1.6,1.7,55.0,10.49
+WARI0394,WH-PEK-008,34 Market Boulevard,Beijing,CN,North,250600.0,23105,105637.0,bonded storage|kitting|returns|labelling,ambient,N,semi-auto,1.3,0.8,45.0,9.72
+WARI0395,WH-GIG-005,168 Airport Road,Rio de Janeiro,BR,East,58200.0,5798,25968.0,pick/pack|kitting,ambient,Y,manual,2.0,2.4,11.0,10.97
+WARI0396,WH-BOM-015,44 Airport Road,Mumbai,IN,West,146800.0,11003,48621.0,kitting|returns|bonded storage|labelling,ambient,N,manual,2.9,1.9,22.0,9.3
+WARI0397,WH-MTY-009,154 Ring Road,Monterrey,MX,North,67600.0,6489,21011.0,bonded storage|pick/pack|kitting,ambient,N,semi-auto,1.3,1.1,45.0,8.81
+WARI0398,WH-SEA-005,104 Airport Road,Seattle,US,West,113900.0,9395,41775.0,kitting|cross-dock|labelling|bonded storage,ambient,Y,semi-auto,1.9,1.3,33.0,16.49
+WARI0399,WH-BER-011,224 Airport Road,Berlin,DE,East,37300.0,2991,13394.0,kitting|bonded storage|pick/pack,chilled,N,full-auto,0.7,0.5,47.0,25.15
+WARI0400,WH-DEL-020,91 Ring Road,Delhi,IN,North,53400.0,4124,20930.0,pick/pack,chilled,N,manual,3.4,2.5,15.0,12.03
+WARI0401,WH-AMD-014,195 Industrial Road,Ahmedabad,IN,West,31000.0,2566,11999.0,pick/pack|returns|cross-dock,frozen,N,manual,2.7,1.8,32.0,19.62
+WARI0402,WH-DFW-009,54 Market Boulevard,Dallas,US,South,712900.0,64752,275780.0,kitting|cross-dock|pick/pack|bonded storage,chilled,N,semi-auto,1.5,1.7,68.0,40.55
+WARI0403,WH-MEX-007,6 Harbour Way,Mexico City,MX,Central,40200.0,4129,17875.0,returns|bonded storage|pick/pack,ambient,N,semi-auto,1.6,1.0,65.0,13.17
+WARI0404,WH-DXB-015,182 Market Boulevard,Dubai,AE,Central,204200.0,20421,86043.0,bonded storage|cross-dock|labelling,chilled,Y,full-auto,0.7,0.6,80.0,32.49
+WARI0405,WH-GIG-006,170 Market Boulevard,Rio de Janeiro,BR,East,64800.0,5427,24246.0,bonded storage|labelling|kitting|cross-dock,ambient,N,semi-auto,1.6,1.1,42.0,7.99
+WARI0406,WH-DXB-016,46 Ring Road,Dubai,AE,Central,20800.0,1822,6851.0,cross-dock|pick/pack|returns|labelling,ambient,N,full-auto,0.8,0.9,62.0,18.28
+WARI0407,WH-RTM-012,51 Harbour Way,Rotterdam,NL,West,132400.0,12131,56349.0,returns,frozen,N,manual,4.5,1.9,8.0,30.91
+WARI0408,WH-DEL-021,215 Harbour Way,Delhi,IN,North,669600.0,57416,206371.0,cross-dock|pick/pack,ambient,N,semi-auto,1.8,1.6,56.0,7.49
+WARI0409,WH-NRT-006,104 Market Boulevard,Tokyo,JP,East,63700.0,4794,22628.0,cross-dock|bonded storage|kitting|pick/pack,ambient,N,manual,3.6,3.7,54.0,24.78
+WARI0410,WH-MAN-009,136 Airport Road,Manchester,GB,North,400000.0,43420,139734.0,bonded storage|pick/pack|kitting|cross-dock,frozen,Y,full-auto,1.3,0.6,53.0,43.37
+WARI0411,WH-SZX-014,28 Market Boulevard,Shenzhen,CN,South,436700.0,45083,133275.0,bonded storage|pick/pack|returns|cross-dock,chilled,N,manual,2.8,1.6,11.0,17.41
+WARI0412,WH-SIN-019,26 Market Boulevard,Singapore,SG,Central,51800.0,5756,18228.0,labelling|cross-dock,ambient,N,semi-auto,1.7,1.1,39.0,29.53
+WARI0413,WH-LHR-022,181 Market Boulevard,London,GB,South,32800.0,3098,10867.0,kitting,ambient,N,manual,3.2,2.0,35.0,20.64
+WARI0414,WH-BOM-016,75 Harbour Way,Mumbai,IN,West,63500.0,6460,25122.0,bonded storage|pick/pack|returns|cross-dock,ambient,N,manual,2.5,1.4,44.0,10.37
+WARI0415,WH-CCU-006,176 Ring Road,Kolkata,IN,East,235900.0,22697,81112.0,kitting|labelling|pick/pack|returns,frozen,N,manual,3.5,2.2,28.0,16.35
+WARI0416,WH-GIG-007,24 Harbour Way,Rio de Janeiro,BR,East,26800.0,2859,11762.0,kitting|bonded storage,chilled,N,manual,2.3,2.2,44.0,15.29
+WARI0417,WH-JFK-013,4 Ring Road,New York,US,East,155500.0,14504,63757.0,returns|labelling,frozen,N,manual,3.1,2.0,43.0,49.91
+WARI0418,WH-BLR-016,100 Airport Road,Bangalore,IN,South,117700.0,10704,37590.0,cross-dock|labelling|returns,chilled,N,manual,1.9,1.4,31.0,9.87
+WARI0419,WH-SIN-020,94 Market Boulevard,Singapore,SG,Central,69400.0,5092,28932.0,bonded storage,ambient,N,full-auto,0.7,0.5,73.0,12.68
+WARI0420,WH-DFW-010,231 Industrial Road,Dallas,US,South,77900.0,6569,34220.0,labelling,ambient,N,semi-auto,1.0,1.7,41.0,14.44
+WARI0421,WH-RTM-013,8 Ring Road,Rotterdam,NL,West,96900.0,7323,29755.0,labelling|cross-dock|returns|bonded storage,frozen,N,manual,2.8,2.4,12.0,30.35
+WARI0422,WH-PVG-018,148 Ring Road,Shanghai,CN,East,117100.0,9661,42250.0,pick/pack,ambient,N,semi-auto,1.4,1.2,43.0,11.77
+WARI0423,WH-GDL-002,197 Airport Road,Guadalajara,MX,West,347100.0,30893,150659.0,cross-dock|kitting|labelling,ambient,Y,full-auto,0.6,0.4,58.0,11.7
+WARI0424,WH-SIN-021,84 Harbour Way,Singapore,SG,Central,82200.0,6112,26640.0,pick/pack|kitting,chilled,N,semi-auto,1.8,1.7,11.0,22.44
+WARI0425,WH-CTU-006,164 Industrial Road,Chengdu,CN,West,102800.0,7994,43402.0,cross-dock|kitting,frozen,N,semi-auto,1.3,1.3,39.0,16.49
+WARI0426,WH-BER-012,189 Airport Road,Berlin,DE,East,169700.0,18568,54082.0,returns|labelling|cross-dock|pick/pack,frozen,N,semi-auto,1.7,1.2,65.0,30.44
+WARI0427,WH-BOM-017,70 Market Boulevard,Mumbai,IN,West,55000.0,5445,18567.0,bonded storage|cross-dock|returns|pick/pack,ambient,N,full-auto,0.8,0.8,53.0,7.77
+WARI0428,WH-DEL-022,192 Industrial Road,Delhi,IN,North,338600.0,24195,135072.0,cross-dock,ambient,Y,full-auto,0.8,0.5,51.0,7.71
+WARI0429,WH-DXB-017,232 Market Boulevard,Dubai,AE,Central,61400.0,4778,18659.0,returns|pick/pack,ambient,N,semi-auto,1.2,1.6,54.0,18.83
+WARI0430,WH-DXB-018,75 Harbour Way,Dubai,AE,Central,153000.0,13826,63874.0,pick/pack,frozen,N,manual,2.1,2.2,31.0,27.54
+WARI0431,WH-PNQ-017,47 Harbour Way,Pune,IN,West,91400.0,7643,36651.0,labelling|returns|cross-dock|pick/pack,ambient,N,semi-auto,1.5,1.8,24.0,6.22
+WARI0432,WH-PVG-019,219 Ring Road,Shanghai,CN,East,110400.0,8583,48794.0,pick/pack|bonded storage|labelling|kitting,ambient,N,manual,2.4,1.6,60.0,8.24
+WARI0433,WH-LAX-017,5 Industrial Road,Los Angeles,US,West,445900.0,40690,134183.0,returns|cross-dock|labelling|kitting,ambient,N,manual,4.8,2.9,36.0,17.66
+WARI0434,WH-DXB-019,32 Airport Road,Dubai,AE,Central,132100.0,14324,43486.0,kitting|pick/pack,chilled,N,manual,3.3,1.4,8.0,20.57
+WARI0435,WH-RTM-014,93 Market Boulevard,Rotterdam,NL,West,67400.0,5574,24435.0,bonded storage|kitting|cross-dock,chilled,Y,semi-auto,2.0,1.0,48.0,21.92
+WARI0436,WH-FRA-015,164 Ring Road,Frankfurt,DE,Central,57400.0,5988,23382.0,kitting|pick/pack|bonded storage,chilled,Y,manual,3.2,1.8,43.0,29.09
+WARI0437,WH-SIN-022,223 Ring Road,Singapore,SG,Central,266400.0,26083,99409.0,labelling|cross-dock|bonded storage,ambient,N,manual,1.9,1.8,16.0,23.48
+WARI0438,WH-ORD-018,129 Harbour Way,Chicago,US,Central,150400.0,12971,47595.0,bonded storage|kitting,chilled,N,semi-auto,1.8,1.4,18.0,28.37
+WARI0439,WH-CGN-010,188 Ring Road,Cologne,DE,West,77100.0,5938,23710.0,bonded storage,ambient,Y,full-auto,1.0,0.5,37.0,14.08
+WARI0440,WH-DXB-020,65 Harbour Way,Dubai,AE,Central,237800.0,23489,83705.0,kitting|cross-dock,ambient,Y,semi-auto,2.1,1.6,78.0,20.1
+WARI0441,WH-BLR-017,165 Airport Road,Bangalore,IN,South,61800.0,6207,20026.0,kitting|returns,frozen,N,manual,2.5,2.4,64.0,13.05
+WARI0442,WH-DEL-023,61 Industrial Road,Delhi,IN,North,59500.0,5348,19422.0,labelling|bonded storage|kitting,ambient,N,manual,2.7,1.7,61.0,10.19
+WARI0443,WH-CTU-007,206 Airport Road,Chengdu,CN,West,99300.0,10254,34182.0,kitting|bonded storage|returns,frozen,N,manual,3.8,3.8,15.0,20.3
+WARI0444,WH-LHR-023,86 Industrial Road,London,GB,South,89000.0,8685,34487.0,pick/pack|bonded storage|labelling|kitting,chilled,Y,manual,2.8,1.7,24.0,22.15
+WARI0445,WH-PEK-009,174 Industrial Road,Beijing,CN,North,32100.0,3055,13402.0,bonded storage,ambient,N,semi-auto,1.5,1.8,17.0,10.04
+WARI0446,WH-HYD-017,93 Harbour Way,Hyderabad,IN,South,76600.0,5938,25378.0,pick/pack|kitting|labelling|returns,ambient,N,semi-auto,1.1,1.7,28.0,5.82
+WARI0447,WH-BER-013,139 Airport Road,Berlin,DE,East,162700.0,13210,59322.0,kitting|bonded storage|cross-dock,chilled,N,semi-auto,1.8,0.9,54.0,27.18
+WARI0448,WH-ATL-005,151 Ring Road,Atlanta,US,South,84000.0,7767,34300.0,cross-dock|kitting|bonded storage|pick/pack,chilled,N,manual,2.8,1.6,66.0,24.89
+WARI0449,WH-BSB-005,56 Harbour Way,Brasilia,BR,Central,107000.0,7793,45906.0,kitting|pick/pack|cross-dock,ambient,N,manual,2.6,3.1,28.0,14.92
+WARI0450,WH-SIN-023,72 Airport Road,Singapore,SG,Central,53700.0,5169,17779.0,returns|labelling|kitting|pick/pack,ambient,N,manual,4.0,2.8,17.0,18.25
+WARI0451,WH-MUC-007,63 Airport Road,Munich,DE,South,133900.0,11603,57050.0,returns,ambient,N,semi-auto,1.1,1.1,48.0,17.71
+WARI0452,WH-ATL-006,105 Airport Road,Atlanta,US,South,154900.0,12807,56582.0,pick/pack,ambient,N,manual,2.3,2.3,32.0,10.86
+WARI0453,WH-LAX-018,12 Airport Road,Los Angeles,US,West,293800.0,21323,116662.0,pick/pack,frozen,N,semi-auto,1.8,1.6,29.0,37.73
+WARI0454,WH-MAA-017,238 Airport Road,Chennai,IN,South,87700.0,6605,32413.0,labelling,chilled,Y,semi-auto,1.2,1.1,19.0,14.59
+WARI0455,WH-SIN-024,70 Market Boulevard,Singapore,SG,Central,91600.0,8431,37733.0,bonded storage|cross-dock,chilled,N,full-auto,0.8,0.7,58.0,33.21
+WARI0456,WH-PVG-020,105 Industrial Road,Shanghai,CN,East,171400.0,14891,69935.0,labelling,ambient,N,semi-auto,1.1,1.2,37.0,9.56
+WARI0457,WH-BOM-018,66 Industrial Road,Mumbai,IN,West,98700.0,8749,37285.0,returns|kitting|labelling|bonded storage,ambient,N,manual,2.2,2.1,29.0,6.81
+WARI0458,WH-SEA-006,94 Airport Road,Seattle,US,West,170900.0,16236,75711.0,cross-dock|returns|labelling|pick/pack,frozen,N,semi-auto,1.3,0.9,51.0,42.63
+WARI0459,WH-LHR-024,217 Market Boulevard,London,GB,South,183400.0,16079,79869.0,labelling|bonded storage|kitting|pick/pack,ambient,N,manual,3.6,1.8,8.0,17.2
+WARI0460,WH-MAA-018,166 Ring Road,Chennai,IN,South,52000.0,5507,18241.0,cross-dock|kitting,chilled,N,manual,1.6,1.9,22.0,11.47
+WARI0461,WH-LHR-025,120 Market Boulevard,London,GB,South,50300.0,5426,16000.0,cross-dock,chilled,N,manual,5.1,4.5,11.0,24.57
+WARI0462,WH-FRA-016,164 Industrial Road,Frankfurt,DE,Central,73200.0,7835,23580.0,pick/pack,ambient,N,semi-auto,1.9,1.2,32.0,11.17
+WARI0463,WH-BOM-019,119 Market Boulevard,Mumbai,IN,West,32900.0,3402,11157.0,kitting,ambient,Y,semi-auto,1.8,1.1,41.0,6.53
+WARI0464,WH-BSB-006,49 Market Boulevard,Brasilia,BR,Central,403300.0,38705,160554.0,pick/pack|cross-dock|labelling|bonded storage,ambient,N,full-auto,1.0,0.8,32.0,9.99
+WARI0465,WH-HYD-018,71 Airport Road,Hyderabad,IN,South,45100.0,3694,14782.0,kitting|pick/pack|returns,frozen,N,semi-auto,1.2,0.9,63.0,16.49
+WARI0466,WH-DEL-024,117 Harbour Way,Delhi,IN,North,246700.0,18682,94837.0,kitting|bonded storage|labelling,chilled,N,manual,2.1,1.9,14.0,11.48
+WARI0467,WH-CGN-011,177 Airport Road,Cologne,DE,West,53500.0,4143,22053.0,bonded storage|cross-dock,frozen,N,semi-auto,1.8,1.6,25.0,37.03
+WARI0468,WH-MAA-019,13 Airport Road,Chennai,IN,South,233900.0,21997,77432.0,bonded storage|cross-dock|kitting,ambient,N,manual,3.4,2.1,50.0,5.47
+WARI0469,WH-BOM-020,89 Industrial Road,Mumbai,IN,West,251900.0,27334,87207.0,returns,ambient,Y,semi-auto,3.3,1.1,51.0,6.36
+WARI0470,WH-WUH-006,32 Harbour Way,Wuhan,CN,Central,32700.0,3523,10020.0,kitting|cross-dock|returns,chilled,N,manual,3.1,1.6,57.0,23.3
+WARI0471,WH-BLR-018,157 Market Boulevard,Bangalore,IN,South,101700.0,7834,32274.0,pick/pack|bonded storage,ambient,N,full-auto,0.8,0.6,54.0,8.87
+WARI0472,WH-MEX-008,53 Ring Road,Mexico City,MX,Central,364000.0,27246,129628.0,kitting|pick/pack|bonded storage|labelling,chilled,Y,semi-auto,1.3,1.7,27.0,17.9
+WARI0473,WH-MAN-010,84 Ring Road,Manchester,GB,North,118100.0,8650,40312.0,pick/pack|returns,ambient,N,manual,2.4,1.6,39.0,16.57
+WARI0474,WH-NRT-007,98 Market Boulevard,Tokyo,JP,East,207000.0,14964,68725.0,labelling|returns|cross-dock,ambient,N,semi-auto,1.4,1.0,42.0,21.51
+WARI0475,WH-WUH-007,102 Harbour Way,Wuhan,CN,Central,132100.0,9971,46089.0,cross-dock|returns|kitting|bonded storage,ambient,N,semi-auto,1.6,1.4,40.0,11.95
+WARI0476,WH-PVG-021,132 Market Boulevard,Shanghai,CN,East,205000.0,19024,64839.0,cross-dock|kitting|pick/pack,chilled,N,manual,2.0,2.4,62.0,22.63
+WARI0477,WH-SIN-025,26 Ring Road,Singapore,SG,Central,266800.0,23458,109154.0,labelling|pick/pack,ambient,N,semi-auto,1.0,1.0,48.0,19.13
+WARI0478,WH-SZX-015,194 Market Boulevard,Shenzhen,CN,South,96700.0,7347,37621.0,pick/pack|returns|cross-dock|bonded storage,chilled,N,semi-auto,1.5,1.4,33.0,11.93
+WARI0479,WH-MAN-011,131 Market Boulevard,Manchester,GB,North,110400.0,8180,37448.0,cross-dock|pick/pack|kitting|labelling,ambient,N,semi-auto,1.2,0.9,47.0,15.02
+WARI0480,WH-HYD-019,129 Market Boulevard,Hyderabad,IN,South,88400.0,8180,28312.0,pick/pack|returns,ambient,N,full-auto,0.6,0.6,78.0,8.18
+WARI0481,WH-MAA-020,68 Industrial Road,Chennai,IN,South,46200.0,3809,14163.0,bonded storage,frozen,N,manual,2.4,2.3,12.0,8.69
+WARI0482,WH-WUH-008,2 Industrial Road,Wuhan,CN,Central,179900.0,18180,72303.0,labelling,frozen,Y,semi-auto,1.8,1.3,66.0,20.22
+WARI0483,WH-HYD-020,146 Market Boulevard,Hyderabad,IN,South,116400.0,12922,38653.0,bonded storage|returns|kitting|pick/pack,ambient,N,semi-auto,1.2,1.4,65.0,8.62
+WARI0484,WH-MTY-010,115 Airport Road,Monterrey,MX,North,265700.0,24655,96893.0,labelling|pick/pack|kitting|cross-dock,frozen,Y,manual,2.7,1.8,36.0,23.25
+WARI0485,WH-MAA-021,96 Harbour Way,Chennai,IN,South,429600.0,31571,166890.0,returns|labelling|cross-dock,ambient,Y,semi-auto,1.4,1.2,61.0,5.35
+WARI0486,WH-WUH-009,131 Market Boulevard,Wuhan,CN,Central,75500.0,6151,26695.0,returns|pick/pack|labelling,ambient,N,semi-auto,1.5,1.4,61.0,7.85
+WARI0487,WH-LHR-026,170 Ring Road,London,GB,South,82400.0,6119,25189.0,cross-dock,ambient,N,manual,3.1,1.7,18.0,17.91
+WARI0488,WH-JFK-014,131 Industrial Road,New York,US,East,71300.0,6608,27007.0,labelling|cross-dock|kitting|returns,ambient,N,full-auto,1.0,0.7,33.0,17.35
+WARI0489,WH-WUH-010,104 Industrial Road,Wuhan,CN,Central,303600.0,32870,133841.0,cross-dock|labelling|returns|pick/pack,ambient,N,semi-auto,1.3,1.4,48.0,9.84
+WARI0490,WH-MEX-009,237 Market Boulevard,Mexico City,MX,Central,42000.0,3895,13424.0,cross-dock|kitting|labelling,chilled,Y,semi-auto,1.9,1.0,41.0,16.59
+WARI0491,WH-MEX-010,141 Market Boulevard,Mexico City,MX,Central,139900.0,12556,49871.0,kitting,ambient,N,manual,2.7,1.9,52.0,9.75
+WARI0492,WH-MAA-022,66 Harbour Way,Chennai,IN,South,38900.0,3147,13505.0,labelling|cross-dock|bonded storage,frozen,Y,semi-auto,1.8,1.9,38.0,19.89
+WARI0493,WH-BLR-019,54 Market Boulevard,Bangalore,IN,South,308400.0,22290,103659.0,pick/pack|kitting|bonded storage|labelling,ambient,Y,manual,4.1,2.4,8.0,9.8
+WARI0494,WH-JFK-015,114 Harbour Way,New York,US,East,183200.0,17363,72319.0,cross-dock|pick/pack,frozen,N,manual,4.6,2.3,11.0,29.06
+WARI0495,WH-BOM-021,32 Industrial Road,Mumbai,IN,West,70700.0,5531,25139.0,cross-dock|bonded storage|kitting,ambient,N,full-auto,0.8,0.6,57.0,8.18
+WARI0496,WH-MAA-023,7 Industrial Road,Chennai,IN,South,388100.0,28892,134713.0,pick/pack,ambient,N,semi-auto,2.0,1.6,34.0,8.63
+WARI0497,WH-DFW-011,134 Harbour Way,Dallas,US,South,62900.0,6144,20484.0,cross-dock|kitting,ambient,N,semi-auto,1.0,1.1,66.0,25.61
+WARI0498,WH-DEL-025,98 Harbour Way,Delhi,IN,North,119800.0,9288,42484.0,pick/pack,ambient,N,semi-auto,1.8,1.4,11.0,8.07
+WARI0499,WH-BOM-022,194 Industrial Road,Mumbai,IN,West,23500.0,1709,10561.0,kitting|bonded storage|pick/pack|returns,ambient,N,semi-auto,1.2,1.7,50.0,8.66
+WARI0500,WH-MEX-011,2 Market Boulevard,Mexico City,MX,Central,170600.0,13239,73389.0,kitting|labelling|bonded storage|cross-dock,chilled,N,semi-auto,1.2,1.0,62.0,12.45
+WARI0501,WH-SIN-026,171 Harbour Way,Singapore,SG,Central,85800.0,7809,26975.0,bonded storage|kitting|pick/pack,chilled,N,semi-auto,1.7,1.0,60.0,29.31
+WARI0502,WH-JFK-016,171 Industrial Road,New York,US,East,94100.0,7893,37136.0,kitting|cross-dock|returns|pick/pack,frozen,Y,manual,1.8,1.6,23.0,26.87
+WARI0503,WH-BLR-020,200 Market Boulevard,Bangalore,IN,South,56000.0,4401,20858.0,bonded storage,chilled,Y,semi-auto,1.5,1.4,41.0,10.14
+WARI0504,WH-HAM-014,195 Ring Road,Hamburg,DE,North,50800.0,3900,20432.0,bonded storage|returns,chilled,N,full-auto,0.7,0.7,42.0,33.87
+WARI0505,WH-SZX-016,233 Market Boulevard,Shenzhen,CN,South,75000.0,5981,33084.0,kitting|cross-dock,ambient,N,semi-auto,1.6,1.6,62.0,11.66
+WARI0506,WH-AMD-015,31 Airport Road,Ahmedabad,IN,West,271100.0,19520,85015.0,returns|pick/pack|cross-dock|labelling,chilled,N,semi-auto,1.9,1.7,57.0,15.18
+WARI0507,WH-PVG-022,81 Airport Road,Shanghai,CN,East,146500.0,11006,56113.0,pick/pack,chilled,N,manual,2.2,2.2,40.0,23.14
+WARI0508,WH-FRA-017,229 Industrial Road,Frankfurt,DE,Central,59900.0,5943,18586.0,kitting|returns,ambient,N,manual,2.6,1.9,41.0,21.17
+WARI0509,WH-PEK-010,199 Industrial Road,Beijing,CN,North,23200.0,1657,8251.0,labelling|cross-dock,ambient,N,manual,3.7,3.7,28.0,10.31
+WARI0510,WH-SEA-007,194 Ring Road,Seattle,US,West,434200.0,34673,159596.0,kitting,ambient,N,semi-auto,2.3,1.2,27.0,15.68
+WARI0511,WH-BER-014,137 Industrial Road,Berlin,DE,East,19500.0,1436,6091.0,pick/pack|returns,chilled,N,manual,3.4,2.8,34.0,23.61
+WARI0512,WH-BLR-021,228 Harbour Way,Bangalore,IN,South,242900.0,21144,81724.0,cross-dock,chilled,N,manual,2.4,2.7,19.0,11.61
+WARI0513,WH-PNQ-018,104 Ring Road,Pune,IN,West,155500.0,11546,59995.0,cross-dock,ambient,N,semi-auto,1.6,1.1,46.0,7.63
+WARI0514,WH-HAM-015,83 Industrial Road,Hamburg,DE,North,95700.0,6875,31956.0,pick/pack|bonded storage|labelling,ambient,N,full-auto,0.8,0.6,61.0,20.85
+WARI0515,WH-CGN-012,237 Ring Road,Cologne,DE,West,73600.0,5613,30023.0,kitting,ambient,N,manual,2.3,3.0,23.0,14.7
+WARI0516,WH-LHR-027,82 Harbour Way,London,GB,South,188000.0,14474,75200.0,returns|cross-dock|bonded storage|labelling,ambient,Y,full-auto,0.5,0.5,65.0,15.66
+WARI0517,WH-HYD-021,217 Ring Road,Hyderabad,IN,South,236600.0,23470,88625.0,pick/pack|labelling|kitting|returns,ambient,Y,manual,2.6,2.0,70.0,8.29
+WARI0518,WH-SIN-027,92 Harbour Way,Singapore,SG,Central,238100.0,24603,91385.0,kitting|returns|labelling|pick/pack,chilled,N,semi-auto,1.4,1.4,65.0,19.56
+WARI0519,WH-FRA-018,174 Market Boulevard,Frankfurt,DE,Central,240000.0,18684,83647.0,cross-dock|labelling|bonded storage|returns,frozen,N,manual,2.1,2.6,37.0,44.63
+WARI0520,WH-DEL-026,117 Industrial Road,Delhi,IN,North,38200.0,3050,14616.0,bonded storage|cross-dock|returns|labelling,chilled,N,semi-auto,1.6,1.4,49.0,13.74
+WARI0521,WH-BOM-023,142 Industrial Road,Mumbai,IN,West,68300.0,5635,23783.0,labelling|kitting|cross-dock,ambient,N,semi-auto,2.0,1.3,47.0,8.03
+WARI0522,WH-MUC-008,216 Harbour Way,Munich,DE,South,70600.0,6288,30796.0,pick/pack|labelling|kitting,ambient,N,semi-auto,2.0,1.5,23.0,14.28
+WARI0523,WH-WUH-011,173 Industrial Road,Wuhan,CN,Central,114600.0,12288,35806.0,pick/pack|cross-dock,ambient,N,full-auto,0.8,1.4,44.0,9.54
+WARI0524,WH-NRT-008,192 Market Boulevard,Tokyo,JP,East,134300.0,11326,44373.0,labelling|cross-dock|kitting,chilled,N,full-auto,1.1,0.5,81.0,30.3
+WARI0525,WH-CCU-007,109 Industrial Road,Kolkata,IN,East,232900.0,19971,78674.0,cross-dock,chilled,N,manual,2.3,1.7,38.0,10.19
+WARI0526,WH-MAN-012,25 Ring Road,Manchester,GB,North,108000.0,8577,45145.0,kitting|bonded storage,ambient,N,semi-auto,1.6,1.4,36.0,12.61
+WARI0527,WH-HYD-022,221 Market Boulevard,Hyderabad,IN,South,190300.0,20145,69998.0,labelling,chilled,N,manual,2.4,2.4,54.0,12.69
+WARI0528,WH-CTU-008,234 Harbour Way,Chengdu,CN,West,85900.0,7803,32936.0,kitting,chilled,N,manual,3.0,2.5,18.0,15.67
+WARI0529,WH-HYD-023,69 Airport Road,Hyderabad,IN,South,464900.0,41872,160071.0,cross-dock|pick/pack|labelling,frozen,Y,semi-auto,1.7,1.1,36.0,13.28
+WARI0530,WH-PEK-011,209 Industrial Road,Beijing,CN,North,70500.0,6230,24004.0,returns|labelling,frozen,Y,semi-auto,1.4,1.3,43.0,29.78
+WARI0531,WH-AMD-016,134 Airport Road,Ahmedabad,IN,West,69700.0,7600,27689.0,kitting,ambient,N,semi-auto,1.4,1.3,42.0,6.54
+WARI0532,WH-DFW-012,87 Market Boulevard,Dallas,US,South,132800.0,11131,53490.0,pick/pack|bonded storage|labelling|returns,ambient,Y,semi-auto,1.5,1.3,45.0,23.13
+WARI0533,WH-CTU-009,7 Harbour Way,Chengdu,CN,West,247800.0,24873,93619.0,returns|bonded storage|labelling|pick/pack,ambient,N,semi-auto,2.4,1.4,42.0,11.22
+WARI0534,WH-CGN-013,192 Ring Road,Cologne,DE,West,64100.0,4728,26004.0,labelling|returns,chilled,Y,full-auto,0.7,0.9,50.0,28.27
+WARI0535,WH-BLR-022,236 Market Boulevard,Bangalore,IN,South,89700.0,7377,37315.0,cross-dock|bonded storage|labelling|kitting,frozen,N,manual,3.4,2.2,43.0,23.32
+WARI0536,WH-PEK-012,50 Ring Road,Beijing,CN,North,85600.0,6504,26975.0,cross-dock|kitting|pick/pack,ambient,N,manual,3.4,2.8,33.0,12.37
+WARI0537,WH-PVG-023,2 Airport Road,Shanghai,CN,East,53600.0,4681,17980.0,cross-dock|labelling|kitting,ambient,N,full-auto,0.9,0.7,28.0,8.59
+WARI0538,WH-DXB-021,79 Harbour Way,Dubai,AE,Central,75000.0,6909,29494.0,returns,ambient,N,manual,3.3,1.7,35.0,15.64
+WARI0539,WH-RTM-015,219 Ring Road,Rotterdam,NL,West,68300.0,6638,29447.0,bonded storage,ambient,Y,semi-auto,1.3,1.5,24.0,15.05
+WARI0540,WH-HYD-024,208 Airport Road,Hyderabad,IN,South,279900.0,25487,118022.0,labelling|pick/pack|returns|bonded storage,ambient,N,semi-auto,1.4,1.9,23.0,8.21
+WARI0541,WH-WUH-012,105 Market Boulevard,Wuhan,CN,Central,123800.0,9100,47961.0,pick/pack,ambient,N,full-auto,0.5,0.6,51.0,8.53
+WARI0542,WH-ORD-019,196 Ring Road,Chicago,US,Central,77600.0,5692,28432.0,labelling|kitting|bonded storage|cross-dock,ambient,Y,semi-auto,1.3,0.9,58.0,11.51
+WARI0543,WH-CCU-008,70 Market Boulevard,Kolkata,IN,East,408400.0,29820,124514.0,kitting,frozen,N,manual,3.1,2.5,8.0,13.32
+WARI0544,WH-SIN-028,138 Industrial Road,Singapore,SG,Central,393100.0,30640,172283.0,labelling|kitting,ambient,Y,full-auto,0.8,0.7,41.0,21.11
+WARI0545,WH-MUC-009,161 Harbour Way,Munich,DE,South,368500.0,37250,151722.0,labelling|cross-dock|bonded storage,ambient,N,manual,2.7,2.0,43.0,23.05
+WARI0546,WH-KIX-005,27 Market Boulevard,Osaka,JP,West,80700.0,6408,27637.0,pick/pack|kitting|returns|cross-dock,ambient,N,semi-auto,1.5,1.4,56.0,20.76
+WARI0547,WH-CCU-009,38 Ring Road,Kolkata,IN,East,227500.0,21307,85507.0,cross-dock|labelling,ambient,N,manual,2.7,2.1,38.0,7.54
+WARI0548,WH-HYD-025,20 Ring Road,Hyderabad,IN,South,494900.0,44485,166238.0,returns,ambient,N,semi-auto,2.1,1.7,43.0,9.55
+WARI0549,WH-BER-015,239 Ring Road,Berlin,DE,East,83800.0,7410,36644.0,cross-dock|bonded storage|kitting|returns,ambient,N,full-auto,0.7,0.6,63.0,25.97
+WARI0550,WH-LHR-028,93 Market Boulevard,London,GB,South,94900.0,9227,34838.0,pick/pack|kitting,frozen,N,manual,2.3,2.5,57.0,37.09
+WARI0551,WH-MUC-010,76 Ring Road,Munich,DE,South,81300.0,8095,34798.0,cross-dock|labelling|bonded storage,chilled,N,manual,4.0,2.2,25.0,26.58
+WARI0552,WH-FRA-019,83 Market Boulevard,Frankfurt,DE,Central,128500.0,13502,50501.0,kitting|pick/pack|labelling|bonded storage,ambient,N,manual,3.8,3.4,55.0,24.91
+WARI0553,WH-CTU-010,232 Industrial Road,Chengdu,CN,West,395400.0,35289,149786.0,kitting|returns|pick/pack,ambient,N,manual,2.0,2.7,33.0,8.67
+WARI0554,WH-CGN-014,7 Harbour Way,Cologne,DE,West,115500.0,9654,50343.0,kitting|pick/pack|labelling|cross-dock,ambient,Y,manual,3.0,2.5,39.0,20.5
+WARI0555,WH-PEK-013,222 Industrial Road,Beijing,CN,North,74400.0,5546,23857.0,labelling|bonded storage|returns|kitting,ambient,Y,full-auto,0.6,0.5,92.0,5.31
+WARI0556,WH-DXB-022,138 Airport Road,Dubai,AE,Central,102900.0,11324,31868.0,kitting|bonded storage|cross-dock|returns,ambient,N,semi-auto,1.7,1.6,25.0,16.31
+WARI0557,WH-MTY-011,129 Harbour Way,Monterrey,MX,North,252200.0,27335,100748.0,pick/pack|returns,ambient,Y,manual,3.3,2.7,34.0,5.85
+WARI0558,WH-CCU-010,83 Harbour Way,Kolkata,IN,East,15200.0,1195,6644.0,kitting|labelling|returns,frozen,Y,full-auto,0.5,0.5,51.0,17.13
+WARI0559,WH-SZX-017,7 Ring Road,Shenzhen,CN,South,144400.0,11150,46217.0,labelling|returns,chilled,N,full-auto,1.1,0.6,104.0,12.61
+WARI0560,WH-SZX-018,203 Ring Road,Shenzhen,CN,South,94000.0,10248,31623.0,pick/pack,ambient,Y,manual,4.2,2.4,19.0,11.24
+WARI0561,WH-CCU-011,126 Harbour Way,Kolkata,IN,East,69900.0,5454,25145.0,kitting|cross-dock|pick/pack|labelling,chilled,N,semi-auto,1.4,1.4,64.0,10.34
+WARI0562,WH-MEX-012,2 Airport Road,Mexico City,MX,Central,32200.0,2727,14147.0,labelling,ambient,N,manual,1.8,2.1,37.0,8.29
+WARI0563,WH-LHR-029,169 Ring Road,London,GB,South,169500.0,15994,72529.0,cross-dock|pick/pack,chilled,N,manual,3.0,2.3,13.0,23.08
+WARI0564,WH-PNQ-019,102 Airport Road,Pune,IN,West,89600.0,7305,39932.0,cross-dock|bonded storage|labelling|pick/pack,ambient,N,semi-auto,1.1,1.2,43.0,8.66
+WARI0565,WH-MTY-012,95 Ring Road,Monterrey,MX,North,151500.0,14381,63035.0,returns,chilled,N,semi-auto,2.1,1.9,30.0,14.69
+WARI0566,WH-PNQ-020,15 Market Boulevard,Pune,IN,West,49900.0,4458,17589.0,labelling|bonded storage,chilled,N,manual,3.4,3.3,25.0,9.72
+WARI0567,WH-AMD-017,161 Industrial Road,Ahmedabad,IN,West,29100.0,2543,8956.0,bonded storage|returns|labelling|cross-dock,chilled,N,full-auto,0.9,0.5,47.0,11.42
+WARI0568,WH-DEL-027,155 Ring Road,Delhi,IN,North,46800.0,4465,18341.0,pick/pack|cross-dock,frozen,N,full-auto,1.0,0.6,45.0,12.83
+WARI0569,WH-BLR-023,232 Industrial Road,Bangalore,IN,South,94000.0,8836,40825.0,bonded storage|kitting|labelling,chilled,N,full-auto,0.8,0.5,68.0,10.57
+WARI0570,WH-BOM-024,26 Market Boulevard,Mumbai,IN,West,30900.0,2293,11323.0,labelling|cross-dock|kitting,ambient,N,semi-auto,2.0,1.3,32.0,7.04
+WARI0571,WH-GIG-008,226 Market Boulevard,Rio de Janeiro,BR,East,121700.0,11024,43671.0,labelling|pick/pack,chilled,Y,full-auto,0.8,0.5,57.0,13.22
+WARI0572,WH-NRT-009,115 Airport Road,Tokyo,JP,East,353300.0,34017,147998.0,kitting|returns,ambient,N,manual,2.8,2.1,23.0,20.22
+WARI0573,WH-SIN-029,13 Ring Road,Singapore,SG,Central,19200.0,1665,6912.0,cross-dock,chilled,N,semi-auto,1.1,1.2,69.0,30.25
+WARI0574,WH-DFW-013,181 Ring Road,Dallas,US,South,66900.0,6917,27425.0,labelling,ambient,Y,full-auto,0.4,0.4,48.0,12.85
+WARI0575,WH-DXB-023,99 Airport Road,Dubai,AE,Central,97400.0,8238,32257.0,pick/pack|cross-dock|bonded storage|kitting,chilled,N,semi-auto,2.0,1.3,29.0,25.21
+WARI0576,WH-HAM-016,22 Harbour Way,Hamburg,DE,North,96000.0,7274,37937.0,kitting|returns|labelling|bonded storage,chilled,Y,semi-auto,1.8,1.6,31.0,44.49
+WARI0577,WH-MEX-013,31 Airport Road,Mexico City,MX,Central,275300.0,24138,106115.0,bonded storage,ambient,N,semi-auto,1.6,1.6,56.0,11.87
+WARI0578,WH-DEL-028,231 Airport Road,Delhi,IN,North,81600.0,8985,29835.0,labelling,chilled,N,semi-auto,1.0,1.3,31.0,17.98
+WARI0579,WH-DEL-029,157 Airport Road,Delhi,IN,North,89600.0,6627,31291.0,labelling,ambient,N,manual,1.9,2.1,54.0,6.36
+WARI0580,WH-DFW-014,228 Airport Road,Dallas,US,South,85100.0,6670,33377.0,bonded storage|labelling|kitting|pick/pack,chilled,N,semi-auto,1.1,0.9,63.0,24.55
+WARI0581,WH-RTM-016,186 Harbour Way,Rotterdam,NL,West,154000.0,11128,68109.0,pick/pack|cross-dock|returns|labelling,ambient,Y,manual,5.7,2.2,41.0,14.88
+WARI0582,WH-SIN-030,150 Airport Road,Singapore,SG,Central,348000.0,26709,120438.0,bonded storage,ambient,N,semi-auto,1.4,0.8,42.0,17.73
+WARI0583,WH-LAX-019,29 Airport Road,Los Angeles,US,West,110200.0,8283,33979.0,labelling,ambient,N,manual,2.6,2.3,42.0,18.6
+WARI0584,WH-BLR-024,108 Ring Road,Bangalore,IN,South,321400.0,23671,138751.0,pick/pack|bonded storage|cross-dock,ambient,Y,full-auto,0.7,0.5,73.0,8.6
+WARI0585,WH-PVG-024,58 Market Boulevard,Shanghai,CN,East,117500.0,11443,35582.0,pick/pack|returns,ambient,Y,full-auto,1.0,0.5,89.0,9.02
+WARI0586,WH-PVG-025,39 Industrial Road,Shanghai,CN,East,45400.0,3261,14060.0,labelling,ambient,N,semi-auto,1.6,1.6,12.0,8.66
+WARI0587,WH-DEL-030,119 Ring Road,Delhi,IN,North,239800.0,23355,77104.0,pick/pack|returns|cross-dock|bonded storage,ambient,Y,semi-auto,1.1,1.1,51.0,6.49
+WARI0588,WH-RTM-017,75 Ring Road,Rotterdam,NL,West,108300.0,7801,44621.0,returns|pick/pack|cross-dock,chilled,Y,semi-auto,1.2,1.4,53.0,25.62
+WARI0589,WH-DXB-024,228 Ring Road,Dubai,AE,Central,299400.0,23071,92890.0,returns|kitting,ambient,N,manual,2.9,2.7,33.0,19.93
+WARI0590,WH-BER-016,7 Airport Road,Berlin,DE,East,195900.0,15473,73353.0,cross-dock|kitting,chilled,N,semi-auto,1.6,1.6,78.0,30.71
+WARI0591,WH-HYD-026,7 Harbour Way,Hyderabad,IN,South,211300.0,20814,67756.0,pick/pack,ambient,N,manual,2.1,2.0,53.0,10.01
+WARI0592,WH-CGN-015,150 Ring Road,Cologne,DE,West,64500.0,6123,24727.0,cross-dock|labelling,ambient,N,full-auto,0.6,0.4,87.0,18.95
+WARI0593,WH-PEK-014,23 Ring Road,Beijing,CN,North,56100.0,5741,20926.0,bonded storage|labelling|cross-dock,ambient,N,manual,2.2,1.9,44.0,11.56
+WARI0594,WH-GRU-016,133 Airport Road,Sao Paulo,BR,South,107000.0,10211,37081.0,bonded storage|labelling|returns,ambient,Y,semi-auto,1.2,0.9,31.0,7.43
+WARI0595,WH-CCU-012,195 Market Boulevard,Kolkata,IN,East,42500.0,3129,16414.0,returns|bonded storage|cross-dock,ambient,N,full-auto,0.8,0.8,76.0,9.52
+WARI0596,WH-LHR-030,30 Airport Road,London,GB,South,51600.0,4568,17851.0,returns|cross-dock|kitting|bonded storage,ambient,N,full-auto,1.0,0.9,16.0,22.13
+WARI0597,WH-BER-017,17 Industrial Road,Berlin,DE,East,65000.0,4717,27704.0,kitting|returns,chilled,N,semi-auto,1.9,1.6,49.0,37.73
+WARI0598,WH-BOM-025,228 Ring Road,Mumbai,IN,West,46600.0,3899,20467.0,bonded storage|kitting|labelling|returns,chilled,Y,manual,2.5,3.2,29.0,17.76
+WARI0599,WH-MAN-013,206 Ring Road,Manchester,GB,North,102000.0,11228,38523.0,returns|bonded storage|labelling|cross-dock,frozen,N,semi-auto,1.0,0.8,47.0,26.64
+WARI0600,WH-PVG-026,59 Ring Road,Shanghai,CN,East,111700.0,10447,35565.0,cross-dock|pick/pack|bonded storage|labelling,chilled,N,manual,2.6,2.2,70.0,17.84
+WARI0601,WH-BOM-026,116 Industrial Road,Mumbai,IN,West,76100.0,7106,26503.0,returns|cross-dock|pick/pack|kitting,ambient,N,full-auto,0.8,0.4,76.0,7.24
+WARI0602,WH-SIN-031,37 Airport Road,Singapore,SG,Central,45900.0,4125,19425.0,kitting|cross-dock,ambient,Y,full-auto,1.0,0.4,75.0,16.06
+WARI0603,WH-PVG-027,201 Harbour Way,Shanghai,CN,East,61500.0,4976,20356.0,cross-dock,ambient,N,manual,2.4,3.1,20.0,9.2
+WARI0604,WH-ATL-007,46 Harbour Way,Atlanta,US,South,129000.0,12474,41162.0,cross-dock|bonded storage,frozen,N,manual,1.7,2.4,57.0,30.49
+WARI0605,WH-BLR-025,199 Ring Road,Bangalore,IN,South,92400.0,8379,41085.0,labelling|returns|cross-dock,frozen,N,manual,2.4,2.5,61.0,14.34
+WARI0606,WH-KIX-006,60 Industrial Road,Osaka,JP,West,118000.0,8436,45156.0,pick/pack|bonded storage|cross-dock|labelling,chilled,N,manual,3.8,3.2,25.0,24.36
+WARI0607,WH-GIG-009,27 Market Boulevard,Rio de Janeiro,BR,East,58800.0,5435,21701.0,labelling|pick/pack|bonded storage,ambient,N,semi-auto,1.6,1.2,76.0,10.88
+WARI0608,WH-GIG-010,51 Market Boulevard,Rio de Janeiro,BR,East,147200.0,12772,64539.0,returns|cross-dock|kitting,ambient,N,semi-auto,1.2,1.3,65.0,11.39
+WARI0609,WH-PEK-015,130 Industrial Road,Beijing,CN,North,189800.0,16405,72196.0,returns|labelling,frozen,N,manual,2.3,2.3,40.0,23.87
+WARI0610,WH-BOM-027,212 Airport Road,Mumbai,IN,West,44000.0,4410,16464.0,kitting|cross-dock,chilled,Y,semi-auto,1.6,0.8,51.0,13.01
+WARI0611,WH-PEK-016,10 Market Boulevard,Beijing,CN,North,79800.0,6950,27522.0,cross-dock|kitting|bonded storage,ambient,N,semi-auto,1.7,1.4,54.0,9.74
+WARI0612,WH-RTM-018,35 Ring Road,Rotterdam,NL,West,34500.0,3409,13829.0,kitting|returns|bonded storage|pick/pack,ambient,N,semi-auto,1.8,1.6,51.0,20.36
+WARI0613,WH-GDL-003,133 Industrial Road,Guadalajara,MX,West,195400.0,20482,79536.0,kitting,ambient,N,full-auto,0.8,0.6,38.0,11.29
+WARI0614,WH-PVG-028,22 Harbour Way,Shanghai,CN,East,521400.0,39985,167013.0,returns|cross-dock|pick/pack,ambient,N,semi-auto,1.8,1.1,34.0,11.18
+WARI0615,WH-ORD-020,84 Harbour Way,Chicago,US,Central,206800.0,16448,86260.0,returns|kitting|pick/pack,chilled,N,semi-auto,1.9,1.8,35.0,29.6
+WARI0616,WH-FRA-020,90 Industrial Road,Frankfurt,DE,Central,99100.0,9577,36316.0,kitting|cross-dock|bonded storage|returns,ambient,N,semi-auto,1.6,1.5,56.0,30.64
+WARI0617,WH-PVG-029,117 Harbour Way,Shanghai,CN,East,122700.0,12689,44538.0,kitting,ambient,N,manual,3.3,2.1,36.0,8.82
+WARI0618,WH-RTM-019,172 Airport Road,Rotterdam,NL,West,163900.0,11777,71402.0,labelling|bonded storage|kitting|pick/pack,ambient,N,full-auto,0.9,0.6,34.0,21.27
+WARI0619,WH-BSB-007,59 Industrial Road,Brasilia,BR,Central,45400.0,3341,14677.0,pick/pack|returns|kitting|cross-dock,frozen,N,manual,3.4,2.3,33.0,19.47
+WARI0620,WH-PNQ-021,79 Industrial Road,Pune,IN,West,114200.0,10563,42644.0,labelling|pick/pack,chilled,N,semi-auto,1.2,1.1,40.0,8.39
+WARI0621,WH-CCU-013,104 Ring Road,Kolkata,IN,East,108100.0,8839,39724.0,bonded storage|returns|kitting,frozen,N,manual,2.0,2.4,33.0,10.52
+WARI0622,WH-RTM-020,94 Ring Road,Rotterdam,NL,West,93900.0,8995,36636.0,pick/pack,ambient,N,manual,3.1,2.4,8.0,12.16
+WARI0623,WH-FRA-021,172 Ring Road,Frankfurt,DE,Central,81600.0,7498,27193.0,cross-dock|returns|bonded storage,ambient,N,semi-auto,1.1,1.8,44.0,17.84
+WARI0624,WH-AMD-018,11 Airport Road,Ahmedabad,IN,West,116800.0,9992,39382.0,kitting,frozen,N,semi-auto,1.7,1.4,55.0,10.73
+WARI0625,WH-BLR-026,36 Airport Road,Bangalore,IN,South,54300.0,5246,16698.0,bonded storage,ambient,N,manual,3.3,2.0,40.0,7.65
+WARI0626,WH-HYD-027,34 Ring Road,Hyderabad,IN,South,64800.0,6870,27313.0,pick/pack|kitting|labelling|bonded storage,chilled,N,manual,5.4,2.4,31.0,12.06
+WARI0627,WH-LAX-020,128 Market Boulevard,Los Angeles,US,West,133200.0,10573,41855.0,kitting,chilled,N,manual,3.0,1.7,46.0,24.11
+WARI0628,WH-DEL-031,21 Harbour Way,Delhi,IN,North,106500.0,10696,41738.0,labelling|bonded storage,chilled,Y,full-auto,1.3,0.9,54.0,11.11
+WARI0629,WH-MEX-014,18 Ring Road,Mexico City,MX,Central,110900.0,10564,33783.0,labelling|returns,chilled,Y,full-auto,0.9,0.7,59.0,16.6
+WARI0630,WH-PVG-030,187 Airport Road,Shanghai,CN,East,216500.0,15716,84161.0,returns|kitting|labelling|cross-dock,ambient,N,full-auto,1.0,0.4,66.0,8.31
+WARI0631,WH-RTM-021,235 Ring Road,Rotterdam,NL,West,102100.0,8502,34149.0,cross-dock|labelling|bonded storage,ambient,Y,semi-auto,1.5,1.1,67.0,17.93
+WARI0632,WH-FRA-022,9 Ring Road,Frankfurt,DE,Central,94700.0,9339,37858.0,labelling|bonded storage|pick/pack,ambient,N,semi-auto,2.0,1.5,26.0,11.31
+WARI0633,WH-MEX-015,42 Industrial Road,Mexico City,MX,Central,173400.0,16625,71961.0,bonded storage,ambient,N,semi-auto,0.9,1.1,63.0,9.69
+WARI0634,WH-SEA-008,122 Airport Road,Seattle,US,West,378300.0,37385,169039.0,cross-dock|labelling,chilled,N,semi-auto,1.4,1.1,35.0,34.49
+WARI0635,WH-ATL-008,216 Market Boulevard,Atlanta,US,South,79100.0,5923,32557.0,returns|kitting|cross-dock,chilled,N,semi-auto,1.2,1.0,50.0,31.14
+WARI0636,WH-DXB-025,121 Industrial Road,Dubai,AE,Central,151000.0,11611,66725.0,returns,chilled,N,semi-auto,1.9,1.5,17.0,25.27
+WARI0637,WH-PVG-031,91 Harbour Way,Shanghai,CN,East,91700.0,7807,40298.0,bonded storage,chilled,Y,manual,2.9,1.9,21.0,13.69
+WARI0638,WH-JFK-017,201 Harbour Way,New York,US,East,56600.0,5867,19363.0,labelling|kitting,chilled,N,semi-auto,1.7,1.4,23.0,37.18
+WARI0639,WH-DEL-032,185 Industrial Road,Delhi,IN,North,108000.0,8510,38883.0,returns|bonded storage|cross-dock|pick/pack,ambient,Y,semi-auto,1.1,1.3,39.0,8.85
+WARI0640,WH-BLR-027,192 Airport Road,Bangalore,IN,South,168300.0,12704,60885.0,returns|cross-dock|kitting,chilled,N,full-auto,0.9,0.9,63.0,11.84
+WARI0641,WH-AMD-019,56 Airport Road,Ahmedabad,IN,West,61300.0,5264,21558.0,pick/pack|labelling,chilled,N,full-auto,0.8,0.9,64.0,13.32
+WARI0642,WH-BLR-028,156 Airport Road,Bangalore,IN,South,240200.0,23885,98691.0,cross-dock|kitting|pick/pack|returns,chilled,N,manual,2.9,2.7,49.0,10.45
+WARI0643,WH-MUC-011,44 Market Boulevard,Munich,DE,South,83500.0,6698,29868.0,bonded storage|returns,chilled,N,full-auto,0.8,0.6,51.0,25.78
+WARI0644,WH-LAX-021,110 Harbour Way,Los Angeles,US,West,80500.0,7574,35290.0,pick/pack,ambient,N,semi-auto,1.6,1.5,52.0,15.28
+WARI0645,WH-SIN-032,201 Airport Road,Singapore,SG,Central,185700.0,13673,71277.0,bonded storage|cross-dock|pick/pack|kitting,ambient,Y,manual,3.5,3.0,12.0,21.13
+WARI0646,WH-HAM-017,191 Ring Road,Hamburg,DE,North,132700.0,10088,45882.0,bonded storage|cross-dock,chilled,N,semi-auto,2.1,1.7,73.0,21.97
+WARI0647,WH-PNQ-022,133 Harbour Way,Pune,IN,West,65800.0,5967,28083.0,bonded storage|labelling|pick/pack,ambient,N,manual,2.6,2.2,60.0,7.03
+WARI0648,WH-FRA-023,185 Market Boulevard,Frankfurt,DE,Central,44000.0,4784,17721.0,kitting|cross-dock,ambient,N,semi-auto,1.4,1.0,37.0,19.17
+WARI0649,WH-DXB-026,17 Harbour Way,Dubai,AE,Central,365000.0,26563,126835.0,kitting|labelling|cross-dock|returns,frozen,Y,manual,3.1,2.2,62.0,20.05
+WARI0650,WH-MUC-012,199 Market Boulevard,Munich,DE,South,124300.0,9026,53987.0,bonded storage,frozen,Y,semi-auto,1.7,1.3,28.0,28.56
+WARI0651,WH-SEA-009,190 Ring Road,Seattle,US,West,407900.0,35692,149708.0,kitting|pick/pack|returns,ambient,Y,semi-auto,2.1,1.6,30.0,14.64
+WARI0652,WH-ORD-021,178 Harbour Way,Chicago,US,Central,78000.0,8636,24636.0,cross-dock|kitting|returns,ambient,N,semi-auto,1.8,1.1,44.0,18.22
+WARI0653,WH-SIN-033,35 Harbour Way,Singapore,SG,Central,138800.0,11006,58617.0,bonded storage|kitting|pick/pack|labelling,chilled,N,manual,3.0,2.1,19.0,27.24
+WARI0654,WH-SIN-034,52 Market Boulevard,Singapore,SG,Central,46400.0,4462,18836.0,bonded storage|labelling|returns|kitting,chilled,N,manual,3.7,3.5,29.0,39.1
+WARI0655,WH-PEK-017,53 Airport Road,Beijing,CN,North,54400.0,4265,16624.0,pick/pack|returns,ambient,N,full-auto,0.4,0.5,93.0,8.15
+WARI0656,WH-PVG-032,164 Industrial Road,Shanghai,CN,East,81300.0,8893,26071.0,bonded storage|pick/pack|cross-dock|returns,chilled,N,manual,2.1,1.5,26.0,10.87
+WARI0657,WH-ORD-022,68 Industrial Road,Chicago,US,Central,352600.0,29179,153033.0,bonded storage,ambient,Y,full-auto,0.7,0.6,82.0,22.3
+WARI0658,WH-DXB-027,32 Airport Road,Dubai,AE,Central,129400.0,9449,39613.0,cross-dock|kitting,ambient,N,semi-auto,2.0,1.2,30.0,15.39
+WARI0659,WH-NRT-010,135 Harbour Way,Tokyo,JP,East,235500.0,20311,90094.0,cross-dock,ambient,N,semi-auto,1.5,1.4,48.0,17.96
+WARI0660,WH-BLR-029,86 Ring Road,Bangalore,IN,South,455000.0,33136,140538.0,cross-dock|bonded storage|kitting,frozen,Y,semi-auto,1.4,1.2,46.0,13.21
+WARI0661,WH-GRU-017,115 Ring Road,Sao Paulo,BR,South,214100.0,16983,90965.0,returns|pick/pack|bonded storage,ambient,N,semi-auto,1.6,1.2,43.0,11.07
+WARI0662,WH-CCU-014,175 Harbour Way,Kolkata,IN,East,207700.0,17338,67254.0,bonded storage|kitting|returns|pick/pack,ambient,N,semi-auto,1.1,1.6,44.0,8.25
+WARI0663,WH-MAA-024,56 Ring Road,Chennai,IN,South,120700.0,9124,47078.0,bonded storage|labelling|pick/pack,ambient,Y,manual,3.5,3.3,30.0,7.14
+WARI0664,WH-WUH-013,217 Industrial Road,Wuhan,CN,Central,303300.0,22295,135821.0,pick/pack|returns|labelling|kitting,ambient,Y,manual,3.0,3.3,23.0,9.84
+WARI0665,WH-FRA-024,172 Industrial Road,Frankfurt,DE,Central,142000.0,10680,56747.0,cross-dock|kitting,ambient,N,manual,2.9,2.3,8.0,15.87
+WARI0666,WH-MTY-013,196 Industrial Road,Monterrey,MX,North,244100.0,17961,87954.0,labelling,ambient,N,semi-auto,1.9,1.4,57.0,9.2
+WARI0667,WH-SEA-010,99 Harbour Way,Seattle,US,West,87900.0,9427,31183.0,bonded storage,ambient,Y,semi-auto,1.9,0.9,58.0,15.98
+WARI0668,WH-CTU-011,141 Airport Road,Chengdu,CN,West,178900.0,17782,79209.0,bonded storage,chilled,N,semi-auto,1.8,1.4,56.0,19.69
+WARI0669,WH-MAA-025,188 Harbour Way,Chennai,IN,South,148500.0,14367,57637.0,pick/pack|cross-dock,ambient,N,manual,3.8,3.3,22.0,7.28
+WARI0670,WH-SEA-011,12 Ring Road,Seattle,US,West,87900.0,6366,39486.0,pick/pack|returns|kitting,frozen,Y,semi-auto,1.8,1.3,27.0,30.33
+WARI0671,WH-SIN-035,88 Ring Road,Singapore,SG,Central,41100.0,3030,12705.0,pick/pack,chilled,Y,semi-auto,1.1,0.9,36.0,18.31
+WARI0672,WH-BLR-030,28 Airport Road,Bangalore,IN,South,138000.0,10570,58170.0,kitting|labelling|bonded storage|returns,chilled,Y,full-auto,0.9,0.7,76.0,9.29
+WARI0673,WH-PVG-033,192 Industrial Road,Shanghai,CN,East,151200.0,11642,49565.0,labelling|pick/pack,ambient,N,semi-auto,2.1,1.1,33.0,11.04
+WARI0674,WH-MEX-016,233 Industrial Road,Mexico City,MX,Central,54600.0,4866,19188.0,returns|labelling|kitting,ambient,N,full-auto,0.6,0.8,74.0,8.81
+WARI0675,WH-JFK-018,216 Harbour Way,New York,US,East,122100.0,12856,48517.0,kitting,frozen,N,manual,3.3,3.4,9.0,31.11
+WARI0676,WH-SZX-019,220 Harbour Way,Shenzhen,CN,South,135600.0,10997,57088.0,returns|labelling,chilled,N,semi-auto,1.4,0.9,50.0,17.03
+WARI0677,WH-PEK-018,90 Market Boulevard,Beijing,CN,North,239600.0,20634,92305.0,kitting|cross-dock|labelling|pick/pack,ambient,N,semi-auto,1.4,0.8,55.0,12.73
+WARI0678,WH-RTM-022,125 Ring Road,Rotterdam,NL,West,136800.0,12416,43191.0,pick/pack|returns,ambient,N,manual,2.5,2.4,25.0,14.77
+WARI0679,WH-MAA-026,94 Harbour Way,Chennai,IN,South,180100.0,16649,54131.0,kitting,ambient,Y,semi-auto,2.0,1.5,37.0,7.35
+WARI0680,WH-SIN-036,88 Market Boulevard,Singapore,SG,Central,99400.0,10131,42808.0,cross-dock|kitting|returns,frozen,N,manual,4.3,2.6,23.0,21.88
+WARI0681,WH-PVG-034,4 Market Boulevard,Shanghai,CN,East,88600.0,8037,30231.0,returns|kitting|bonded storage,frozen,Y,manual,2.6,2.9,8.0,22.54
+WARI0682,WH-PVG-035,142 Harbour Way,Shanghai,CN,East,100100.0,7351,40109.0,bonded storage,chilled,Y,semi-auto,1.2,0.7,49.0,25.98
+WARI0683,WH-PEK-019,195 Industrial Road,Beijing,CN,North,80300.0,8044,33444.0,bonded storage,frozen,N,semi-auto,1.6,1.2,63.0,17.35
+WARI0684,WH-LHR-031,95 Harbour Way,London,GB,South,93100.0,7766,37749.0,pick/pack|labelling,chilled,N,manual,3.7,2.1,30.0,24.34
+WARI0685,WH-SIN-037,204 Airport Road,Singapore,SG,Central,158300.0,13064,49902.0,cross-dock,chilled,N,manual,3.6,2.9,10.0,25.82
+WARI0686,WH-BOM-028,107 Harbour Way,Mumbai,IN,West,161200.0,14774,67097.0,kitting|labelling,ambient,Y,manual,3.5,2.7,73.0,8.08
+WARI0687,WH-HAM-018,153 Airport Road,Hamburg,DE,North,150400.0,14531,65253.0,kitting|bonded storage|labelling,ambient,N,semi-auto,1.6,1.0,58.0,18.51
+WARI0688,WH-WUH-014,3 Ring Road,Wuhan,CN,Central,136800.0,13987,57323.0,kitting,ambient,N,manual,2.4,1.9,19.0,10.36
+WARI0689,WH-DEL-033,149 Market Boulevard,Delhi,IN,North,277700.0,25066,104578.0,returns|labelling,ambient,N,manual,3.3,3.6,54.0,5.83
+WARI0690,WH-JFK-019,71 Airport Road,New York,US,East,276300.0,23987,91152.0,kitting|cross-dock,chilled,N,semi-auto,1.1,1.2,18.0,25.96
+WARI0691,WH-BLR-031,192 Ring Road,Bangalore,IN,South,122600.0,13352,48275.0,labelling|pick/pack,ambient,N,manual,3.5,2.3,16.0,8.75
+WARI0692,WH-LAX-022,1 Airport Road,Los Angeles,US,West,327200.0,24022,132533.0,labelling,ambient,Y,full-auto,1.1,0.4,79.0,13.78
+WARI0693,WH-DXB-028,27 Harbour Way,Dubai,AE,Central,297700.0,33053,101419.0,cross-dock|kitting|bonded storage,ambient,N,semi-auto,1.4,1.4,32.0,13.33
+WARI0694,WH-LHR-032,196 Industrial Road,London,GB,South,122500.0,13261,48557.0,labelling|returns|pick/pack,ambient,N,semi-auto,1.7,1.4,49.0,15.66
+WARI0695,WH-WUH-015,107 Industrial Road,Wuhan,CN,Central,71700.0,5810,30929.0,returns|labelling|pick/pack,ambient,N,semi-auto,1.5,1.6,51.0,10.15
+WARI0696,WH-MAA-027,65 Market Boulevard,Chennai,IN,South,85700.0,6619,30597.0,pick/pack|bonded storage|cross-dock|kitting,ambient,Y,manual,3.7,1.9,66.0,8.72
+WARI0697,WH-DXB-029,5 Ring Road,Dubai,AE,Central,117000.0,10364,44433.0,bonded storage|pick/pack|returns|kitting,chilled,N,semi-auto,2.1,1.7,53.0,30.69
+WARI0698,WH-DXB-030,86 Industrial Road,Dubai,AE,Central,88600.0,8348,36107.0,kitting|cross-dock|labelling,frozen,N,full-auto,0.6,0.7,66.0,27.97
+WARI0699,WH-BOM-029,190 Industrial Road,Mumbai,IN,West,55500.0,4412,22818.0,kitting|bonded storage|returns,ambient,N,semi-auto,1.0,0.7,45.0,5.29
+WARI0700,WH-PVG-036,127 Harbour Way,Shanghai,CN,East,53400.0,3999,21182.0,bonded storage|labelling|pick/pack|kitting,frozen,N,semi-auto,1.6,1.5,26.0,25.5
+WARI0701,WH-BER-018,29 Harbour Way,Berlin,DE,East,81800.0,7740,31029.0,labelling|kitting,ambient,Y,semi-auto,1.3,0.9,31.0,22.41
+WARI0702,WH-CTU-012,90 Harbour Way,Chengdu,CN,West,73200.0,6061,29668.0,labelling,ambient,N,manual,2.8,2.5,40.0,8.96
+WARI0703,WH-SIN-038,83 Industrial Road,Singapore,SG,Central,29200.0,2165,12474.0,bonded storage|cross-dock|kitting,chilled,Y,semi-auto,1.4,1.3,31.0,30.58
+WARI0704,WH-BOM-030,26 Ring Road,Mumbai,IN,West,198200.0,16095,86153.0,returns|pick/pack,frozen,N,manual,4.1,3.2,8.0,15.48
+WARI0705,WH-CCU-015,89 Ring Road,Kolkata,IN,East,227400.0,24172,82864.0,cross-dock|pick/pack|returns,frozen,N,manual,2.6,1.9,9.0,14.11
+WARI0706,WH-RTM-023,34 Airport Road,Rotterdam,NL,West,166800.0,17022,67869.0,kitting,ambient,N,manual,3.7,2.6,34.0,25.08
+WARI0707,WH-MUC-013,171 Market Boulevard,Munich,DE,South,25200.0,1937,9095.0,kitting|cross-dock|labelling|returns,ambient,N,semi-auto,1.2,1.1,46.0,15.36
+WARI0708,WH-MAN-014,55 Harbour Way,Manchester,GB,North,96300.0,8456,41319.0,kitting|cross-dock,frozen,N,manual,3.4,1.5,52.0,25.11
+WARI0709,WH-AMD-020,69 Airport Road,Ahmedabad,IN,West,151100.0,14874,64171.0,bonded storage|labelling,ambient,N,manual,3.9,2.6,8.0,7.93
+WARI0710,WH-GIG-011,37 Industrial Road,Rio de Janeiro,BR,East,263300.0,27954,108723.0,labelling|returns|bonded storage,ambient,N,manual,2.7,1.8,55.0,8.73
+WARI0711,WH-HAM-019,190 Industrial Road,Hamburg,DE,North,503800.0,53672,188121.0,bonded storage,frozen,N,manual,2.8,1.9,42.0,34.45
+WARI0712,WH-HAM-020,223 Airport Road,Hamburg,DE,North,110900.0,9587,42234.0,pick/pack|labelling|bonded storage|returns,ambient,N,full-auto,0.5,0.9,54.0,16.5
+WARI0713,WH-JFK-020,47 Industrial Road,New York,US,East,122700.0,9678,51550.0,labelling|cross-dock,ambient,N,full-auto,1.1,0.8,53.0,15.19
+WARI0714,WH-LHR-033,127 Market Boulevard,London,GB,South,154800.0,13975,47558.0,kitting|returns|pick/pack|cross-dock,frozen,N,semi-auto,2.1,1.1,48.0,31.83
+WARI0715,WH-SIN-039,218 Harbour Way,Singapore,SG,Central,73000.0,6640,28112.0,pick/pack|cross-dock|bonded storage|labelling,chilled,Y,manual,2.8,2.1,24.0,19.35
+WARI0716,WH-NRT-011,226 Market Boulevard,Tokyo,JP,East,64300.0,7137,21616.0,kitting|pick/pack,ambient,N,manual,3.0,3.1,17.0,12.88
+WARI0717,WH-SEA-012,34 Market Boulevard,Seattle,US,West,204400.0,18878,79799.0,kitting|pick/pack|cross-dock|bonded storage,ambient,N,manual,3.2,3.2,43.0,16.63
+WARI0718,WH-MAN-015,144 Harbour Way,Manchester,GB,North,177100.0,17823,65784.0,kitting|pick/pack|returns,ambient,N,manual,3.0,2.8,8.0,18.93
+WARI0719,WH-FRA-025,121 Airport Road,Frankfurt,DE,Central,95600.0,8698,37817.0,pick/pack,frozen,Y,full-auto,0.8,0.5,69.0,23.77
+WARI0720,WH-JFK-021,98 Ring Road,New York,US,East,36700.0,3983,11534.0,cross-dock|kitting|pick/pack|labelling,chilled,N,semi-auto,2.1,1.9,53.0,28.74
+WARI0721,WH-MTY-014,195 Ring Road,Monterrey,MX,North,24600.0,2091,10814.0,kitting|labelling|pick/pack|returns,chilled,N,full-auto,0.8,0.6,52.0,12.39
+WARI0722,WH-AMD-021,7 Industrial Road,Ahmedabad,IN,West,104500.0,8790,40514.0,kitting,frozen,N,semi-auto,2.2,1.3,23.0,15.82
+WARI0723,WH-HYD-028,202 Ring Road,Hyderabad,IN,South,107100.0,8101,36854.0,pick/pack|returns,ambient,N,manual,2.9,2.3,18.0,8.07
+WARI0724,WH-SZX-020,57 Ring Road,Shenzhen,CN,South,92600.0,9423,38864.0,cross-dock,ambient,N,semi-auto,2.3,1.5,23.0,11.91
+WARI0725,WH-LHR-034,35 Ring Road,London,GB,South,206500.0,17149,83074.0,labelling,frozen,N,full-auto,1.0,0.6,43.0,32.28
+WARI0726,WH-MAA-028,151 Ring Road,Chennai,IN,South,128000.0,9680,47007.0,bonded storage,ambient,N,manual,2.1,1.4,51.0,5.55
+WARI0727,WH-MAN-016,226 Industrial Road,Manchester,GB,North,27600.0,2030,9426.0,cross-dock|returns|pick/pack,ambient,N,manual,2.0,2.5,42.0,26.3
+WARI0728,WH-MEX-017,124 Harbour Way,Mexico City,MX,Central,445800.0,45137,155132.0,bonded storage,ambient,N,manual,5.0,3.3,12.0,9.28
+WARI0729,WH-MUC-014,231 Ring Road,Munich,DE,South,19000.0,1561,5832.0,pick/pack,frozen,N,full-auto,0.5,0.6,57.0,34.28
+WARI0730,WH-MEX-018,147 Harbour Way,Mexico City,MX,Central,74900.0,7675,26798.0,pick/pack|kitting,chilled,Y,manual,2.2,2.8,27.0,13.28
+WARI0731,WH-MAA-029,143 Market Boulevard,Chennai,IN,South,54600.0,5480,20594.0,kitting|cross-dock|bonded storage|returns,chilled,Y,manual,2.5,2.3,53.0,15.29
+WARI0732,WH-PVG-037,45 Airport Road,Shanghai,CN,East,154600.0,12288,65906.0,labelling|cross-dock|bonded storage|kitting,ambient,N,semi-auto,1.7,1.5,14.0,7.67
+WARI0733,WH-KIX-007,36 Industrial Road,Osaka,JP,West,44700.0,3390,17762.0,bonded storage|returns|kitting|labelling,ambient,N,full-auto,0.6,0.7,59.0,13.27
+WARI0734,WH-FRA-026,151 Ring Road,Frankfurt,DE,Central,174800.0,16162,58135.0,bonded storage|labelling|pick/pack|kitting,ambient,N,manual,2.9,2.4,26.0,15.22
+WARI0735,WH-RTM-024,15 Airport Road,Rotterdam,NL,West,88400.0,6809,39296.0,pick/pack|kitting|cross-dock,ambient,N,manual,2.2,1.7,45.0,18.93
+WARI0736,WH-CTU-013,233 Ring Road,Chengdu,CN,West,182300.0,14677,60743.0,returns,chilled,N,manual,2.6,2.1,41.0,12.72
+WARI0737,WH-AMD-022,67 Ring Road,Ahmedabad,IN,West,20600.0,1907,8086.0,returns|bonded storage|labelling,ambient,N,full-auto,0.9,0.7,38.0,6.61
+WARI0738,WH-GRU-018,111 Industrial Road,Sao Paulo,BR,South,95700.0,9202,33421.0,kitting|returns,frozen,N,semi-auto,2.1,1.1,63.0,14.9
+WARI0739,WH-ORD-023,44 Market Boulevard,Chicago,US,Central,179500.0,14194,57120.0,kitting|labelling|bonded storage,chilled,Y,manual,2.7,2.9,45.0,31.15
+WARI0740,WH-BOM-031,108 Industrial Road,Mumbai,IN,West,49700.0,3764,21057.0,bonded storage|labelling,ambient,N,semi-auto,2.0,1.3,42.0,8.27
+WARI0741,WH-CCU-016,56 Airport Road,Kolkata,IN,East,136700.0,14463,53091.0,returns|labelling|bonded storage|kitting,ambient,N,semi-auto,1.4,1.9,16.0,9.03
+WARI0742,WH-LHR-035,201 Market Boulevard,London,GB,South,133600.0,11764,50587.0,pick/pack,ambient,N,full-auto,0.6,0.5,59.0,15.71
+WARI0743,WH-SIN-040,16 Market Boulevard,Singapore,SG,Central,131000.0,12633,45207.0,returns|bonded storage,ambient,Y,manual,2.9,2.8,21.0,17.25
+WARI0744,WH-WUH-016,100 Market Boulevard,Wuhan,CN,Central,85400.0,8925,35600.0,bonded storage,chilled,N,semi-auto,1.8,1.7,45.0,17.09
+WARI0745,WH-BLR-032,184 Airport Road,Bangalore,IN,South,183200.0,18486,78390.0,bonded storage|returns,chilled,N,manual,2.8,2.0,8.0,9.82
+WARI0746,WH-LHR-036,212 Airport Road,London,GB,South,140400.0,10747,59729.0,returns|labelling|kitting,ambient,N,semi-auto,1.4,1.3,50.0,21.39
+WARI0747,WH-SZX-021,232 Market Boulevard,Shenzhen,CN,South,134800.0,10859,41892.0,returns|kitting|bonded storage|cross-dock,frozen,Y,semi-auto,1.9,1.3,52.0,20.3
+WARI0748,WH-BLR-033,14 Market Boulevard,Bangalore,IN,South,73400.0,5302,24198.0,returns|labelling|kitting|cross-dock,ambient,N,manual,1.6,1.6,37.0,9.97
+WARI0749,WH-FRA-027,32 Industrial Road,Frankfurt,DE,Central,55200.0,5182,17593.0,pick/pack,chilled,N,semi-auto,1.3,1.4,46.0,31.67
+WARI0750,WH-LAX-023,60 Industrial Road,Los Angeles,US,West,153800.0,11337,53149.0,returns,ambient,Y,manual,3.3,2.4,14.0,12.61
+WARI0751,WH-SIN-041,229 Market Boulevard,Singapore,SG,Central,67100.0,7111,21270.0,bonded storage|returns|labelling,ambient,Y,manual,2.6,2.0,64.0,15.61
+WARI0752,WH-SEA-013,232 Market Boulevard,Seattle,US,West,302000.0,22593,98617.0,labelling|pick/pack,frozen,N,manual,4.0,2.3,8.0,20.83
+WARI0753,WH-SIN-042,138 Industrial Road,Singapore,SG,Central,458000.0,49514,185942.0,bonded storage|pick/pack|returns,chilled,Y,semi-auto,1.7,1.6,41.0,17.76
+WARI0754,WH-GRU-019,176 Market Boulevard,Sao Paulo,BR,South,67100.0,6785,26859.0,returns|labelling|cross-dock|pick/pack,ambient,N,manual,3.0,2.1,24.0,8.04
+WARI0755,WH-FRA-028,113 Ring Road,Frankfurt,DE,Central,61900.0,4751,21178.0,labelling,ambient,Y,manual,2.4,2.0,25.0,22.86
+WARI0756,WH-NRT-012,217 Market Boulevard,Tokyo,JP,East,150000.0,10966,63531.0,returns|labelling|kitting|pick/pack,frozen,N,semi-auto,2.2,1.1,64.0,33.11
+WARI0757,WH-ORD-024,27 Airport Road,Chicago,US,Central,136100.0,11387,54484.0,pick/pack|returns|bonded storage,chilled,N,full-auto,0.8,1.0,64.0,28.67
+WARI0758,WH-LAX-024,192 Industrial Road,Los Angeles,US,West,107600.0,8089,39250.0,pick/pack|cross-dock|returns|bonded storage,chilled,N,manual,3.8,2.5,8.0,23.73
+WARI0759,WH-MAA-030,115 Harbour Way,Chennai,IN,South,164700.0,17126,49934.0,labelling|pick/pack|kitting,chilled,Y,semi-auto,1.8,1.1,85.0,10.81
+WARI0760,WH-DXB-031,109 Ring Road,Dubai,AE,Central,180400.0,13543,71867.0,labelling|kitting|pick/pack|returns,ambient,N,manual,2.7,2.0,60.0,19.99
+WARI0761,WH-DXB-032,136 Industrial Road,Dubai,AE,Central,64100.0,6149,26751.0,returns|bonded storage,frozen,N,semi-auto,1.0,0.9,75.0,32.09
+WARI0762,WH-MAA-031,114 Airport Road,Chennai,IN,South,60500.0,4415,20178.0,cross-dock|returns|kitting,frozen,N,full-auto,0.6,0.6,73.0,14.0
+WARI0763,WH-GIG-012,205 Industrial Road,Rio de Janeiro,BR,East,29800.0,2675,9467.0,pick/pack|kitting|returns|labelling,ambient,N,semi-auto,1.4,1.3,82.0,10.86
+WARI0764,WH-DFW-015,58 Harbour Way,Dallas,US,South,33700.0,2613,11709.0,labelling,frozen,N,semi-auto,1.9,2.0,35.0,26.8
+WARI0765,WH-CTU-014,31 Harbour Way,Chengdu,CN,West,56500.0,4521,22883.0,kitting,frozen,N,semi-auto,1.6,1.5,35.0,19.3
+WARI0766,WH-NRT-013,153 Airport Road,Tokyo,JP,East,87000.0,9577,38659.0,kitting,ambient,N,semi-auto,1.2,0.9,55.0,18.31
+WARI0767,WH-BER-019,180 Harbour Way,Berlin,DE,East,192800.0,19128,69166.0,labelling|kitting|returns|cross-dock,frozen,N,full-auto,0.9,0.9,44.0,23.31
+WARI0768,WH-KIX-008,119 Ring Road,Osaka,JP,West,169100.0,14284,71781.0,labelling|pick/pack,ambient,N,semi-auto,1.7,1.3,24.0,14.01
+WARI0769,WH-DXB-033,156 Market Boulevard,Dubai,AE,Central,152800.0,15099,63265.0,kitting|bonded storage,chilled,N,manual,2.6,1.5,60.0,23.0
+WARI0770,WH-DFW-016,116 Harbour Way,Dallas,US,South,95900.0,7403,41515.0,kitting|pick/pack,ambient,N,manual,1.8,2.1,50.0,15.85
+WARI0771,WH-FRA-029,199 Harbour Way,Frankfurt,DE,Central,525400.0,40105,209908.0,returns|bonded storage|cross-dock|kitting,ambient,N,manual,2.7,2.1,34.0,19.28
+WARI0772,WH-PEK-020,170 Market Boulevard,Beijing,CN,North,47900.0,5257,21158.0,bonded storage|kitting,frozen,Y,semi-auto,1.6,1.2,70.0,15.47
+WARI0773,WH-NRT-014,230 Harbour Way,Tokyo,JP,East,92300.0,7683,40398.0,bonded storage|kitting|returns|cross-dock,chilled,N,manual,3.7,3.0,30.0,21.74
+WARI0774,WH-MTY-015,145 Airport Road,Monterrey,MX,North,139700.0,10008,42619.0,returns|bonded storage,frozen,Y,full-auto,0.7,0.6,89.0,19.61
+WARI0775,WH-MAA-032,162 Ring Road,Chennai,IN,South,51500.0,4420,19457.0,returns|bonded storage,ambient,N,semi-auto,2.3,1.4,24.0,9.31
+WARI0776,WH-PEK-021,128 Market Boulevard,Beijing,CN,North,89100.0,6736,31123.0,cross-dock|labelling|returns|bonded storage,chilled,N,full-auto,0.9,0.7,39.0,17.89
+WARI0777,WH-GRU-020,131 Harbour Way,Sao Paulo,BR,South,40100.0,4196,17117.0,pick/pack,ambient,N,semi-auto,1.2,1.5,46.0,7.82
+WARI0778,WH-AMD-023,19 Ring Road,Ahmedabad,IN,West,86800.0,6865,31376.0,kitting,ambient,N,semi-auto,1.6,1.1,47.0,6.4
+WARI0779,WH-BER-020,107 Airport Road,Berlin,DE,East,309200.0,30817,135112.0,kitting,frozen,N,semi-auto,1.0,0.9,55.0,23.6
+WARI0780,WH-SIN-043,57 Industrial Road,Singapore,SG,Central,123800.0,11887,53981.0,kitting|labelling|cross-dock|returns,chilled,N,full-auto,0.6,0.6,71.0,15.58
+WARI0781,WH-HAM-021,232 Industrial Road,Hamburg,DE,North,425200.0,37042,150775.0,kitting|pick/pack|cross-dock|bonded storage,ambient,N,semi-auto,1.4,1.2,96.0,13.62
+WARI0782,WH-HYD-029,215 Airport Road,Hyderabad,IN,South,297600.0,21724,114930.0,returns|kitting|pick/pack|bonded storage,ambient,Y,full-auto,0.9,0.7,31.0,6.74
+WARI0783,WH-HYD-030,98 Harbour Way,Hyderabad,IN,South,39200.0,3157,11913.0,labelling|returns,chilled,N,full-auto,0.7,1.1,41.0,12.01
+WARI0784,WH-SZX-022,26 Harbour Way,Shenzhen,CN,South,49200.0,3613,17392.0,cross-dock|returns|bonded storage,frozen,N,manual,4.1,2.2,34.0,21.97
+WARI0785,WH-MTY-016,92 Industrial Road,Monterrey,MX,North,300300.0,23662,119741.0,bonded storage|labelling,ambient,N,manual,2.5,1.9,72.0,8.9
+WARI0786,WH-BLR-034,238 Ring Road,Bangalore,IN,South,102900.0,8062,34135.0,cross-dock|returns|pick/pack,ambient,N,manual,3.3,1.7,38.0,10.23
+WARI0787,WH-BER-021,17 Market Boulevard,Berlin,DE,East,39200.0,2949,12685.0,pick/pack,chilled,N,semi-auto,2.0,1.2,51.0,21.87
+WARI0788,WH-BLR-035,216 Industrial Road,Bangalore,IN,South,214700.0,20178,95119.0,labelling,ambient,Y,semi-auto,1.7,1.3,47.0,10.1
+WARI0789,WH-DXB-034,26 Harbour Way,Dubai,AE,Central,323500.0,24972,125362.0,returns|labelling|bonded storage,chilled,N,full-auto,0.9,0.9,53.0,22.17
+WARI0790,WH-MAN-017,134 Market Boulevard,Manchester,GB,North,312500.0,23647,120234.0,pick/pack|labelling,ambient,N,semi-auto,1.2,1.3,48.0,19.25
+WARI0791,WH-SIN-044,208 Ring Road,Singapore,SG,Central,156200.0,12294,66072.0,cross-dock|bonded storage,chilled,N,semi-auto,1.3,1.3,57.0,27.38
+WARI0792,WH-WUH-017,148 Industrial Road,Wuhan,CN,Central,253200.0,20402,97126.0,cross-dock|bonded storage|returns|kitting,ambient,N,semi-auto,1.9,0.9,54.0,12.4
+WARI0793,WH-RTM-025,42 Airport Road,Rotterdam,NL,West,158500.0,15947,62932.0,pick/pack,ambient,N,full-auto,0.7,0.7,54.0,23.5
+WARI0794,WH-SIN-045,238 Industrial Road,Singapore,SG,Central,56000.0,4062,19386.0,cross-dock,frozen,Y,full-auto,0.7,0.9,65.0,27.13
+WARI0795,WH-SZX-023,206 Market Boulevard,Shenzhen,CN,South,240100.0,23040,85627.0,cross-dock|labelling|pick/pack|kitting,ambient,N,semi-auto,1.2,0.8,57.0,6.17
+WARI0796,WH-SIN-046,37 Airport Road,Singapore,SG,Central,94700.0,8549,32304.0,kitting,ambient,N,semi-auto,1.9,1.1,45.0,16.77
+WARI0797,WH-BLR-036,124 Harbour Way,Bangalore,IN,South,402500.0,43050,156885.0,bonded storage|pick/pack,chilled,N,manual,2.3,1.8,28.0,12.48
+WARI0798,WH-LAX-025,156 Industrial Road,Los Angeles,US,West,86600.0,9506,33708.0,cross-dock,ambient,N,manual,3.3,3.4,8.0,17.45
+WARI0799,WH-CTU-015,142 Airport Road,Chengdu,CN,West,93500.0,9494,30361.0,pick/pack,chilled,Y,full-auto,0.5,0.4,85.0,26.29
+WARI0800,WH-LHR-037,85 Industrial Road,London,GB,South,51600.0,4261,21391.0,returns|pick/pack,chilled,Y,semi-auto,1.5,1.1,37.0,29.26
+WARI0801,WH-PNQ-023,196 Industrial Road,Pune,IN,West,183000.0,17471,60208.0,bonded storage|kitting,frozen,N,semi-auto,1.3,0.8,44.0,16.3
+WARI0802,WH-LAX-026,67 Industrial Road,Los Angeles,US,West,416700.0,31105,167832.0,cross-dock|kitting,ambient,N,full-auto,0.8,0.6,60.0,13.49
+WARI0803,WH-FRA-030,73 Industrial Road,Frankfurt,DE,Central,193000.0,21207,59719.0,cross-dock|returns|labelling|kitting,frozen,N,semi-auto,1.6,1.2,73.0,29.78
+WARI0804,WH-GRU-021,131 Industrial Road,Sao Paulo,BR,South,116800.0,11703,51124.0,labelling,chilled,N,semi-auto,1.6,1.6,59.0,16.16
+WARI0805,WH-ORD-025,16 Ring Road,Chicago,US,Central,80400.0,8546,24843.0,kitting,frozen,N,semi-auto,1.3,0.9,32.0,35.39
+WARI0806,WH-MAA-033,19 Harbour Way,Chennai,IN,South,69600.0,7321,21564.0,cross-dock,ambient,N,semi-auto,1.6,1.2,25.0,7.8
+WARI0807,WH-NRT-015,232 Market Boulevard,Tokyo,JP,East,259700.0,25486,81274.0,cross-dock|bonded storage,ambient,N,manual,3.0,2.5,49.0,22.51
+WARI0808,WH-ATL-009,104 Airport Road,Atlanta,US,South,70900.0,5320,26097.0,kitting|cross-dock|returns|pick/pack,frozen,N,semi-auto,1.1,0.8,94.0,29.03
+WARI0809,WH-NRT-016,135 Ring Road,Tokyo,JP,East,25600.0,1929,9802.0,returns|labelling|cross-dock,ambient,Y,manual,2.3,2.0,38.0,19.04
+WARI0810,WH-BOM-032,237 Market Boulevard,Mumbai,IN,West,903600.0,84950,291595.0,returns|cross-dock,ambient,N,manual,2.9,1.8,38.0,6.76
+WARI0811,WH-BSB-008,234 Industrial Road,Brasilia,BR,Central,135400.0,14440,55880.0,returns,ambient,N,semi-auto,1.4,1.2,53.0,17.3
+WARI0812,WH-MEX-019,185 Market Boulevard,Mexico City,MX,Central,84700.0,6826,26990.0,bonded storage,ambient,Y,manual,4.4,3.1,18.0,7.82
+WARI0813,WH-JFK-022,141 Ring Road,New York,US,East,69100.0,5538,30461.0,labelling|returns|kitting,ambient,Y,manual,2.4,1.8,28.0,26.55
+WARI0814,WH-DEL-034,60 Market Boulevard,Delhi,IN,North,162100.0,11904,59208.0,returns|cross-dock|pick/pack,frozen,Y,full-auto,0.7,0.9,59.0,13.94
+WARI0815,WH-ATL-010,44 Ring Road,Atlanta,US,South,49300.0,3623,18789.0,labelling|cross-dock|bonded storage,chilled,N,full-auto,0.4,0.8,44.0,23.08
+WARI0816,WH-CCU-017,29 Industrial Road,Kolkata,IN,East,71400.0,6933,29607.0,returns|cross-dock,ambient,N,semi-auto,1.1,1.0,61.0,7.65
+WARI0817,WH-LHR-038,90 Market Boulevard,London,GB,South,149100.0,11109,63305.0,cross-dock|bonded storage,ambient,N,semi-auto,1.5,1.2,54.0,13.94
+WARI0818,WH-BOM-033,64 Market Boulevard,Mumbai,IN,West,59700.0,5118,25028.0,kitting|pick/pack,frozen,N,semi-auto,1.7,1.1,71.0,12.18
+WARI0819,WH-BLR-037,202 Industrial Road,Bangalore,IN,South,48500.0,3574,17001.0,returns|bonded storage|kitting,frozen,N,full-auto,0.7,0.5,53.0,20.3
+WARI0820,WH-CTU-016,220 Airport Road,Chengdu,CN,West,76200.0,6158,31380.0,labelling,ambient,N,semi-auto,1.5,1.1,21.0,10.74
+WARI0821,WH-MAN-018,145 Market Boulevard,Manchester,GB,North,90500.0,7994,28335.0,bonded storage|cross-dock|returns,chilled,N,manual,3.1,3.9,19.0,31.61
+WARI0822,WH-DEL-035,156 Harbour Way,Delhi,IN,North,93000.0,7822,36671.0,bonded storage|cross-dock,frozen,N,manual,1.8,2.5,33.0,13.34
+WARI0823,WH-AMD-024,128 Industrial Road,Ahmedabad,IN,West,91200.0,8965,32240.0,kitting|labelling,frozen,N,semi-auto,1.4,1.2,50.0,16.83
+WARI0824,WH-SZX-024,27 Market Boulevard,Shenzhen,CN,South,134100.0,11325,40587.0,returns|kitting|cross-dock|bonded storage,chilled,N,semi-auto,1.9,1.5,23.0,15.13
+WARI0825,WH-JFK-023,205 Industrial Road,New York,US,East,67700.0,6541,28359.0,kitting|returns,ambient,N,manual,2.3,3.6,30.0,15.2
+WARI0826,WH-CTU-017,10 Market Boulevard,Chengdu,CN,West,135600.0,12098,58570.0,pick/pack|bonded storage|returns,ambient,N,full-auto,0.9,0.6,59.0,18.52
+WARI0827,WH-PEK-022,162 Ring Road,Beijing,CN,North,73300.0,6994,23402.0,kitting|cross-dock|labelling|pick/pack,ambient,Y,semi-auto,1.9,1.2,62.0,7.42
+WARI0828,WH-MUC-015,40 Ring Road,Munich,DE,South,101300.0,9031,32895.0,bonded storage|pick/pack,frozen,N,semi-auto,1.3,1.0,63.0,33.83
+WARI0829,WH-LHR-039,187 Airport Road,London,GB,South,70600.0,5308,22535.0,kitting,ambient,Y,semi-auto,1.6,1.5,58.0,19.58
+WARI0830,WH-BOM-034,156 Ring Road,Mumbai,IN,West,31000.0,2620,13951.0,bonded storage|cross-dock|kitting|returns,ambient,N,semi-auto,0.7,1.2,52.0,8.2
+WARI0831,WH-BLR-038,59 Ring Road,Bangalore,IN,South,136200.0,14731,42001.0,returns|bonded storage|pick/pack,chilled,N,semi-auto,1.8,1.0,41.0,10.57
+WARI0832,WH-BLR-039,186 Airport Road,Bangalore,IN,South,232500.0,18617,93987.0,kitting,frozen,N,manual,4.5,2.1,26.0,12.87
+WARI0833,WH-MTY-017,188 Industrial Road,Monterrey,MX,North,131800.0,10705,40314.0,bonded storage|labelling,ambient,N,manual,2.6,2.7,22.0,9.76
+WARI0834,WH-AMD-025,120 Airport Road,Ahmedabad,IN,West,46400.0,4913,18443.0,bonded storage|cross-dock|returns|kitting,ambient,N,manual,3.3,2.4,62.0,6.65
+WARI0835,WH-ATL-011,132 Ring Road,Atlanta,US,South,43500.0,4119,19376.0,returns|kitting,ambient,N,manual,3.2,2.4,30.0,22.08
+WARI0836,WH-AMD-026,26 Ring Road,Ahmedabad,IN,West,199400.0,19420,64977.0,bonded storage,frozen,N,manual,2.3,1.6,46.0,15.35
+WARI0837,WH-DXB-035,103 Market Boulevard,Dubai,AE,Central,147300.0,13037,59449.0,bonded storage,ambient,N,semi-auto,1.5,1.5,59.0,16.92
+WARI0838,WH-AMD-027,158 Ring Road,Ahmedabad,IN,West,122900.0,11264,49808.0,labelling|returns,ambient,N,semi-auto,1.7,1.5,55.0,7.9
+WARI0839,WH-PVG-038,17 Airport Road,Shanghai,CN,East,200000.0,15222,69813.0,pick/pack,frozen,Y,semi-auto,1.3,1.3,55.0,20.72
+WARI0840,WH-BLR-040,86 Airport Road,Bangalore,IN,South,176200.0,16087,76219.0,returns|labelling|pick/pack|cross-dock,ambient,N,manual,2.6,2.6,47.0,10.04
+WARI0841,WH-MAN-019,108 Industrial Road,Manchester,GB,North,120300.0,12540,48659.0,cross-dock|labelling|bonded storage,chilled,N,semi-auto,1.5,1.5,44.0,28.49
+WARI0842,WH-MEX-020,170 Airport Road,Mexico City,MX,Central,292400.0,28062,97106.0,cross-dock|bonded storage|kitting|pick/pack,ambient,Y,full-auto,1.2,0.8,23.0,9.49
+WARI0843,WH-ORD-026,89 Industrial Road,Chicago,US,Central,366400.0,37778,117734.0,pick/pack,chilled,N,semi-auto,1.3,1.2,12.0,31.55
+WARI0844,WH-BLR-041,222 Harbour Way,Bangalore,IN,South,270100.0,25421,115196.0,cross-dock|kitting|returns|pick/pack,ambient,N,full-auto,1.1,0.8,64.0,5.8
+WARI0845,WH-ORD-027,192 Harbour Way,Chicago,US,Central,188200.0,14195,57440.0,cross-dock|bonded storage|pick/pack|kitting,ambient,N,full-auto,0.7,0.7,80.0,15.72
+WARI0846,WH-MAA-034,120 Ring Road,Chennai,IN,South,119300.0,10232,51353.0,pick/pack|labelling|returns,ambient,N,manual,3.4,2.7,21.0,7.48
+WARI0847,WH-KIX-009,171 Airport Road,Osaka,JP,West,113800.0,10545,35729.0,cross-dock|pick/pack|kitting|labelling,ambient,N,manual,2.4,1.7,24.0,14.71
+WARI0848,WH-MEX-021,75 Industrial Road,Mexico City,MX,Central,185900.0,13787,80076.0,labelling,ambient,N,manual,1.5,1.6,42.0,10.54
+WARI0849,WH-JFK-024,118 Harbour Way,New York,US,East,74300.0,6580,25133.0,cross-dock|pick/pack,ambient,N,manual,2.0,1.8,32.0,17.62
+WARI0850,WH-DXB-036,137 Market Boulevard,Dubai,AE,Central,105500.0,8334,44435.0,pick/pack|kitting|returns,frozen,Y,semi-auto,1.3,1.1,38.0,26.55
+WARI0851,WH-DXB-037,68 Industrial Road,Dubai,AE,Central,72200.0,7214,32495.0,cross-dock|returns|bonded storage,ambient,N,manual,2.1,2.0,40.0,13.67
+WARI0852,WH-LHR-040,203 Industrial Road,London,GB,South,104700.0,9652,35808.0,bonded storage|labelling|cross-dock|pick/pack,frozen,Y,semi-auto,1.1,1.2,51.0,33.23
+WARI0853,WH-BLR-042,133 Market Boulevard,Bangalore,IN,South,61900.0,5369,26441.0,cross-dock|labelling,frozen,Y,semi-auto,1.5,1.4,52.0,16.71
+WARI0854,WH-RTM-026,111 Industrial Road,Rotterdam,NL,West,94600.0,8180,39545.0,pick/pack|returns|labelling|cross-dock,ambient,N,full-auto,0.8,0.5,52.0,17.83
+WARI0855,WH-FRA-031,76 Market Boulevard,Frankfurt,DE,Central,83600.0,6425,34945.0,labelling|returns,ambient,N,manual,2.7,3.4,22.0,29.46
+WARI0856,WH-RTM-027,213 Ring Road,Rotterdam,NL,West,233000.0,19581,81318.0,cross-dock|labelling|bonded storage,frozen,N,semi-auto,1.9,1.5,29.0,32.02
+WARI0857,WH-LAX-027,74 Airport Road,Los Angeles,US,West,248100.0,18397,105222.0,pick/pack,chilled,N,manual,2.5,1.5,34.0,23.37
+WARI0858,WH-GRU-022,30 Market Boulevard,Sao Paulo,BR,South,164500.0,12109,72689.0,returns|labelling,ambient,N,manual,3.1,2.9,33.0,12.74
+WARI0859,WH-PNQ-024,21 Market Boulevard,Pune,IN,West,39100.0,3504,11812.0,returns,ambient,N,manual,2.6,1.8,14.0,8.23
+WARI0860,WH-HYD-031,206 Industrial Road,Hyderabad,IN,South,167300.0,13478,70459.0,pick/pack|returns,frozen,Y,manual,3.2,2.4,34.0,19.14
+WARI0861,WH-DEL-036,77 Market Boulevard,Delhi,IN,North,203200.0,15725,63566.0,pick/pack|labelling|bonded storage,chilled,N,full-auto,0.7,0.5,34.0,15.38
+WARI0862,WH-JFK-025,155 Airport Road,New York,US,East,87500.0,8089,28972.0,returns|pick/pack,ambient,Y,manual,2.0,2.9,15.0,16.32
+WARI0863,WH-SEA-014,238 Airport Road,Seattle,US,West,188300.0,18075,67251.0,returns|pick/pack|cross-dock|labelling,ambient,N,manual,2.5,2.4,58.0,15.56
+WARI0864,WH-LHR-041,63 Airport Road,London,GB,South,212100.0,15836,95038.0,labelling|pick/pack|kitting|bonded storage,chilled,N,semi-auto,1.7,1.2,61.0,30.4
+WARI0865,WH-BOM-035,152 Market Boulevard,Mumbai,IN,West,35500.0,2966,14511.0,pick/pack|returns|cross-dock|bonded storage,frozen,N,semi-auto,1.6,1.2,59.0,12.45
+WARI0866,WH-PNQ-025,131 Market Boulevard,Pune,IN,West,215700.0,21690,96767.0,pick/pack|returns|kitting|bonded storage,ambient,N,semi-auto,1.8,1.1,22.0,7.01
+WARI0867,WH-SZX-025,17 Industrial Road,Shenzhen,CN,South,94800.0,7970,33978.0,bonded storage|returns,ambient,N,manual,4.6,2.3,38.0,6.66
+WARI0868,WH-LHR-042,83 Airport Road,London,GB,South,42200.0,4171,17229.0,bonded storage|cross-dock|returns|labelling,ambient,N,full-auto,0.9,0.6,65.0,16.99
+WARI0869,WH-SIN-047,31 Market Boulevard,Singapore,SG,Central,123000.0,10869,49256.0,bonded storage|returns|cross-dock|pick/pack,chilled,N,manual,1.7,1.6,65.0,35.29
+WARI0870,WH-LHR-043,58 Airport Road,London,GB,South,84000.0,6774,25258.0,pick/pack|returns|kitting|labelling,ambient,N,full-auto,0.6,0.9,50.0,17.62
+WARI0871,WH-LHR-044,206 Ring Road,London,GB,South,199900.0,15197,62757.0,pick/pack|returns|bonded storage,ambient,Y,manual,1.7,2.0,49.0,12.58
+WARI0872,WH-HYD-032,80 Airport Road,Hyderabad,IN,South,169000.0,15346,51045.0,pick/pack|cross-dock|returns|labelling,ambient,Y,semi-auto,1.6,1.6,32.0,11.65
+WARI0873,WH-JFK-026,7 Harbour Way,New York,US,East,161100.0,16962,59673.0,kitting|pick/pack|labelling|cross-dock,chilled,N,semi-auto,1.5,1.1,25.0,23.07
+WARI0874,WH-GRU-023,212 Market Boulevard,Sao Paulo,BR,South,63700.0,4949,24633.0,cross-dock|labelling|bonded storage|returns,ambient,N,semi-auto,2.0,1.0,26.0,9.9
+WARI0875,WH-DXB-038,221 Airport Road,Dubai,AE,Central,83700.0,6793,25636.0,labelling|pick/pack|cross-dock|bonded storage,frozen,N,semi-auto,1.4,1.3,44.0,35.57
+WARI0876,WH-MEX-022,130 Harbour Way,Mexico City,MX,Central,88800.0,7336,29953.0,pick/pack|kitting|bonded storage|labelling,ambient,N,manual,2.2,2.6,28.0,10.83
+WARI0877,WH-MEX-023,85 Industrial Road,Mexico City,MX,Central,173300.0,16436,72402.0,kitting,frozen,N,semi-auto,1.7,1.1,51.0,19.01
+WARI0878,WH-DEL-037,195 Harbour Way,Delhi,IN,North,288300.0,31268,91785.0,pick/pack|returns,ambient,N,manual,2.8,2.9,31.0,7.49
+WARI0879,WH-SZX-026,24 Airport Road,Shenzhen,CN,South,161400.0,13476,65043.0,bonded storage,frozen,Y,full-auto,0.7,0.6,56.0,18.58
+WARI0880,WH-LHR-045,147 Ring Road,London,GB,South,61500.0,4776,22649.0,bonded storage,ambient,N,manual,3.4,1.5,12.0,15.22
+WARI0881,WH-CTU-018,36 Airport Road,Chengdu,CN,West,81600.0,7758,25462.0,pick/pack,ambient,Y,manual,3.1,2.0,24.0,7.96
+WARI0882,WH-BOM-036,206 Industrial Road,Mumbai,IN,West,146700.0,11809,60178.0,kitting|cross-dock|pick/pack|bonded storage,ambient,N,semi-auto,2.1,1.4,43.0,7.25
+WARI0883,WH-SIN-048,184 Market Boulevard,Singapore,SG,Central,248000.0,25710,105910.0,returns,ambient,N,semi-auto,1.1,1.2,53.0,23.86
+WARI0884,WH-HAM-022,216 Industrial Road,Hamburg,DE,North,102100.0,8068,38775.0,labelling|returns|pick/pack|bonded storage,ambient,N,full-auto,1.1,0.8,47.0,14.15
+WARI0885,WH-PVG-039,232 Market Boulevard,Shanghai,CN,East,176500.0,13301,67378.0,pick/pack|returns|labelling,ambient,N,semi-auto,1.4,1.2,64.0,7.52
+WARI0886,WH-LHR-046,191 Market Boulevard,London,GB,South,37000.0,3381,11410.0,cross-dock|labelling|returns,chilled,Y,full-auto,1.4,0.6,47.0,27.21
+WARI0887,WH-HYD-033,64 Airport Road,Hyderabad,IN,South,75100.0,7756,33237.0,pick/pack|returns|kitting|labelling,chilled,Y,manual,3.3,2.5,37.0,14.17
+WARI0888,WH-ORD-028,148 Ring Road,Chicago,US,Central,182800.0,15993,78908.0,pick/pack|cross-dock|labelling,ambient,N,manual,2.8,2.1,42.0,15.3
+WARI0889,WH-BOM-037,224 Market Boulevard,Mumbai,IN,West,20600.0,1725,9236.0,labelling,chilled,Y,semi-auto,2.1,1.6,54.0,9.51
+WARI0890,WH-PVG-040,46 Ring Road,Shanghai,CN,East,235800.0,24614,96866.0,labelling|kitting|cross-dock,ambient,N,semi-auto,1.6,0.8,53.0,10.55
+WARI0891,WH-BLR-043,46 Ring Road,Bangalore,IN,South,144100.0,14448,56679.0,kitting|cross-dock|pick/pack,chilled,N,semi-auto,1.7,1.2,50.0,11.95
+WARI0892,WH-CCU-018,179 Ring Road,Kolkata,IN,East,116900.0,12535,50368.0,bonded storage|cross-dock,ambient,N,semi-auto,1.6,1.3,56.0,10.43
+WARI0893,WH-DXB-039,151 Harbour Way,Dubai,AE,Central,26400.0,1996,11636.0,labelling|pick/pack|returns,ambient,N,semi-auto,1.6,1.7,42.0,22.27
+WARI0894,WH-BLR-044,108 Airport Road,Bangalore,IN,South,213300.0,19574,93435.0,labelling|bonded storage|pick/pack,chilled,Y,full-auto,0.7,0.6,52.0,8.97
+WARI0895,WH-LAX-028,22 Industrial Road,Los Angeles,US,West,434100.0,36830,132570.0,labelling|pick/pack|cross-dock|bonded storage,ambient,N,full-auto,1.0,0.9,39.0,14.23
+WARI0896,WH-DXB-040,183 Airport Road,Dubai,AE,Central,92500.0,7422,38458.0,returns|labelling|bonded storage|pick/pack,ambient,N,semi-auto,1.6,1.6,13.0,10.01
+WARI0897,WH-LHR-047,81 Airport Road,London,GB,South,78200.0,7614,27794.0,bonded storage|labelling|kitting,frozen,N,semi-auto,1.7,1.9,48.0,34.57
+WARI0898,WH-DXB-041,218 Market Boulevard,Dubai,AE,Central,89700.0,6993,37857.0,returns|cross-dock|bonded storage|kitting,ambient,Y,semi-auto,1.5,0.8,60.0,15.01
+WARI0899,WH-SZX-027,143 Ring Road,Shenzhen,CN,South,185900.0,18926,57458.0,pick/pack|returns|labelling,chilled,N,full-auto,0.6,0.6,66.0,21.86
+WARI0900,WH-SIN-049,181 Harbour Way,Singapore,SG,Central,223600.0,16036,84601.0,bonded storage|returns,chilled,N,manual,3.7,2.7,29.0,23.75
+WARI0901,WH-WUH-018,44 Industrial Road,Wuhan,CN,Central,164500.0,14508,73554.0,pick/pack,ambient,N,semi-auto,1.5,1.3,45.0,9.17
+WARI0902,WH-PVG-041,162 Ring Road,Shanghai,CN,East,91700.0,7997,35805.0,bonded storage,ambient,N,manual,3.1,3.2,51.0,8.52
+WARI0903,WH-DFW-017,232 Harbour Way,Dallas,US,South,236900.0,20115,73056.0,labelling|kitting|cross-dock|bonded storage,chilled,N,manual,3.3,3.0,48.0,26.72
+WARI0904,WH-BLR-045,54 Ring Road,Bangalore,IN,South,49500.0,4735,21978.0,labelling|returns|kitting,chilled,N,full-auto,0.7,0.8,77.0,15.13
+WARI0905,WH-RTM-028,178 Harbour Way,Rotterdam,NL,West,251500.0,22301,86078.0,kitting|pick/pack,frozen,N,full-auto,0.7,0.5,36.0,21.81
+WARI0906,WH-BER-022,98 Industrial Road,Berlin,DE,East,276900.0,30097,121666.0,pick/pack|kitting|cross-dock|bonded storage,ambient,N,semi-auto,1.9,1.4,34.0,21.89
+WARI0907,WH-LHR-048,25 Harbour Way,London,GB,South,83600.0,6343,27945.0,bonded storage|labelling|pick/pack,chilled,N,manual,2.1,4.0,38.0,17.73
+WARI0908,WH-HAM-023,214 Market Boulevard,Hamburg,DE,North,376800.0,27488,140734.0,cross-dock|bonded storage|pick/pack,ambient,Y,semi-auto,1.7,0.9,76.0,16.5
+WARI0909,WH-PEK-023,104 Airport Road,Beijing,CN,North,221800.0,20403,70779.0,bonded storage|pick/pack|cross-dock,ambient,N,semi-auto,1.5,1.3,16.0,7.89
+WARI0910,WH-MTY-018,83 Harbour Way,Monterrey,MX,North,110200.0,8338,47635.0,returns|labelling,ambient,N,semi-auto,1.2,1.5,53.0,7.4
+WARI0911,WH-BLR-046,190 Harbour Way,Bangalore,IN,South,86700.0,7085,34622.0,bonded storage,frozen,N,full-auto,0.8,0.8,59.0,11.08
+WARI0912,WH-JFK-027,4 Industrial Road,New York,US,East,190100.0,18096,60162.0,kitting,chilled,Y,semi-auto,2.0,1.0,69.0,28.39
+WARI0913,WH-AMD-028,141 Industrial Road,Ahmedabad,IN,West,70400.0,6964,30023.0,returns|cross-dock|kitting|labelling,chilled,Y,semi-auto,1.5,1.9,33.0,10.56
+WARI0914,WH-KIX-010,13 Harbour Way,Osaka,JP,West,303500.0,25634,136242.0,bonded storage|cross-dock,frozen,N,semi-auto,1.3,1.5,28.0,36.99
+WARI0915,WH-BLR-047,226 Harbour Way,Bangalore,IN,South,74300.0,7193,32892.0,pick/pack|labelling,ambient,N,manual,2.8,2.2,68.0,8.78
+WARI0916,WH-RTM-029,215 Market Boulevard,Rotterdam,NL,West,617400.0,49710,189165.0,kitting|returns|cross-dock,chilled,N,full-auto,1.2,0.6,46.0,24.83
+WARI0917,WH-BLR-048,155 Harbour Way,Bangalore,IN,South,135600.0,13159,56838.0,pick/pack|kitting|bonded storage,ambient,N,manual,2.8,2.4,38.0,8.78
+WARI0918,WH-MTY-019,126 Harbour Way,Monterrey,MX,North,43500.0,3276,19092.0,cross-dock|kitting,ambient,N,manual,2.3,1.9,34.0,9.23
+WARI0919,WH-MAA-035,187 Ring Road,Chennai,IN,South,275000.0,20595,123516.0,labelling,chilled,N,semi-auto,1.1,1.2,63.0,10.49
+WARI0920,WH-DEL-038,169 Industrial Road,Delhi,IN,North,84000.0,7334,37098.0,kitting|cross-dock,ambient,Y,manual,3.0,3.2,42.0,9.25
+WARI0921,WH-GRU-024,103 Industrial Road,Sao Paulo,BR,South,29800.0,2502,12860.0,bonded storage|returns|cross-dock,frozen,N,manual,2.7,2.2,58.0,25.01
+WARI0922,WH-GIG-013,39 Industrial Road,Rio de Janeiro,BR,East,414100.0,38352,180407.0,pick/pack,ambient,N,manual,4.0,3.0,21.0,12.6
+WARI0923,WH-FRA-032,202 Airport Road,Frankfurt,DE,Central,748200.0,55900,248613.0,returns|bonded storage|labelling,ambient,N,semi-auto,1.5,1.2,72.0,12.45
+WARI0924,WH-PEK-024,166 Harbour Way,Beijing,CN,North,159400.0,11860,70679.0,labelling|returns,ambient,N,semi-auto,1.2,1.3,69.0,9.92
+WARI0925,WH-HYD-034,76 Airport Road,Hyderabad,IN,South,173300.0,14308,71983.0,returns,ambient,N,manual,3.1,1.7,8.0,9.99
+WARI0926,WH-MEX-024,104 Harbour Way,Mexico City,MX,Central,152600.0,15894,52781.0,labelling|cross-dock,chilled,N,manual,3.7,1.2,45.0,10.68
+WARI0927,WH-RTM-030,175 Airport Road,Rotterdam,NL,West,170200.0,14701,62703.0,bonded storage|cross-dock|pick/pack|labelling,chilled,N,semi-auto,1.1,1.1,60.0,25.75
+WARI0928,WH-KIX-011,152 Harbour Way,Osaka,JP,West,89000.0,7153,30959.0,bonded storage|kitting|returns|cross-dock,ambient,N,manual,2.4,1.8,44.0,15.06
+WARI0929,WH-RTM-031,220 Ring Road,Rotterdam,NL,West,109800.0,8036,44352.0,labelling|bonded storage|cross-dock|returns,ambient,N,full-auto,0.6,0.7,49.0,18.47
+WARI0930,WH-PVG-042,8 Airport Road,Shanghai,CN,East,96400.0,7051,30735.0,kitting|returns|pick/pack|labelling,chilled,N,semi-auto,1.7,1.0,39.0,26.37
+WARI0931,WH-LAX-029,151 Airport Road,Los Angeles,US,West,110600.0,8571,38289.0,returns,ambient,N,full-auto,1.3,0.6,49.0,17.47
+WARI0932,WH-GDL-004,92 Harbour Way,Guadalajara,MX,West,47500.0,5236,19386.0,pick/pack|cross-dock|kitting,chilled,Y,full-auto,0.7,0.6,69.0,13.2
+WARI0933,WH-ATL-012,70 Ring Road,Atlanta,US,South,217200.0,19662,90866.0,labelling|cross-dock|pick/pack,ambient,N,full-auto,0.8,0.5,64.0,27.31
+WARI0934,WH-MEX-025,216 Harbour Way,Mexico City,MX,Central,118800.0,8691,44510.0,bonded storage|kitting|labelling|cross-dock,ambient,N,full-auto,0.8,0.6,71.0,9.47
+WARI0935,WH-CCU-019,103 Airport Road,Kolkata,IN,East,182000.0,16727,71319.0,cross-dock|kitting|pick/pack,chilled,N,full-auto,0.9,0.6,62.0,10.19
+WARI0936,WH-SZX-028,102 Market Boulevard,Shenzhen,CN,South,156600.0,13018,64524.0,cross-dock,ambient,N,semi-auto,1.8,1.9,24.0,7.04
+WARI0937,WH-PVG-043,67 Airport Road,Shanghai,CN,East,22600.0,1714,8372.0,cross-dock|returns,chilled,Y,full-auto,0.7,0.7,58.0,18.26
+WARI0938,WH-AMD-029,178 Harbour Way,Ahmedabad,IN,West,151700.0,15154,59658.0,labelling|kitting|pick/pack,ambient,N,full-auto,1.0,0.7,51.0,6.07
+WARI0939,WH-AMD-030,106 Ring Road,Ahmedabad,IN,West,197000.0,19730,62910.0,kitting|bonded storage|pick/pack|returns,ambient,N,manual,4.6,3.1,16.0,7.4
+WARI0940,WH-LHR-049,95 Harbour Way,London,GB,South,60900.0,4466,26971.0,cross-dock|pick/pack,chilled,N,semi-auto,1.5,0.9,58.0,28.6
+WARI0941,WH-LAX-030,166 Market Boulevard,Los Angeles,US,West,110600.0,8388,36745.0,cross-dock|bonded storage|returns,chilled,N,manual,3.6,1.9,49.0,29.8
+WARI0942,WH-WUH-019,148 Ring Road,Wuhan,CN,Central,87000.0,7786,32000.0,returns|pick/pack|labelling|cross-dock,chilled,Y,semi-auto,2.0,1.8,59.0,10.58
+WARI0943,WH-CGN-016,238 Harbour Way,Cologne,DE,West,145900.0,10739,63667.0,kitting|pick/pack|labelling,ambient,N,manual,3.5,3.0,25.0,14.1
+WARI0944,WH-HYD-035,75 Industrial Road,Hyderabad,IN,South,99600.0,8434,35597.0,bonded storage,ambient,Y,full-auto,0.7,0.4,37.0,8.04
+WARI0945,WH-JFK-028,224 Airport Road,New York,US,East,32700.0,3244,10864.0,returns|cross-dock|pick/pack,ambient,N,manual,2.7,2.0,40.0,12.74
+WARI0946,WH-LAX-031,121 Ring Road,Los Angeles,US,West,55600.0,5168,23763.0,returns|cross-dock|labelling,chilled,N,manual,3.9,3.2,32.0,30.07
+WARI0947,WH-AMD-031,7 Ring Road,Ahmedabad,IN,West,170500.0,13047,54120.0,bonded storage|pick/pack,ambient,N,full-auto,0.6,0.5,59.0,5.9
+WARI0948,WH-BLR-049,172 Harbour Way,Bangalore,IN,South,150700.0,12837,63719.0,kitting|labelling,chilled,N,manual,2.5,1.3,42.0,10.88
+WARI0949,WH-DEL-039,93 Ring Road,Delhi,IN,North,587900.0,64389,188287.0,returns,ambient,N,full-auto,0.7,0.5,89.0,6.95
+WARI0950,WH-LHR-050,210 Industrial Road,London,GB,South,112500.0,9739,34208.0,kitting,ambient,N,semi-auto,1.4,1.0,50.0,20.49
+WARI0951,WH-AMD-032,99 Market Boulevard,Ahmedabad,IN,West,33300.0,3677,11045.0,pick/pack,chilled,N,full-auto,0.6,0.8,84.0,10.39
+WARI0952,WH-GRU-025,29 Harbour Way,Sao Paulo,BR,South,305700.0,31106,106686.0,kitting,chilled,N,manual,3.0,2.8,43.0,16.93
+WARI0953,WH-DEL-040,162 Harbour Way,Delhi,IN,North,229400.0,18699,82739.0,cross-dock|labelling,ambient,N,semi-auto,1.3,1.1,64.0,9.68
+WARI0954,WH-LHR-051,82 Industrial Road,London,GB,South,64600.0,5334,27144.0,bonded storage|kitting|returns,ambient,N,full-auto,0.8,0.5,65.0,17.34
+WARI0955,WH-JFK-029,149 Industrial Road,New York,US,East,199600.0,17048,86010.0,cross-dock|returns,chilled,N,semi-auto,2.1,1.7,20.0,27.54
+WARI0956,WH-WUH-020,70 Ring Road,Wuhan,CN,Central,137900.0,11395,48682.0,pick/pack|kitting,chilled,N,semi-auto,2.1,1.5,55.0,12.78
+WARI0957,WH-SIN-050,81 Airport Road,Singapore,SG,Central,60800.0,5498,19775.0,labelling|kitting|returns,ambient,Y,semi-auto,2.2,1.2,49.0,14.01
+WARI0958,WH-PNQ-026,125 Industrial Road,Pune,IN,West,137800.0,15261,49450.0,pick/pack|bonded storage|labelling,frozen,N,full-auto,0.8,0.8,41.0,11.3
+WARI0959,WH-PNQ-027,123 Market Boulevard,Pune,IN,West,74400.0,6055,30964.0,returns,frozen,N,full-auto,1.1,0.9,64.0,14.91
+WARI0960,WH-RTM-032,238 Ring Road,Rotterdam,NL,West,40500.0,3215,17997.0,pick/pack|bonded storage|labelling,ambient,N,semi-auto,1.4,1.2,55.0,15.59
+WARI0961,WH-CCU-020,129 Ring Road,Kolkata,IN,East,99200.0,8402,34212.0,labelling,ambient,N,full-auto,0.8,0.5,45.0,8.37
+WARI0962,WH-BLR-050,145 Industrial Road,Bangalore,IN,South,177600.0,14759,54168.0,returns|pick/pack|labelling|cross-dock,frozen,N,manual,3.0,3.5,25.0,13.78
+WARI0963,WH-SIN-051,205 Airport Road,Singapore,SG,Central,108300.0,10910,46780.0,returns,ambient,Y,manual,5.5,3.0,26.0,15.81
+WARI0964,WH-PNQ-028,2 Industrial Road,Pune,IN,West,71400.0,6960,24985.0,bonded storage|labelling,chilled,N,semi-auto,1.5,1.1,21.0,11.1
+WARI0965,WH-DXB-042,226 Harbour Way,Dubai,AE,Central,163800.0,13996,64934.0,labelling|pick/pack|bonded storage|cross-dock,chilled,N,semi-auto,1.2,1.1,88.0,17.13
+WARI0966,WH-FRA-033,81 Market Boulevard,Frankfurt,DE,Central,96400.0,9236,30982.0,pick/pack|cross-dock|kitting,chilled,Y,manual,2.4,2.3,63.0,31.51
+WARI0967,WH-ORD-029,198 Market Boulevard,Chicago,US,Central,59800.0,5907,22018.0,labelling|bonded storage|pick/pack|returns,ambient,N,manual,2.3,2.1,16.0,16.27
+WARI0968,WH-BOM-038,142 Industrial Road,Mumbai,IN,West,131600.0,10197,47954.0,kitting|returns|bonded storage,ambient,N,manual,4.6,2.5,17.0,7.11
+WARI0969,WH-JFK-030,204 Industrial Road,New York,US,East,95800.0,7931,37436.0,bonded storage|pick/pack|cross-dock,ambient,N,semi-auto,1.2,1.3,29.0,24.04
+WARI0970,WH-AMD-033,92 Market Boulevard,Ahmedabad,IN,West,406000.0,42690,159416.0,returns|pick/pack,ambient,N,semi-auto,2.0,1.5,22.0,7.22
+WARI0971,WH-DXB-043,205 Market Boulevard,Dubai,AE,Central,209200.0,15854,77112.0,labelling,ambient,Y,semi-auto,1.9,1.1,47.0,19.66
+WARI0972,WH-BER-023,223 Industrial Road,Berlin,DE,East,197300.0,16915,88106.0,returns,chilled,N,manual,2.0,2.5,45.0,17.69
+WARI0973,WH-GRU-026,72 Airport Road,Sao Paulo,BR,South,32500.0,2549,14485.0,bonded storage|labelling|kitting|pick/pack,ambient,N,semi-auto,1.3,1.5,41.0,8.62
+WARI0974,WH-BOM-039,149 Harbour Way,Mumbai,IN,West,187800.0,15995,62192.0,cross-dock|pick/pack|labelling,chilled,Y,manual,2.1,1.6,29.0,14.53
+WARI0975,WH-MUC-016,50 Harbour Way,Munich,DE,South,209600.0,18427,76916.0,kitting|labelling,ambient,N,manual,2.7,2.6,35.0,20.81
+WARI0976,WH-CCU-021,158 Airport Road,Kolkata,IN,East,35600.0,2835,13084.0,kitting|pick/pack,ambient,N,semi-auto,1.9,1.5,51.0,8.8
+WARI0977,WH-HAM-024,223 Airport Road,Hamburg,DE,North,61400.0,5405,22238.0,cross-dock|returns|labelling,ambient,N,manual,2.2,2.3,33.0,14.87
+WARI0978,WH-HYD-036,155 Harbour Way,Hyderabad,IN,South,65300.0,5348,19916.0,cross-dock|returns|bonded storage|kitting,ambient,N,manual,3.2,1.8,31.0,8.06
+WARI0979,WH-JFK-031,176 Market Boulevard,New York,US,East,234800.0,19833,91623.0,bonded storage|returns,chilled,N,manual,2.2,1.7,57.0,24.27
+WARI0980,WH-SIN-052,210 Industrial Road,Singapore,SG,Central,259100.0,20591,88515.0,returns|kitting|cross-dock,ambient,Y,manual,4.6,2.2,43.0,18.74
+WARI0981,WH-RTM-033,163 Harbour Way,Rotterdam,NL,West,65700.0,5085,19818.0,returns,chilled,N,full-auto,0.9,0.7,57.0,31.31
+WARI0982,WH-PVG-044,61 Industrial Road,Shanghai,CN,East,49100.0,3915,19724.0,labelling|cross-dock|returns,frozen,N,manual,2.2,1.7,41.0,19.36
+WARI0983,WH-LAX-032,159 Harbour Way,Los Angeles,US,West,24700.0,1814,10609.0,bonded storage,ambient,N,manual,3.2,3.5,28.0,21.58
+WARI0984,WH-ORD-030,222 Market Boulevard,Chicago,US,Central,35100.0,2561,10700.0,cross-dock,ambient,Y,semi-auto,1.1,0.8,73.0,21.85
+WARI0985,WH-MUC-017,173 Market Boulevard,Munich,DE,South,66800.0,7003,28343.0,cross-dock|kitting|bonded storage,ambient,N,semi-auto,1.4,1.0,49.0,13.8
+WARI0986,WH-PVG-045,65 Airport Road,Shanghai,CN,East,70500.0,5849,27617.0,bonded storage|labelling,frozen,N,full-auto,1.0,0.6,59.0,12.64
+WARI0987,WH-RTM-034,216 Airport Road,Rotterdam,NL,West,109600.0,9198,38357.0,kitting|returns|bonded storage|labelling,ambient,N,semi-auto,1.2,1.7,50.0,21.5
+WARI0988,WH-MEX-026,222 Harbour Way,Mexico City,MX,Central,167100.0,18097,64888.0,returns,frozen,N,semi-auto,1.1,1.0,50.0,17.57
+WARI0989,WH-PNQ-029,57 Industrial Road,Pune,IN,West,129500.0,11854,48743.0,bonded storage|returns|pick/pack|cross-dock,ambient,Y,full-auto,0.8,0.9,63.0,10.21
+WARI0990,WH-GIG-014,88 Ring Road,Rio de Janeiro,BR,East,69100.0,6695,27431.0,pick/pack|returns|bonded storage,frozen,N,manual,3.1,2.4,20.0,19.95
+WARI0991,WH-PVG-046,27 Market Boulevard,Shanghai,CN,East,102400.0,9223,38679.0,pick/pack,chilled,N,semi-auto,1.7,0.8,66.0,20.22
+WARI0992,WH-ORD-031,222 Market Boulevard,Chicago,US,Central,61700.0,4800,22516.0,pick/pack|cross-dock|bonded storage|returns,ambient,N,semi-auto,1.7,0.8,56.0,20.4
+WARI0993,WH-HYD-037,139 Airport Road,Hyderabad,IN,South,80600.0,7715,24473.0,labelling|pick/pack|cross-dock|returns,chilled,N,semi-auto,1.8,1.1,24.0,12.49
+WARI0994,WH-CTU-019,78 Airport Road,Chengdu,CN,West,92100.0,6760,32513.0,bonded storage|returns|labelling,ambient,Y,semi-auto,2.0,1.4,29.0,9.05
+WARI0995,WH-WUH-021,66 Ring Road,Wuhan,CN,Central,187100.0,13961,65171.0,cross-dock|kitting|labelling,ambient,N,full-auto,0.7,0.8,78.0,8.82
+WARI0996,WH-GRU-027,136 Market Boulevard,Sao Paulo,BR,South,208200.0,17117,68725.0,returns|bonded storage|cross-dock,chilled,N,manual,2.4,1.9,49.0,10.29
+WARI0997,WH-LAX-033,232 Market Boulevard,Los Angeles,US,West,61500.0,4417,21110.0,returns|pick/pack|labelling,chilled,N,semi-auto,1.2,1.0,61.0,29.76
+WARI0998,WH-CGN-017,112 Harbour Way,Cologne,DE,West,111400.0,12280,49609.0,labelling,ambient,N,semi-auto,1.4,1.2,52.0,14.82
+WARI0999,WH-PEK-025,235 Airport Road,Beijing,CN,North,181000.0,16833,60280.0,kitting,frozen,N,full-auto,1.0,0.6,52.0,17.62
+WARI1000,WH-LHR-052,178 Ring Road,London,GB,South,99900.0,9759,31459.0,kitting|pick/pack|labelling|bonded storage,chilled,N,semi-auto,1.3,1.0,59.0,26.03
+WARI1001,WH-NRT-017,169 Ring Road,Tokyo,JP,East,85600.0,8819,36828.0,kitting,chilled,N,manual,3.8,3.5,12.0,23.49
+WARI1002,WH-DXB-044,37 Market Boulevard,Dubai,AE,Central,222300.0,17314,83841.0,bonded storage,chilled,N,semi-auto,2.2,1.7,28.0,27.21
+WARI1003,WH-JFK-032,47 Harbour Way,New York,US,East,172700.0,14947,75631.0,cross-dock,ambient,Y,manual,2.3,1.9,18.0,10.72
+WARI1004,WH-BER-024,177 Market Boulevard,Berlin,DE,East,107000.0,7861,32701.0,bonded storage|pick/pack|cross-dock,ambient,N,manual,2.5,1.5,39.0,17.58
+WARI1005,WH-CGN-018,40 Airport Road,Cologne,DE,West,57600.0,5249,22022.0,kitting|pick/pack,chilled,N,manual,3.1,2.8,37.0,29.95
+WARI1006,WH-MTY-020,132 Harbour Way,Monterrey,MX,North,36300.0,2633,12570.0,cross-dock,chilled,Y,semi-auto,2.0,0.9,55.0,9.56
+WARI1007,WH-CGN-019,123 Airport Road,Cologne,DE,West,125400.0,10286,44356.0,kitting,frozen,Y,manual,3.6,1.9,8.0,28.85
+WARI1008,WH-DEL-041,174 Industrial Road,Delhi,IN,North,168800.0,15570,69408.0,kitting|labelling|bonded storage|cross-dock,ambient,Y,manual,4.1,2.9,14.0,10.18
+WARI1009,WH-DXB-045,132 Harbour Way,Dubai,AE,Central,52700.0,4299,21665.0,labelling|returns|bonded storage,chilled,N,full-auto,0.5,0.5,80.0,25.73
+WARI1010,WH-ATL-013,53 Ring Road,Atlanta,US,South,219800.0,16351,81579.0,bonded storage|kitting|pick/pack,ambient,N,semi-auto,1.6,1.5,42.0,15.13
+WARI1011,WH-MUC-018,187 Ring Road,Munich,DE,South,86900.0,9359,26512.0,kitting|returns|pick/pack|labelling,ambient,N,semi-auto,1.3,0.9,61.0,20.39
+WARI1012,WH-DXB-046,188 Airport Road,Dubai,AE,Central,32500.0,2908,14310.0,cross-dock,ambient,N,semi-auto,1.4,1.3,48.0,13.9
+WARI1013,WH-MEX-027,10 Ring Road,Mexico City,MX,Central,155000.0,16735,46699.0,pick/pack|cross-dock,frozen,N,semi-auto,2.9,1.2,29.0,13.98
+WARI1014,WH-MAN-020,130 Harbour Way,Manchester,GB,North,102900.0,8489,39014.0,labelling|bonded storage,chilled,N,full-auto,0.8,0.7,70.0,21.62
+WARI1015,WH-AMD-034,20 Industrial Road,Ahmedabad,IN,West,99300.0,10950,32777.0,labelling,ambient,N,semi-auto,1.9,1.4,37.0,10.2
+WARI1016,WH-PNQ-030,28 Harbour Way,Pune,IN,West,198100.0,17125,74148.0,kitting|cross-dock,frozen,Y,manual,2.2,1.6,43.0,11.84
+WARI1017,WH-MTY-021,14 Harbour Way,Monterrey,MX,North,316400.0,31691,98628.0,pick/pack|returns|labelling|cross-dock,ambient,N,manual,1.7,2.0,80.0,8.95
+WARI1018,WH-PNQ-031,182 Harbour Way,Pune,IN,West,165600.0,16584,50233.0,labelling|returns|cross-dock|kitting,ambient,N,semi-auto,1.2,1.8,62.0,9.73
+WARI1019,WH-MAA-036,136 Airport Road,Chennai,IN,South,82600.0,6497,35243.0,labelling,ambient,N,semi-auto,1.3,1.2,50.0,6.26
+WARI1020,WH-KIX-012,122 Market Boulevard,Osaka,JP,West,32800.0,3325,10899.0,returns,ambient,N,manual,3.4,3.5,34.0,12.19
+WARI1021,WH-FRA-034,51 Harbour Way,Frankfurt,DE,Central,170200.0,18321,57557.0,pick/pack,ambient,N,manual,2.5,1.1,63.0,26.98
+WARI1022,WH-BOM-040,6 Industrial Road,Mumbai,IN,West,114200.0,10444,34589.0,cross-dock|labelling,frozen,N,full-auto,0.9,0.5,52.0,15.02
+WARI1023,WH-SZX-029,54 Industrial Road,Shenzhen,CN,South,63700.0,5668,26858.0,pick/pack|kitting,ambient,N,manual,2.2,1.8,24.0,8.58
+WARI1024,WH-ORD-032,77 Industrial Road,Chicago,US,Central,76500.0,7116,29420.0,kitting|cross-dock|returns,ambient,N,full-auto,0.7,0.6,70.0,16.93
+WARI1025,WH-FRA-035,207 Airport Road,Frankfurt,DE,Central,313700.0,27080,132235.0,labelling|pick/pack|returns|cross-dock,ambient,N,full-auto,0.9,0.8,48.0,20.39
+WARI1026,WH-SZX-030,36 Industrial Road,Shenzhen,CN,South,214300.0,19798,78506.0,cross-dock|kitting,ambient,N,full-auto,0.7,0.5,71.0,7.12
+WARI1027,WH-GDL-005,51 Industrial Road,Guadalajara,MX,West,243000.0,23201,96265.0,returns|cross-dock|kitting,ambient,N,semi-auto,1.2,0.9,66.0,8.25
+WARI1028,WH-BLR-051,33 Harbour Way,Bangalore,IN,South,230500.0,19995,87397.0,cross-dock,chilled,N,manual,1.6,2.4,20.0,13.61
+WARI1029,WH-CCU-022,188 Market Boulevard,Kolkata,IN,East,132100.0,14429,55029.0,returns|pick/pack|bonded storage,ambient,N,full-auto,0.5,0.4,79.0,10.41
+WARI1030,WH-RTM-035,35 Industrial Road,Rotterdam,NL,West,53300.0,5858,18736.0,kitting|pick/pack,frozen,N,manual,2.3,3.1,59.0,44.85
+WARI1031,WH-MAA-037,25 Ring Road,Chennai,IN,South,118600.0,8871,37639.0,cross-dock|bonded storage,ambient,N,manual,5.5,3.1,8.0,7.87
+WARI1032,WH-MEX-028,122 Market Boulevard,Mexico City,MX,Central,174100.0,14133,58355.0,bonded storage|labelling,ambient,N,manual,5.4,4.1,18.0,12.39
+WARI1033,WH-LAX-034,122 Market Boulevard,Los Angeles,US,West,101600.0,9476,38954.0,labelling|pick/pack|cross-dock,frozen,N,semi-auto,1.0,1.4,65.0,23.45
+WARI1034,WH-PEK-026,107 Market Boulevard,Beijing,CN,North,132600.0,12327,45305.0,pick/pack|bonded storage,ambient,N,manual,4.4,3.1,8.0,10.09
+WARI1035,WH-HYD-038,205 Ring Road,Hyderabad,IN,South,162800.0,15101,52913.0,pick/pack|bonded storage,ambient,N,semi-auto,2.3,1.5,9.0,4.49
+WARI1036,WH-LAX-035,134 Ring Road,Los Angeles,US,West,216800.0,16270,93877.0,kitting|returns|bonded storage|cross-dock,ambient,Y,full-auto,0.7,0.6,56.0,23.43
+WARI1037,WH-PVG-047,6 Airport Road,Shanghai,CN,East,213300.0,15389,74294.0,returns|kitting,chilled,N,manual,2.9,4.0,8.0,16.08
+WARI1038,WH-MEX-029,76 Industrial Road,Mexico City,MX,Central,85200.0,8115,26015.0,bonded storage|returns|pick/pack|labelling,ambient,N,semi-auto,2.3,0.9,61.0,13.07
+WARI1039,WH-DFW-018,186 Ring Road,Dallas,US,South,43700.0,3498,16877.0,pick/pack|kitting|cross-dock|bonded storage,chilled,N,semi-auto,1.6,1.2,56.0,23.19
+WARI1040,WH-GRU-028,34 Market Boulevard,Sao Paulo,BR,South,322600.0,31489,132737.0,bonded storage|pick/pack,frozen,N,semi-auto,2.8,1.8,45.0,14.13
+WARI1041,WH-PNQ-032,203 Airport Road,Pune,IN,West,138000.0,10879,44937.0,kitting|labelling|pick/pack,chilled,Y,semi-auto,1.5,1.6,47.0,13.58
+WARI1042,WH-DEL-042,123 Harbour Way,Delhi,IN,North,89700.0,6522,33616.0,cross-dock|labelling|bonded storage,ambient,N,full-auto,1.3,0.7,58.0,7.45
+WARI1043,WH-RTM-036,79 Ring Road,Rotterdam,NL,West,30000.0,3262,9462.0,returns|labelling|bonded storage|cross-dock,ambient,N,semi-auto,1.6,0.8,54.0,21.86
+WARI1044,WH-SIN-053,53 Industrial Road,Singapore,SG,Central,181400.0,19464,59692.0,bonded storage,chilled,N,semi-auto,1.5,0.8,50.0,30.77
+WARI1045,WH-BLR-052,78 Harbour Way,Bangalore,IN,South,155700.0,11990,52730.0,kitting|pick/pack|returns|labelling,chilled,N,manual,2.4,2.2,69.0,10.85
+WARI1046,WH-DEL-043,13 Market Boulevard,Delhi,IN,North,90700.0,8050,38018.0,bonded storage|cross-dock|returns,ambient,N,semi-auto,1.3,0.9,32.0,7.65
+WARI1047,WH-RTM-037,134 Ring Road,Rotterdam,NL,West,144100.0,12234,47135.0,labelling|cross-dock,ambient,N,full-auto,0.7,0.6,85.0,16.68
+WARI1048,WH-HYD-039,62 Harbour Way,Hyderabad,IN,South,295200.0,26960,92652.0,kitting,ambient,N,full-auto,0.7,0.5,35.0,7.74
+WARI1049,WH-HAM-025,210 Market Boulevard,Hamburg,DE,North,45400.0,4892,16127.0,cross-dock,ambient,N,semi-auto,1.5,1.1,52.0,15.79
+WARI1050,WH-NRT-018,35 Market Boulevard,Tokyo,JP,East,241900.0,21966,108234.0,kitting|labelling,frozen,N,full-auto,0.8,1.0,63.0,37.58
+WARI1051,WH-PVG-048,111 Market Boulevard,Shanghai,CN,East,57300.0,5884,21838.0,pick/pack|labelling|bonded storage|returns,frozen,N,manual,3.9,2.8,30.0,13.14
+WARI1052,WH-GRU-029,174 Ring Road,Sao Paulo,BR,South,48100.0,4532,18250.0,pick/pack|bonded storage|cross-dock,chilled,Y,manual,3.5,2.0,46.0,9.97
+WARI1053,WH-DEL-044,180 Airport Road,Delhi,IN,North,91200.0,9245,38214.0,cross-dock,frozen,N,semi-auto,1.5,1.1,56.0,13.36
+WARI1054,WH-SEA-015,53 Ring Road,Seattle,US,West,286700.0,21585,106215.0,kitting,frozen,N,full-auto,1.3,0.6,57.0,29.29
+WARI1055,WH-HYD-040,228 Industrial Road,Hyderabad,IN,South,63900.0,6231,26063.0,kitting|cross-dock,ambient,N,full-auto,1.1,0.8,50.0,6.93
+WARI1056,WH-ATL-014,227 Harbour Way,Atlanta,US,South,99900.0,8380,30967.0,cross-dock|returns,ambient,N,semi-auto,1.1,0.9,53.0,22.42
+WARI1057,WH-DXB-047,100 Airport Road,Dubai,AE,Central,39100.0,2808,13357.0,labelling|bonded storage|kitting|cross-dock,ambient,N,semi-auto,1.8,1.7,46.0,17.95
+WARI1058,WH-KIX-013,110 Market Boulevard,Osaka,JP,West,158200.0,11337,57538.0,returns|labelling,ambient,N,manual,3.2,2.7,23.0,20.43
+WARI1059,WH-MAA-038,80 Harbour Way,Chennai,IN,South,60500.0,4928,21161.0,kitting|bonded storage,ambient,N,manual,3.8,2.4,35.0,8.54
+WARI1060,WH-LAX-036,95 Market Boulevard,Los Angeles,US,West,80000.0,7586,24391.0,pick/pack,ambient,N,semi-auto,1.3,0.9,43.0,23.66
+WARI1061,WH-FRA-036,190 Industrial Road,Frankfurt,DE,Central,206600.0,17931,77306.0,labelling|kitting,ambient,N,manual,2.0,1.9,43.0,15.39
+WARI1062,WH-CCU-023,122 Market Boulevard,Kolkata,IN,East,68300.0,5919,23202.0,cross-dock|labelling|returns|pick/pack,ambient,N,manual,3.1,3.6,22.0,8.63
+WARI1063,WH-HYD-041,214 Industrial Road,Hyderabad,IN,South,148000.0,11061,54340.0,returns|cross-dock|bonded storage,chilled,N,manual,2.0,1.4,38.0,11.06
+WARI1064,WH-RTM-038,99 Harbour Way,Rotterdam,NL,West,137000.0,10883,58856.0,kitting|labelling|cross-dock,frozen,N,manual,2.4,2.1,21.0,26.62
+WARI1065,WH-NRT-019,166 Industrial Road,Tokyo,JP,East,130100.0,9697,41313.0,cross-dock|returns|pick/pack|labelling,ambient,N,semi-auto,1.4,1.1,54.0,13.71
+WARI1066,WH-DEL-045,176 Ring Road,Delhi,IN,North,53700.0,5919,20177.0,returns,chilled,N,semi-auto,1.1,1.0,51.0,11.04
+WARI1067,WH-GRU-030,80 Harbour Way,Sao Paulo,BR,South,124700.0,8989,44328.0,cross-dock,ambient,Y,full-auto,0.7,0.7,63.0,12.1
+WARI1068,WH-LHR-053,218 Harbour Way,London,GB,South,96900.0,7807,33523.0,labelling|returns|kitting|pick/pack,chilled,N,manual,2.8,2.1,48.0,23.35
+WARI1069,WH-JFK-033,122 Industrial Road,New York,US,East,90900.0,6658,32637.0,pick/pack|bonded storage|cross-dock|returns,ambient,N,manual,2.9,2.6,59.0,15.81
+WARI1070,WH-PEK-027,122 Ring Road,Beijing,CN,North,181900.0,14043,57853.0,kitting|cross-dock|labelling|bonded storage,frozen,N,manual,2.9,2.3,25.0,16.2
+WARI1071,WH-HAM-026,12 Airport Road,Hamburg,DE,North,45400.0,3629,17517.0,kitting,ambient,N,semi-auto,1.1,1.2,97.0,13.76
+WARI1072,WH-PNQ-033,204 Industrial Road,Pune,IN,West,69600.0,7428,25490.0,cross-dock,chilled,N,manual,2.8,1.4,55.0,10.48
+WARI1073,WH-BLR-053,146 Market Boulevard,Bangalore,IN,South,109000.0,11216,47279.0,bonded storage|pick/pack|labelling,ambient,N,semi-auto,1.5,0.8,66.0,9.65
+WARI1074,WH-SZX-031,55 Industrial Road,Shenzhen,CN,South,319400.0,31783,98326.0,kitting|bonded storage|cross-dock,frozen,N,full-auto,1.2,0.5,79.0,19.62
+WARI1075,WH-DEL-046,76 Market Boulevard,Delhi,IN,North,31000.0,2704,12544.0,cross-dock|labelling|returns|bonded storage,chilled,N,semi-auto,1.8,1.5,27.0,10.3
+WARI1076,WH-MAN-021,88 Industrial Road,Manchester,GB,North,126100.0,9801,38556.0,kitting|labelling,frozen,N,manual,4.3,2.9,23.0,30.81
+WARI1077,WH-CTU-020,200 Airport Road,Chengdu,CN,West,97000.0,9527,35864.0,returns|cross-dock,ambient,Y,semi-auto,1.4,1.1,45.0,10.47
+WARI1078,WH-CTU-021,193 Ring Road,Chengdu,CN,West,186900.0,13443,65881.0,returns|bonded storage|cross-dock|labelling,ambient,N,full-auto,0.7,0.5,52.0,8.68
+WARI1079,WH-PVG-049,130 Market Boulevard,Shanghai,CN,East,66600.0,5403,22145.0,bonded storage|cross-dock|labelling,ambient,Y,semi-auto,1.4,0.9,69.0,11.7
+WARI1080,WH-SZX-032,188 Ring Road,Shenzhen,CN,South,95200.0,7494,42613.0,pick/pack|kitting|returns|labelling,ambient,N,semi-auto,2.3,1.7,48.0,12.55
+WARI1081,WH-GRU-031,136 Industrial Road,Sao Paulo,BR,South,58600.0,4342,22197.0,bonded storage|cross-dock|returns,ambient,N,full-auto,0.7,0.8,64.0,7.78
+WARI1082,WH-PVG-050,36 Airport Road,Shanghai,CN,East,82100.0,7100,35902.0,returns|bonded storage|labelling,ambient,N,full-auto,0.7,0.6,63.0,9.22
+WARI1083,WH-AMD-035,53 Market Boulevard,Ahmedabad,IN,West,171100.0,17593,65576.0,labelling|returns|cross-dock|bonded storage,ambient,N,semi-auto,1.3,0.8,37.0,8.34
+WARI1084,WH-DXB-048,78 Ring Road,Dubai,AE,Central,146200.0,13123,64951.0,kitting,ambient,N,manual,1.9,2.1,51.0,22.7
+WARI1085,WH-LAX-037,55 Market Boulevard,Los Angeles,US,West,91000.0,7813,40298.0,pick/pack,ambient,N,full-auto,0.9,0.7,40.0,10.38
+WARI1086,WH-NRT-020,216 Market Boulevard,Tokyo,JP,East,205700.0,14844,63809.0,kitting|bonded storage|pick/pack|returns,chilled,N,manual,2.0,2.7,41.0,23.1
+WARI1087,WH-FRA-037,47 Harbour Way,Frankfurt,DE,Central,603600.0,64500,205896.0,cross-dock|pick/pack,frozen,Y,manual,2.9,2.3,8.0,19.97
+WARI1088,WH-AMD-036,24 Ring Road,Ahmedabad,IN,West,63200.0,5934,27558.0,returns|pick/pack|bonded storage,ambient,Y,semi-auto,1.4,1.0,59.0,8.96
+WARI1089,WH-BOM-041,200 Ring Road,Mumbai,IN,West,159000.0,12489,55394.0,labelling|returns,ambient,Y,full-auto,0.5,0.6,51.0,7.7
+WARI1090,WH-LAX-038,34 Harbour Way,Los Angeles,US,West,114000.0,9103,42508.0,pick/pack,chilled,N,semi-auto,1.7,1.2,48.0,32.23
+WARI1091,WH-MUC-019,2 Market Boulevard,Munich,DE,South,235200.0,17846,78292.0,cross-dock|kitting|bonded storage|pick/pack,chilled,N,manual,1.6,2.0,42.0,25.03
+WARI1092,WH-BOM-042,163 Harbour Way,Mumbai,IN,West,74800.0,5428,31820.0,cross-dock,frozen,N,semi-auto,1.5,1.5,53.0,13.97
+WARI1093,WH-MTY-022,36 Industrial Road,Monterrey,MX,North,222300.0,18809,78024.0,pick/pack|returns|labelling,ambient,N,full-auto,0.9,0.5,56.0,9.77
+WARI1094,WH-SZX-033,95 Airport Road,Shenzhen,CN,South,102200.0,7702,39679.0,kitting|pick/pack|returns,frozen,N,full-auto,1.0,0.8,49.0,18.92
+WARI1095,WH-LHR-054,78 Airport Road,London,GB,South,93600.0,6778,34951.0,labelling|pick/pack,ambient,N,semi-auto,2.0,1.2,66.0,15.75
+WARI1096,WH-BOM-043,230 Industrial Road,Mumbai,IN,West,123200.0,12762,48829.0,pick/pack,ambient,N,full-auto,0.7,0.7,71.0,9.17
+WARI1097,WH-ATL-015,24 Airport Road,Atlanta,US,South,122900.0,10297,48930.0,pick/pack|cross-dock,ambient,N,semi-auto,1.3,0.8,82.0,21.84
+WARI1098,WH-DFW-019,14 Market Boulevard,Dallas,US,South,58500.0,5194,19243.0,bonded storage|kitting,frozen,N,manual,2.6,2.8,33.0,35.46
+WARI1099,WH-WUH-022,186 Airport Road,Wuhan,CN,Central,112500.0,8753,37825.0,bonded storage|cross-dock,ambient,Y,semi-auto,1.7,1.7,50.0,12.92
+WARI1100,WH-HAM-027,80 Industrial Road,Hamburg,DE,North,281000.0,28107,97751.0,pick/pack|labelling|kitting,chilled,Y,manual,3.2,2.0,31.0,35.25
+WARI1101,WH-CCU-024,135 Harbour Way,Kolkata,IN,East,48700.0,3663,20407.0,kitting|bonded storage|pick/pack,frozen,N,full-auto,0.8,0.5,49.0,12.98
+WARI1102,WH-DXB-049,3 Ring Road,Dubai,AE,Central,153100.0,13623,55414.0,bonded storage,frozen,Y,semi-auto,1.3,1.5,38.0,33.34
+WARI1103,WH-SIN-054,237 Industrial Road,Singapore,SG,Central,224600.0,20748,88506.0,kitting|returns|bonded storage|labelling,chilled,N,semi-auto,1.8,1.5,39.0,28.27
+WARI1104,WH-SEA-016,156 Harbour Way,Seattle,US,West,107800.0,8568,38292.0,returns|cross-dock|bonded storage,ambient,N,manual,2.1,1.8,33.0,12.7
+WARI1105,WH-NRT-021,157 Industrial Road,Tokyo,JP,East,93400.0,8770,28057.0,bonded storage,chilled,N,semi-auto,1.5,1.4,67.0,26.78
+WARI1106,WH-MAA-039,180 Industrial Road,Chennai,IN,South,110800.0,8239,42238.0,returns|pick/pack,chilled,N,full-auto,1.0,0.7,60.0,11.24
+WARI1107,WH-MUC-020,87 Harbour Way,Munich,DE,South,57400.0,4289,20312.0,labelling,frozen,N,full-auto,1.1,0.7,21.0,28.63
+WARI1108,WH-RTM-039,97 Market Boulevard,Rotterdam,NL,West,95300.0,10398,40510.0,returns|labelling|kitting|cross-dock,ambient,N,full-auto,0.8,0.8,39.0,18.36
+WARI1109,WH-SIN-055,105 Industrial Road,Singapore,SG,Central,363300.0,36629,154317.0,kitting|cross-dock,ambient,N,semi-auto,1.5,1.4,56.0,14.47
+WARI1110,WH-CGN-020,190 Ring Road,Cologne,DE,West,100700.0,7939,40058.0,bonded storage,ambient,N,full-auto,0.9,0.7,62.0,12.81
+WARI1111,WH-BLR-054,21 Market Boulevard,Bangalore,IN,South,111100.0,9495,34995.0,cross-dock,chilled,N,manual,2.6,4.1,23.0,7.15
+WARI1112,WH-DEL-047,70 Ring Road,Delhi,IN,North,57200.0,6083,22752.0,bonded storage,ambient,N,semi-auto,2.1,1.8,41.0,5.45
+WARI1113,WH-WUH-023,187 Airport Road,Wuhan,CN,Central,146000.0,13216,53587.0,kitting|labelling|returns|bonded storage,ambient,N,manual,3.4,4.0,26.0,7.67
+WARI1114,WH-FRA-038,17 Airport Road,Frankfurt,DE,Central,52600.0,5727,23265.0,cross-dock|kitting,ambient,N,semi-auto,1.7,1.1,56.0,17.56
+WARI1115,WH-SEA-017,227 Ring Road,Seattle,US,West,95800.0,9305,36169.0,cross-dock|pick/pack|bonded storage|labelling,chilled,N,manual,3.2,2.4,20.0,27.95
+WARI1116,WH-DFW-020,133 Airport Road,Dallas,US,South,16400.0,1664,5583.0,returns|labelling|pick/pack,chilled,N,semi-auto,1.5,1.8,22.0,23.2
+WARI1117,WH-HYD-042,30 Industrial Road,Hyderabad,IN,South,111900.0,8521,43661.0,returns|pick/pack|kitting|labelling,ambient,N,manual,2.8,2.1,35.0,8.67
+WARI1118,WH-PVG-051,48 Harbour Way,Shanghai,CN,East,123000.0,9261,47005.0,pick/pack,chilled,N,semi-auto,1.4,1.4,46.0,15.61
+WARI1119,WH-DFW-021,50 Market Boulevard,Dallas,US,South,65000.0,4954,23049.0,labelling|pick/pack,ambient,N,manual,1.8,2.6,34.0,14.57
+WARI1120,WH-BOM-044,45 Ring Road,Mumbai,IN,West,75600.0,8272,30539.0,pick/pack|cross-dock|labelling,ambient,N,semi-auto,1.6,1.4,77.0,6.33
+WARI1121,WH-GIG-015,125 Industrial Road,Rio de Janeiro,BR,East,68200.0,5350,25558.0,cross-dock|returns,ambient,N,full-auto,1.1,0.7,65.0,12.48
+WARI1122,WH-BER-025,194 Industrial Road,Berlin,DE,East,176100.0,14639,64770.0,labelling|pick/pack|returns,ambient,Y,semi-auto,1.8,1.6,30.0,15.7
+WARI1123,WH-CCU-025,39 Airport Road,Kolkata,IN,East,75200.0,6049,33485.0,kitting|bonded storage,ambient,N,semi-auto,1.0,0.9,23.0,10.86
+WARI1124,WH-SIN-056,13 Harbour Way,Singapore,SG,Central,288700.0,31248,109715.0,returns|kitting,chilled,N,manual,2.0,1.7,61.0,20.28
+WARI1125,WH-RTM-040,9 Industrial Road,Rotterdam,NL,West,299100.0,29814,111960.0,returns,ambient,N,semi-auto,1.6,1.2,28.0,16.56
+WARI1126,WH-JFK-034,30 Industrial Road,New York,US,East,114300.0,11381,48238.0,kitting|cross-dock,ambient,N,full-auto,0.8,1.0,42.0,12.85
+WARI1127,WH-GIG-016,49 Ring Road,Rio de Janeiro,BR,East,323800.0,33009,133327.0,pick/pack|kitting,ambient,Y,manual,2.5,2.4,19.0,6.55
+WARI1128,WH-SZX-034,98 Industrial Road,Shenzhen,CN,South,303400.0,25567,97215.0,pick/pack|cross-dock|returns,chilled,N,manual,2.5,2.4,17.0,12.75
+WARI1129,WH-AMD-037,178 Industrial Road,Ahmedabad,IN,West,145500.0,13635,54775.0,labelling|bonded storage|cross-dock|returns,ambient,N,semi-auto,1.0,1.3,51.0,8.84
+WARI1130,WH-SIN-057,6 Airport Road,Singapore,SG,Central,59100.0,5236,20606.0,cross-dock|kitting|labelling|bonded storage,ambient,Y,manual,5.7,4.2,11.0,15.3
+WARI1131,WH-PEK-028,68 Ring Road,Beijing,CN,North,142200.0,11287,56366.0,cross-dock,chilled,N,manual,3.6,2.2,30.0,16.41
+WARI1132,WH-GIG-017,7 Harbour Way,Rio de Janeiro,BR,East,128800.0,10988,45850.0,pick/pack|kitting|bonded storage|returns,frozen,N,manual,2.0,1.6,37.0,15.51
+WARI1133,WH-KIX-014,237 Airport Road,Osaka,JP,West,75300.0,6679,29793.0,bonded storage|labelling|kitting|pick/pack,ambient,N,semi-auto,1.5,1.1,73.0,22.78
+WARI1134,WH-SZX-035,166 Industrial Road,Shenzhen,CN,South,449700.0,33205,167828.0,pick/pack|returns|labelling,ambient,N,semi-auto,1.3,1.3,59.0,8.25
+WARI1135,WH-PEK-029,48 Market Boulevard,Beijing,CN,North,172600.0,14163,64342.0,pick/pack|bonded storage,chilled,N,semi-auto,1.6,1.4,41.0,19.6
+WARI1136,WH-PNQ-034,25 Airport Road,Pune,IN,West,47800.0,3843,21191.0,labelling|kitting|returns,ambient,Y,manual,2.8,1.8,17.0,7.72
+WARI1137,WH-DXB-050,68 Market Boulevard,Dubai,AE,Central,146500.0,14803,63956.0,labelling|pick/pack|kitting,ambient,Y,semi-auto,2.0,1.0,42.0,14.12
+WARI1138,WH-RTM-041,176 Industrial Road,Rotterdam,NL,West,114400.0,9524,51232.0,returns|labelling|cross-dock|kitting,chilled,N,full-auto,0.9,0.4,89.0,21.94
+WARI1139,WH-GDL-006,239 Ring Road,Guadalajara,MX,West,150100.0,12964,59597.0,kitting|returns|labelling,ambient,N,semi-auto,1.2,0.9,78.0,9.76
+WARI1140,WH-PNQ-035,64 Harbour Way,Pune,IN,West,98100.0,7152,39910.0,pick/pack|labelling|kitting,ambient,N,semi-auto,1.5,1.2,47.0,6.09
+WARI1141,WH-PVG-052,195 Airport Road,Shanghai,CN,East,45700.0,3594,15012.0,pick/pack,ambient,N,manual,1.5,1.9,49.0,10.28
+WARI1142,WH-MEX-030,199 Market Boulevard,Mexico City,MX,Central,231800.0,17569,71916.0,cross-dock|kitting,ambient,N,semi-auto,1.9,1.1,22.0,7.81
+WARI1143,WH-SIN-058,162 Ring Road,Singapore,SG,Central,388300.0,31597,130420.0,cross-dock|kitting,chilled,N,semi-auto,1.1,1.3,48.0,20.95
+WARI1144,WH-LAX-039,123 Market Boulevard,Los Angeles,US,West,82400.0,7752,28974.0,cross-dock,chilled,Y,manual,2.3,3.3,43.0,21.97
+WARI1145,WH-BOM-045,222 Ring Road,Mumbai,IN,West,100100.0,8132,31249.0,labelling|bonded storage|cross-dock|pick/pack,ambient,Y,full-auto,0.9,0.6,69.0,5.58
+WARI1146,WH-MTY-023,157 Harbour Way,Monterrey,MX,North,242600.0,17526,88690.0,bonded storage|cross-dock|kitting,ambient,Y,manual,3.7,3.5,51.0,9.25
+WARI1147,WH-PEK-030,125 Airport Road,Beijing,CN,North,79000.0,7447,28624.0,returns|pick/pack|bonded storage,ambient,N,semi-auto,1.7,1.7,39.0,10.1
+WARI1148,WH-RTM-042,146 Market Boulevard,Rotterdam,NL,West,200500.0,20347,78506.0,returns|pick/pack|labelling|kitting,chilled,N,full-auto,0.7,0.4,58.0,22.3
+WARI1149,WH-BOM-046,185 Airport Road,Mumbai,IN,West,105000.0,9941,45293.0,cross-dock|pick/pack,chilled,N,full-auto,1.1,0.8,38.0,9.75
+WARI1150,WH-PVG-053,32 Industrial Road,Shanghai,CN,East,62500.0,4849,27214.0,labelling,ambient,N,semi-auto,2.1,2.2,49.0,7.18
+WARI1151,WH-GRU-032,200 Market Boulevard,Sao Paulo,BR,South,73400.0,7783,29107.0,cross-dock,ambient,N,semi-auto,1.1,1.5,31.0,8.51
+WARI1152,WH-PEK-031,203 Market Boulevard,Beijing,CN,North,106800.0,7826,46577.0,pick/pack,chilled,N,manual,4.5,3.0,30.0,15.88
+WARI1153,WH-DFW-022,85 Harbour Way,Dallas,US,South,112700.0,8964,37565.0,returns|pick/pack|labelling,ambient,Y,manual,3.2,2.4,31.0,15.0
+WARI1154,WH-JFK-035,16 Airport Road,New York,US,East,49300.0,4098,18862.0,bonded storage|cross-dock|kitting|pick/pack,ambient,N,semi-auto,1.2,0.9,37.0,18.12
+WARI1155,WH-BLR-055,187 Airport Road,Bangalore,IN,South,126200.0,12772,54759.0,kitting|cross-dock,chilled,N,full-auto,0.4,0.4,84.0,12.8
+WARI1156,WH-DEL-048,210 Ring Road,Delhi,IN,North,23500.0,2003,10340.0,kitting|bonded storage|pick/pack|cross-dock,frozen,N,full-auto,0.6,0.6,46.0,11.36
+WARI1157,WH-LAX-040,139 Industrial Road,Los Angeles,US,West,176200.0,19400,79142.0,returns|cross-dock,chilled,N,semi-auto,1.4,1.5,83.0,40.11
+WARI1158,WH-PVG-054,179 Market Boulevard,Shanghai,CN,East,189000.0,15963,79654.0,kitting|cross-dock|bonded storage|labelling,ambient,N,full-auto,0.7,0.8,59.0,11.6
+WARI1159,WH-GRU-033,183 Market Boulevard,Sao Paulo,BR,South,64400.0,6138,19979.0,bonded storage|returns|pick/pack|labelling,ambient,Y,semi-auto,2.3,1.0,57.0,9.0
+WARI1160,WH-MTY-024,70 Harbour Way,Monterrey,MX,North,114500.0,9801,47881.0,bonded storage|labelling,ambient,N,manual,2.6,3.4,51.0,6.31
+WARI1161,WH-BLR-056,28 Harbour Way,Bangalore,IN,South,80900.0,7481,25699.0,labelling|pick/pack,ambient,N,semi-auto,2.0,2.2,41.0,6.18
+WARI1162,WH-JFK-036,210 Industrial Road,New York,US,East,83200.0,7426,35096.0,bonded storage,ambient,Y,full-auto,0.9,0.8,63.0,25.5
+WARI1163,WH-DEL-049,60 Industrial Road,Delhi,IN,North,91900.0,7792,29815.0,kitting|returns|pick/pack,ambient,N,manual,2.3,2.3,42.0,8.31
+WARI1164,WH-LAX-041,104 Industrial Road,Los Angeles,US,West,99700.0,7242,40900.0,labelling|kitting|pick/pack|returns,frozen,N,manual,2.8,2.4,66.0,29.41
+WARI1165,WH-CTU-022,210 Ring Road,Chengdu,CN,West,76500.0,5496,32722.0,bonded storage|returns|labelling,ambient,N,manual,2.4,1.4,50.0,8.84
+WARI1166,WH-SEA-018,77 Industrial Road,Seattle,US,West,131600.0,10908,42188.0,returns|kitting,frozen,Y,semi-auto,1.3,0.9,40.0,43.45
+WARI1167,WH-MAN-022,100 Industrial Road,Manchester,GB,North,316600.0,32628,96148.0,returns|bonded storage|labelling|kitting,ambient,Y,full-auto,0.5,1.1,32.0,18.83
+WARI1168,WH-BOM-047,7 Market Boulevard,Mumbai,IN,West,152300.0,16500,63098.0,kitting|bonded storage|cross-dock,chilled,N,semi-auto,1.5,1.0,58.0,10.54
+WARI1169,WH-PEK-032,19 Market Boulevard,Beijing,CN,North,96300.0,6896,37146.0,cross-dock|labelling|bonded storage|kitting,ambient,N,full-auto,0.5,0.3,66.0,6.97
+WARI1170,WH-GDL-007,158 Harbour Way,Guadalajara,MX,West,258900.0,21296,91189.0,returns,chilled,N,full-auto,0.8,0.6,67.0,12.98
+WARI1171,WH-HYD-043,226 Airport Road,Hyderabad,IN,South,245800.0,20503,87976.0,returns|labelling,ambient,N,semi-auto,1.6,1.4,80.0,8.57
+WARI1172,WH-MEX-031,30 Ring Road,Mexico City,MX,Central,203900.0,22145,63944.0,bonded storage|labelling|kitting,frozen,Y,semi-auto,1.6,1.6,54.0,18.88
+WARI1173,WH-LHR-055,218 Harbour Way,London,GB,South,147200.0,10742,60858.0,labelling|kitting|bonded storage,ambient,N,full-auto,0.7,0.5,68.0,14.11
+WARI1174,WH-LAX-042,28 Market Boulevard,Los Angeles,US,West,148400.0,15155,64556.0,labelling|pick/pack,chilled,N,manual,4.1,2.2,44.0,25.87
+WARI1175,WH-SEA-019,211 Airport Road,Seattle,US,West,175300.0,14985,57092.0,cross-dock,chilled,N,semi-auto,1.3,1.2,58.0,29.06
+WARI1176,WH-BLR-057,213 Ring Road,Bangalore,IN,South,250200.0,23805,95838.0,labelling|cross-dock,ambient,N,full-auto,0.8,0.9,40.0,10.14
+WARI1177,WH-SIN-059,8 Airport Road,Singapore,SG,Central,68200.0,6248,28273.0,cross-dock|kitting|pick/pack|returns,frozen,N,full-auto,1.0,0.7,51.0,30.6
+WARI1178,WH-PVG-055,83 Ring Road,Shanghai,CN,East,99600.0,9353,34632.0,labelling,ambient,N,full-auto,0.9,0.6,53.0,13.89
+WARI1179,WH-HYD-044,52 Airport Road,Hyderabad,IN,South,207700.0,20148,91708.0,kitting|cross-dock|pick/pack,ambient,N,full-auto,0.7,0.6,61.0,8.44
+WARI1180,WH-CGN-021,236 Airport Road,Cologne,DE,West,118800.0,11529,40939.0,kitting|returns|bonded storage|labelling,chilled,N,full-auto,0.7,0.6,69.0,23.15
+WARI1181,WH-MEX-032,71 Ring Road,Mexico City,MX,Central,117400.0,12475,52461.0,cross-dock|returns,ambient,N,semi-auto,1.5,1.6,53.0,7.36
+WARI1182,WH-MEX-033,132 Ring Road,Mexico City,MX,Central,203000.0,22286,64153.0,cross-dock|returns,chilled,N,full-auto,0.9,0.6,39.0,8.74
+WARI1183,WH-LHR-056,102 Airport Road,London,GB,South,57100.0,5176,17598.0,kitting|labelling|cross-dock,chilled,N,manual,2.5,2.5,42.0,21.28
+WARI1184,WH-MAA-040,126 Airport Road,Chennai,IN,South,213700.0,22711,79795.0,labelling|bonded storage|cross-dock|returns,chilled,N,manual,3.5,2.4,25.0,15.47
+WARI1185,WH-ORD-033,162 Ring Road,Chicago,US,Central,58200.0,5424,17659.0,labelling|kitting,ambient,N,manual,3.1,3.4,23.0,15.86
+WARI1186,WH-SZX-036,86 Airport Road,Shenzhen,CN,South,85300.0,8359,35729.0,cross-dock|bonded storage|kitting,ambient,N,semi-auto,1.5,1.0,64.0,7.01
+WARI1187,WH-HYD-045,215 Ring Road,Hyderabad,IN,South,36700.0,3197,15025.0,labelling,ambient,N,manual,1.7,1.4,49.0,6.45
+WARI1188,WH-NRT-022,56 Harbour Way,Tokyo,JP,East,79800.0,6566,24058.0,pick/pack,ambient,N,full-auto,0.7,0.8,74.0,17.5
+WARI1189,WH-SIN-060,207 Ring Road,Singapore,SG,Central,164100.0,14995,51436.0,returns|bonded storage|labelling|pick/pack,frozen,N,semi-auto,1.5,1.1,36.0,30.77
+WARI1190,WH-AMD-038,135 Market Boulevard,Ahmedabad,IN,West,125800.0,11144,46388.0,labelling|cross-dock|returns,frozen,N,semi-auto,1.1,1.1,40.0,15.64
+WARI1191,WH-NRT-023,222 Industrial Road,Tokyo,JP,East,92800.0,6653,41362.0,bonded storage|cross-dock|returns|pick/pack,ambient,N,manual,3.1,2.7,27.0,16.23
+WARI1192,WH-SIN-061,201 Ring Road,Singapore,SG,Central,149400.0,13351,63353.0,labelling|cross-dock|kitting|pick/pack,chilled,Y,manual,2.8,1.7,30.0,23.1
+WARI1193,WH-RTM-043,181 Harbour Way,Rotterdam,NL,West,150800.0,13611,53350.0,kitting|cross-dock,ambient,N,manual,3.9,2.9,32.0,17.12
+WARI1194,WH-PEK-033,81 Harbour Way,Beijing,CN,North,51900.0,4387,18027.0,kitting|labelling|pick/pack|returns,chilled,N,manual,4.0,2.8,39.0,11.61
+WARI1195,WH-MEX-034,53 Harbour Way,Mexico City,MX,Central,236700.0,25872,96894.0,returns|bonded storage|pick/pack,ambient,N,semi-auto,1.5,1.3,21.0,9.34
+WARI1196,WH-NRT-024,217 Market Boulevard,Tokyo,JP,East,165000.0,14406,57039.0,bonded storage,ambient,N,manual,3.0,3.1,42.0,14.21
+WARI1197,WH-BSB-009,36 Harbour Way,Brasilia,BR,Central,39900.0,4337,16192.0,returns|cross-dock,ambient,N,full-auto,1.0,0.8,76.0,9.35
+WARI1198,WH-GIG-018,7 Ring Road,Rio de Janeiro,BR,East,342300.0,32959,104831.0,bonded storage,ambient,Y,full-auto,0.5,0.5,79.0,10.34
+WARI1199,WH-PEK-034,201 Airport Road,Beijing,CN,North,90600.0,7022,38374.0,cross-dock|kitting|pick/pack|returns,ambient,Y,semi-auto,1.6,1.0,59.0,9.02
+WARI1200,WH-RTM-044,196 Harbour Way,Rotterdam,NL,West,52400.0,5219,17167.0,labelling|kitting|cross-dock|returns,ambient,Y,manual,4.4,3.8,8.0,17.24

@@ -1,0 +1,1201 @@
+item_id,supplier_name,category,city,country,region,lead_time_days,min_order_value,min_order_qty,payment_terms,quality_score,reliability_score,risk_rating
+SUP0001,Quanaro Electronics,electronics,Pune,IN,West,12.0,2368,61,Net 15,85.1,80.0,medium
+SUP0002,Ulmery Polymers,plastics,Seattle,US,West,14.0,572,99,Net 45,74.4,71.4,high
+SUP0003,Solundo Metals,metals,Hyderabad,IN,South,17.2,1718,155,Net 15,89.1,85.5,medium
+SUP0004,Belundo Plastics,plastics,Chennai,IN,South,23.2,1003,108,Net 30,90.2,88.3,low
+SUP0005,Falion Chemicals,chemicals,Tokyo,JP,East,21.0,1027,70,Net 45,59.1,56.9,high
+SUP0006,Sarelle Packaging,packaging,Los Angeles,US,West,19.9,488,36,Net 60,68.4,69.8,high
+SUP0007,Davmark Polymers,plastics,Chicago,US,Central,24.2,335,28,Net 30,86.8,82.8,medium
+SUP0008,Coranta Fasteners,fasteners,Mumbai,IN,West,9.5,990,44,Net 60,84.2,78.4,medium
+SUP0009,Tesdex Chem,chemicals,Chicago,US,Central,33.9,714,92,Net 30,81.9,83.5,medium
+SUP0010,Quandex Precision Parts,components,Ahmedabad,IN,West,46.6,696,87,Net 60,80.1,74.0,high
+SUP0011,Orbex Packaging,packaging,Shenzhen,CN,South,5.6,97,12,Net 30,88.5,88.7,low
+SUP0012,Vayex Metals,metals,Pune,IN,West,14.3,394,35,Net 15,86.3,83.3,medium
+SUP0013,Tesista Electronics,electronics,Osaka,JP,West,13.1,1267,174,Net 45,81.1,82.7,medium
+SUP0014,Sarado Steelworks,metals,Rio de Janeiro,BR,East,12.6,933,71,Net 60,89.5,87.0,low
+SUP0015,Kelona Polymers,plastics,Bangalore,IN,South,13.5,260,21,Net 60,85.9,85.8,medium
+SUP0016,Lumado Packaging,packaging,Bangalore,IN,South,26.4,3989,439,Net 60,69.1,72.7,high
+SUP0017,Davery Chem,chemicals,Bangalore,IN,South,15.3,1355,65,Net 15,89.8,87.0,low
+SUP0018,Zenvik Packaging,packaging,Beijing,CN,North,14.7,1176,90,Net 45,76.7,73.7,high
+SUP0019,Istenza Fasteners,fasteners,Bangalore,IN,South,13.7,2084,91,Net 45,88.1,87.6,low
+SUP0020,Quanenza Plastics,plastics,Tokyo,JP,East,20.5,598,49,Net 45,84.3,77.7,medium
+SUP0021,Norado Circuits,electronics,Dubai,AE,Central,11.6,492,37,Net 15,79.8,79.9,medium
+SUP0022,Corurel Electronics,electronics,Rotterdam,NL,West,10.8,3699,364,Net 15,78.4,71.1,high
+SUP0023,Tesenza Packaging,packaging,Cologne,DE,West,27.4,1986,148,Net 45,90.6,88.8,low
+SUP0024,Lumilo Chemicals,chemicals,Guadalajara,MX,West,14.0,2461,128,Net 60,83.4,76.5,medium
+SUP0025,Corurel Fixings,fasteners,Mumbai,IN,West,17.5,1151,105,Net 15,81.8,78.3,medium
+SUP0026,Davmark Plastics,plastics,Atlanta,US,South,15.8,506,29,Net 15,82.4,71.9,high
+SUP0027,Merurel Fasteners,fasteners,Los Angeles,US,West,18.7,1659,185,Net 30,87.0,86.6,low
+SUP0028,Beldex Plastics,plastics,Mexico City,MX,Central,29.6,649,33,Net 30,87.6,86.1,low
+SUP0029,Lumona Chem,chemicals,Shanghai,CN,East,19.3,836,83,Net 60,85.1,87.1,low
+SUP0030,Tarion Plastics,plastics,Manchester,GB,North,9.2,350,17,Net 60,85.7,80.4,medium
+SUP0031,Sarundo Polymers,plastics,Hyderabad,IN,South,7.1,180,13,Net 45,93.0,92.4,low
+SUP0032,Wexano Fasteners,fasteners,Monterrey,MX,North,15.9,2477,86,Net 60,83.2,79.2,medium
+SUP0033,Kelion Metals,metals,Berlin,DE,East,17.0,257,34,Net 15,83.6,73.7,high
+SUP0034,Keldex Polymers,plastics,Berlin,DE,East,10.8,84,13,Net 60,76.9,71.8,high
+SUP0035,Ulmmark Steelworks,metals,Mexico City,MX,Central,20.3,1009,102,Net 30,82.8,82.7,medium
+SUP0036,Istaro Fasteners,fasteners,Dallas,US,South,9.5,2446,363,Net 30,88.8,91.0,low
+SUP0037,Tesista Fixings,fasteners,Atlanta,US,South,29.3,1362,202,Net 15,84.2,81.6,medium
+SUP0038,Pelaro Polymers,plastics,Shenzhen,CN,South,37.4,992,54,Net 15,75.4,75.1,high
+SUP0039,Sartrio Components,components,Bangalore,IN,South,18.1,900,67,Net 15,74.7,79.4,medium
+SUP0040,Rynado Cartons,packaging,Los Angeles,US,West,17.6,1430,135,Net 30,89.9,84.7,medium
+SUP0041,Rynora Circuits,electronics,Hyderabad,IN,South,9.7,1809,163,Net 15,86.5,87.5,low
+SUP0042,Lumurel Plastics,plastics,Bangalore,IN,South,19.2,499,50,Net 15,87.7,84.6,medium
+SUP0043,Belion Fixings,fasteners,Tokyo,JP,East,16.1,2090,68,Net 45,78.6,67.8,high
+SUP0044,Tesaro Electronics,electronics,Shenzhen,CN,South,11.1,783,84,Net 60,85.5,84.5,medium
+SUP0045,Istona Electronics,electronics,Chicago,US,Central,15.0,716,103,Net 15,82.6,83.8,medium
+SUP0046,Zenmark Steelworks,metals,Atlanta,US,South,13.9,1183,59,Net 45,86.8,83.5,medium
+SUP0047,Davado Fixings,fasteners,Frankfurt,DE,Central,13.0,725,60,Net 60,91.2,86.3,low
+SUP0048,Vayelle Cartons,packaging,Beijing,CN,North,22.8,7500,201,Net 30,85.0,84.8,medium
+SUP0049,Lumista Precision Parts,components,Rio de Janeiro,BR,East,11.4,1811,175,Net 15,90.8,87.7,low
+SUP0050,Vayery Precision Parts,components,Rio de Janeiro,BR,East,30.8,1994,97,Net 15,85.0,80.2,medium
+SUP0051,Falurel Packaging,packaging,Atlanta,US,South,10.1,6083,263,Net 60,83.8,83.5,medium
+SUP0052,Tarano Polymers,plastics,Los Angeles,US,West,26.7,498,48,Net 30,87.1,89.4,low
+SUP0053,Istora Chem,chemicals,Frankfurt,DE,Central,15.5,2266,244,Net 15,65.1,70.1,high
+SUP0054,Jarista Circuits,electronics,Shanghai,CN,East,18.0,1990,102,Net 60,80.1,75.1,high
+SUP0055,Kelmark Chemicals,chemicals,Hamburg,DE,North,15.6,16386,913,Net 60,73.6,76.7,medium
+SUP0056,Ulmano Plastics,plastics,Chengdu,CN,West,16.9,166,25,Net 45,80.1,78.1,medium
+SUP0057,Yorano Metals,metals,Shanghai,CN,East,23.6,291,38,Net 15,81.0,80.0,medium
+SUP0058,Solado Metals,metals,Los Angeles,US,West,22.0,352,93,Net 15,92.3,90.8,low
+SUP0059,Corona Electronics,electronics,Los Angeles,US,West,30.1,1650,91,Net 15,73.5,71.0,high
+SUP0060,Belundo Fixings,fasteners,Dallas,US,South,12.4,3744,317,Net 15,89.7,90.1,low
+SUP0061,Merona Precision Parts,components,Bangalore,IN,South,24.5,484,39,Net 45,58.1,65.3,high
+SUP0062,Sarurel Fasteners,fasteners,Hyderabad,IN,South,13.7,792,137,Net 30,82.5,78.4,medium
+SUP0063,Falista Chemicals,chemicals,Dubai,AE,Central,11.7,1314,169,Net 60,82.4,83.5,medium
+SUP0064,Quanion Polymers,plastics,Dallas,US,South,10.2,1240,117,Net 15,86.8,85.2,medium
+SUP0065,Solora Components,components,Pune,IN,West,12.8,289,30,Net 45,88.4,88.7,low
+SUP0066,Mermark Polymers,plastics,Shanghai,CN,East,16.1,2928,205,Net 60,88.1,86.9,low
+SUP0067,Mermark Chemicals,chemicals,Dubai,AE,Central,9.3,3208,178,Net 15,80.7,76.0,medium
+SUP0068,Davvik Chemicals,chemicals,Ahmedabad,IN,West,18.2,4481,107,Net 45,79.4,76.5,medium
+SUP0069,Merista Fasteners,fasteners,Rotterdam,NL,West,24.8,1040,78,Net 45,89.4,87.6,low
+SUP0070,Wexdex Cartons,packaging,Rio de Janeiro,BR,East,26.1,1858,79,Net 15,84.0,80.6,medium
+SUP0071,Jartrio Fasteners,fasteners,Shenzhen,CN,South,17.4,551,62,Net 30,72.7,71.1,high
+SUP0072,Coriva Precision Parts,components,Wuhan,CN,Central,12.8,647,111,Net 60,78.2,70.3,high
+SUP0073,Sarurel Electronics,electronics,Mumbai,IN,West,23.6,768,68,Net 60,73.2,68.3,high
+SUP0074,Istanta Fasteners,fasteners,Brasilia,BR,Central,6.9,200,33,Net 30,89.0,85.8,medium
+SUP0075,Falilo Chem,chemicals,Atlanta,US,South,24.4,380,28,Net 15,85.4,84.8,medium
+SUP0076,Tarundo Packaging,packaging,Rio de Janeiro,BR,East,13.9,328,36,Net 15,87.3,87.6,low
+SUP0077,Pelaro Metals,metals,Shanghai,CN,East,34.9,400,79,Net 60,78.6,77.7,medium
+SUP0078,Helista Chem,chemicals,Delhi,IN,North,9.0,2085,65,Net 45,88.0,84.0,medium
+SUP0079,Quanano Chem,chemicals,Delhi,IN,North,20.9,813,79,Net 30,88.1,85.6,medium
+SUP0080,Sarelle Electronics,electronics,Singapore,SG,Central,17.4,588,99,Net 15,80.6,78.0,medium
+SUP0081,Vaytrio Fasteners,fasteners,Shanghai,CN,East,13.9,844,40,Net 60,86.9,83.7,medium
+SUP0082,Zenenza Steelworks,metals,Delhi,IN,North,11.9,2011,215,Net 30,74.7,71.2,high
+SUP0083,Corano Chem,chemicals,Dubai,AE,Central,22.4,1231,53,Net 45,82.9,76.1,medium
+SUP0084,Belaro Steelworks,metals,Rotterdam,NL,West,23.1,439,47,Net 60,85.1,80.9,medium
+SUP0085,Istano Steelworks,metals,Berlin,DE,East,39.4,1007,98,Net 45,69.8,72.3,high
+SUP0086,Tesmark Chem,chemicals,Hamburg,DE,North,22.2,240,15,Net 60,88.0,85.7,medium
+SUP0087,Falvik Components,components,Delhi,IN,North,15.0,634,35,Net 45,84.0,78.9,medium
+SUP0088,Corion Components,components,London,GB,South,11.9,2887,146,Net 30,84.4,84.4,medium
+SUP0089,Wexurel Chem,chemicals,Los Angeles,US,West,9.7,206,16,Net 60,85.1,86.3,low
+SUP0090,Istex Cartons,packaging,Osaka,JP,West,26.3,2859,163,Net 45,88.8,86.1,low
+SUP0091,Lumiva Precision Parts,components,Chicago,US,Central,11.5,4359,223,Net 60,84.3,87.7,low
+SUP0092,Norery Steelworks,metals,Shanghai,CN,East,29.1,729,49,Net 15,84.9,81.9,medium
+SUP0093,Taranta Components,components,Ahmedabad,IN,West,22.0,1053,84,Net 45,80.4,74.9,high
+SUP0094,Faliva Electronics,electronics,Chennai,IN,South,19.4,1065,163,Net 45,85.7,80.9,medium
+SUP0095,Wexenza Steelworks,metals,London,GB,South,20.7,817,45,Net 15,65.6,48.3,high
+SUP0096,Rynurel Chemicals,chemicals,Berlin,DE,East,27.8,1829,133,Net 30,69.8,64.8,high
+SUP0097,Coranta Circuits,electronics,Cologne,DE,West,21.5,416,38,Net 60,75.7,68.5,high
+SUP0098,Merilo Fixings,fasteners,Mexico City,MX,Central,17.9,1148,45,Net 45,64.8,71.8,high
+SUP0099,Faliva Fasteners,fasteners,Mexico City,MX,Central,20.2,231,35,Net 60,87.4,84.5,medium
+SUP0100,Ulmado Chem,chemicals,Tokyo,JP,East,19.0,2665,87,Net 15,77.3,71.5,high
+SUP0101,Belona Fixings,fasteners,Hyderabad,IN,South,13.8,2237,168,Net 15,78.7,72.6,high
+SUP0102,Helion Fixings,fasteners,Shenzhen,CN,South,16.6,899,57,Net 60,88.9,90.9,low
+SUP0103,Vayona Fasteners,fasteners,Tokyo,JP,East,17.7,265,24,Net 30,78.5,76.6,medium
+SUP0104,Norano Fixings,fasteners,Dallas,US,South,17.7,164,28,Net 60,90.1,86.8,low
+SUP0105,Orbora Plastics,plastics,Bangalore,IN,South,17.2,1143,91,Net 60,75.0,77.3,medium
+SUP0106,Yorenza Circuits,electronics,Manchester,GB,North,11.6,4632,291,Net 30,86.0,78.3,medium
+SUP0107,Rynurel Components,components,Hamburg,DE,North,37.0,1718,91,Net 60,72.7,67.9,high
+SUP0108,Merery Polymers,plastics,Shanghai,CN,East,31.0,585,48,Net 60,84.7,81.1,medium
+SUP0109,Lumona Precision Parts,components,Monterrey,MX,North,19.9,553,123,Net 15,90.0,87.7,low
+SUP0110,Orbiva Precision Parts,components,Shenzhen,CN,South,20.3,343,55,Net 15,65.2,68.2,high
+SUP0111,Lumano Steelworks,metals,Seattle,US,West,14.2,1841,49,Net 15,86.1,87.3,low
+SUP0112,Tarilo Chemicals,chemicals,Chicago,US,Central,26.4,234,30,Net 45,86.1,81.7,medium
+SUP0113,Tesista Steelworks,metals,Seattle,US,West,16.7,5634,205,Net 15,74.9,77.8,medium
+SUP0114,Falmark Electronics,electronics,Bangalore,IN,South,17.7,68,8,Net 30,66.5,69.8,high
+SUP0115,Solvik Precision Parts,components,London,GB,South,32.3,1549,126,Net 30,83.3,82.1,medium
+SUP0116,Coraro Components,components,Rotterdam,NL,West,18.4,847,46,Net 15,82.5,78.5,medium
+SUP0117,Lumurel Precision Parts,components,New York,US,East,30.3,429,48,Net 30,82.3,84.7,medium
+SUP0118,Jarona Components,components,New York,US,East,10.4,7701,258,Net 45,85.6,80.5,medium
+SUP0119,Wexdex Polymers,plastics,Tokyo,JP,East,15.3,517,37,Net 60,90.4,92.4,low
+SUP0120,Lumaro Cartons,packaging,Delhi,IN,North,36.6,644,38,Net 30,77.3,82.0,medium
+SUP0121,Sarado Components,components,Munich,DE,South,20.7,707,60,Net 45,73.0,70.9,high
+SUP0122,Kelilo Packaging,packaging,Hamburg,DE,North,15.0,1722,92,Net 45,83.3,81.3,medium
+SUP0123,Zenora Polymers,plastics,Singapore,SG,Central,10.9,1364,46,Net 30,90.0,81.1,medium
+SUP0124,Yorion Steelworks,metals,Chennai,IN,South,19.4,227,18,Net 45,91.5,91.0,low
+SUP0125,Yoraro Fasteners,fasteners,Wuhan,CN,Central,11.2,1055,33,Net 60,87.5,86.2,low
+SUP0126,Davdex Fasteners,fasteners,Dallas,US,South,15.4,1835,185,Net 15,84.8,86.0,low
+SUP0127,Meranta Plastics,plastics,Beijing,CN,North,8.5,1381,70,Net 45,92.8,88.4,low
+SUP0128,Falvik Cartons,packaging,Delhi,IN,North,36.3,1633,95,Net 15,73.6,73.2,high
+SUP0129,Kelado Steelworks,metals,Hamburg,DE,North,28.6,426,54,Net 60,84.3,71.8,high
+SUP0130,Wexmark Electronics,electronics,Cologne,DE,West,19.9,584,39,Net 45,74.5,74.8,high
+SUP0131,Ulmvik Polymers,plastics,Pune,IN,West,12.2,3446,255,Net 15,84.8,72.7,high
+SUP0132,Quanmark Polymers,plastics,Chennai,IN,South,37.3,501,57,Net 45,66.0,64.1,high
+SUP0133,Corona Fixings,fasteners,Hyderabad,IN,South,13.3,741,46,Net 30,86.1,88.0,low
+SUP0134,Tarery Components,components,Los Angeles,US,West,12.0,2318,160,Net 15,83.3,81.3,medium
+SUP0135,Davista Packaging,packaging,Bangalore,IN,South,12.0,480,37,Net 60,67.0,61.7,high
+SUP0136,Belex Fasteners,fasteners,Brasilia,BR,Central,16.3,533,41,Net 30,75.4,67.7,high
+SUP0137,Istista Fasteners,fasteners,Atlanta,US,South,9.7,862,67,Net 15,85.7,84.5,medium
+SUP0138,Yorelle Metals,metals,Manchester,GB,North,11.8,739,66,Net 45,90.4,87.6,low
+SUP0139,Kelilo Fasteners,fasteners,Monterrey,MX,North,15.4,1184,82,Net 30,93.0,92.0,low
+SUP0140,Sarenza Electronics,electronics,Mumbai,IN,West,8.8,3464,355,Net 45,96.5,95.1,low
+SUP0141,Lumvik Polymers,plastics,Chengdu,CN,West,17.9,4422,87,Net 15,89.3,87.2,low
+SUP0142,Orbano Components,components,Tokyo,JP,East,15.8,60,9,Net 60,75.4,74.5,high
+SUP0143,Zenenza Polymers,plastics,Beijing,CN,North,25.5,864,86,Net 30,59.3,51.7,high
+SUP0144,Tesiva Components,components,Frankfurt,DE,Central,31.7,711,68,Net 30,85.3,81.5,medium
+SUP0145,Norano Circuits,electronics,Frankfurt,DE,Central,17.4,2577,69,Net 60,78.7,68.5,high
+SUP0146,Norora Packaging,packaging,Delhi,IN,North,21.0,564,81,Net 45,75.8,76.2,medium
+SUP0147,Zenery Fixings,fasteners,Cologne,DE,West,11.0,1083,65,Net 15,78.5,75.5,high
+SUP0148,Davtrio Polymers,plastics,Guadalajara,MX,West,29.7,960,63,Net 45,82.5,79.0,medium
+SUP0149,Tarion Components,components,Mexico City,MX,Central,11.9,1718,108,Net 45,89.9,89.7,low
+SUP0150,Merista Cartons,packaging,Delhi,IN,North,23.9,1074,43,Net 30,83.2,83.5,medium
+SUP0151,Pelex Plastics,plastics,Singapore,SG,Central,16.8,767,31,Net 15,81.6,82.5,medium
+SUP0152,Jarundo Chem,chemicals,New York,US,East,25.4,8049,749,Net 15,73.1,75.3,high
+SUP0153,Peliva Components,components,Sao Paulo,BR,South,29.1,549,37,Net 60,62.9,60.2,high
+SUP0154,Yoriva Electronics,electronics,Mumbai,IN,West,15.8,382,72,Net 15,84.0,77.1,medium
+SUP0155,Merex Metals,metals,Rio de Janeiro,BR,East,25.2,283,20,Net 45,86.8,80.0,medium
+SUP0156,Yorilo Circuits,electronics,Rotterdam,NL,West,9.5,661,73,Net 60,92.8,91.3,low
+SUP0157,Keltrio Plastics,plastics,Bangalore,IN,South,21.8,380,31,Net 30,85.3,82.5,medium
+SUP0158,Istilo Steelworks,metals,Mumbai,IN,West,12.4,267,46,Net 15,89.0,87.6,low
+SUP0159,Noraro Chemicals,chemicals,Rotterdam,NL,West,21.0,2522,153,Net 45,79.9,77.6,medium
+SUP0160,Quanona Fasteners,fasteners,Chennai,IN,South,17.9,559,97,Net 45,70.8,67.8,high
+SUP0161,Yorvik Chemicals,chemicals,Cologne,DE,West,20.6,1522,105,Net 15,78.7,74.5,high
+SUP0162,Helery Steelworks,metals,Sao Paulo,BR,South,13.3,117,16,Net 45,77.9,73.9,high
+SUP0163,Pelvik Circuits,electronics,Shanghai,CN,East,12.6,2544,289,Net 15,94.8,92.5,low
+SUP0164,Kelona Metals,metals,Atlanta,US,South,20.0,600,25,Net 30,75.7,76.0,medium
+SUP0165,Jariva Precision Parts,components,Frankfurt,DE,Central,12.1,4083,226,Net 30,91.2,87.6,low
+SUP0166,Istona Packaging,packaging,Mumbai,IN,West,19.6,3588,150,Net 60,75.0,74.9,high
+SUP0167,Orbenza Components,components,Mexico City,MX,Central,15.1,3084,105,Net 60,91.2,88.9,low
+SUP0168,Merery Steelworks,metals,New York,US,East,12.8,302,33,Net 45,87.2,86.8,low
+SUP0169,Kelora Chemicals,chemicals,Hyderabad,IN,South,16.7,2137,75,Net 45,80.9,77.5,medium
+SUP0170,Tarvik Metals,metals,New York,US,East,12.0,291,45,Net 15,83.3,79.2,medium
+SUP0171,Yorona Chem,chemicals,Mexico City,MX,Central,43.5,1329,68,Net 15,82.4,74.2,high
+SUP0172,Wexiva Packaging,packaging,Bangalore,IN,South,22.7,568,54,Net 60,87.9,81.3,medium
+SUP0173,Corelle Fixings,fasteners,Tokyo,JP,East,20.3,110,13,Net 30,83.6,78.4,medium
+SUP0174,Quanista Chem,chemicals,Singapore,SG,Central,31.9,2984,163,Net 45,77.3,55.0,high
+SUP0175,Helilo Fixings,fasteners,Rotterdam,NL,West,10.7,1339,62,Net 45,71.2,68.9,high
+SUP0176,Yorion Polymers,plastics,Monterrey,MX,North,6.7,957,45,Net 30,84.2,82.8,medium
+SUP0177,Falery Chem,chemicals,Rotterdam,NL,West,11.1,630,42,Net 45,91.7,91.6,low
+SUP0178,Helista Components,components,Brasilia,BR,Central,10.2,1266,88,Net 45,84.0,82.5,medium
+SUP0179,Davtrio Cartons,packaging,Bangalore,IN,South,16.0,561,32,Net 15,83.1,79.0,medium
+SUP0180,Belundo Steelworks,metals,London,GB,South,17.4,157,10,Net 45,86.4,84.4,medium
+SUP0181,Corery Precision Parts,components,Shanghai,CN,East,18.5,1624,92,Net 15,92.2,87.6,low
+SUP0182,Falado Components,components,Shanghai,CN,East,11.0,1506,101,Net 30,86.2,83.2,medium
+SUP0183,Yorex Circuits,electronics,Sao Paulo,BR,South,21.1,1149,56,Net 60,83.6,77.6,medium
+SUP0184,Merurel Precision Parts,components,Mexico City,MX,Central,14.0,155,26,Net 60,91.2,90.2,low
+SUP0185,Rynmark Components,components,Singapore,SG,Central,17.8,895,71,Net 15,86.7,84.4,medium
+SUP0186,Sartrio Fixings,fasteners,Hamburg,DE,North,10.7,135,20,Net 45,92.1,91.1,low
+SUP0187,Orbenza Metals,metals,Frankfurt,DE,Central,26.7,448,29,Net 45,78.7,84.6,medium
+SUP0188,Sarex Plastics,plastics,Dallas,US,South,20.4,1102,36,Net 45,76.4,71.5,high
+SUP0189,Istado Cartons,packaging,Chicago,US,Central,40.5,1381,130,Net 60,70.8,54.1,high
+SUP0190,Sarundo Plastics,plastics,Atlanta,US,South,9.6,703,49,Net 15,93.6,91.7,low
+SUP0191,Pelery Plastics,plastics,Bangalore,IN,South,16.2,904,46,Net 45,93.0,93.0,low
+SUP0192,Jardex Plastics,plastics,Mumbai,IN,West,17.2,1523,318,Net 30,83.4,82.1,medium
+SUP0193,Yortrio Cartons,packaging,London,GB,South,16.2,913,88,Net 15,79.0,78.7,medium
+SUP0194,Zenaro Polymers,plastics,Frankfurt,DE,Central,16.3,1406,87,Net 30,92.1,90.0,low
+SUP0195,Merora Cartons,packaging,Rio de Janeiro,BR,East,18.7,155,49,Net 15,74.3,68.3,high
+SUP0196,Zenora Electronics,electronics,Shenzhen,CN,South,7.9,339,41,Net 45,77.3,70.8,high
+SUP0197,Beliva Circuits,electronics,Delhi,IN,North,5.2,257,11,Net 45,89.9,87.5,low
+SUP0198,Falora Precision Parts,components,Chennai,IN,South,28.5,3201,144,Net 45,82.3,77.6,medium
+SUP0199,Kelery Precision Parts,components,Pune,IN,West,26.2,1542,95,Net 15,84.7,83.8,medium
+SUP0200,Vaytrio Plastics,plastics,Monterrey,MX,North,33.9,1193,57,Net 60,82.6,82.0,medium
+SUP0201,Normark Metals,metals,Pune,IN,West,15.9,885,59,Net 15,85.3,86.1,low
+SUP0202,Corora Fixings,fasteners,Munich,DE,South,8.4,2133,120,Net 30,91.7,91.7,low
+SUP0203,Helora Steelworks,metals,Rio de Janeiro,BR,East,14.4,218,19,Net 30,85.1,80.4,medium
+SUP0204,Cordex Chemicals,chemicals,Monterrey,MX,North,15.2,585,41,Net 45,90.3,85.4,medium
+SUP0205,Tarvik Chemicals,chemicals,Kolkata,IN,East,17.3,255,26,Net 30,57.1,49.1,high
+SUP0206,Sarora Electronics,electronics,Mumbai,IN,West,30.5,6964,275,Net 60,85.0,81.5,medium
+SUP0207,Yorora Fixings,fasteners,Chennai,IN,South,43.3,3861,134,Net 60,74.4,71.1,high
+SUP0208,Davery Cartons,packaging,Mumbai,IN,West,25.0,295,11,Net 60,67.6,74.8,high
+SUP0209,Zentrio Chemicals,chemicals,Hyderabad,IN,South,19.8,209,19,Net 15,76.8,70.4,high
+SUP0210,Pelelle Cartons,packaging,Shanghai,CN,East,11.5,493,59,Net 60,83.6,78.6,medium
+SUP0211,Lumex Circuits,electronics,Sao Paulo,BR,South,24.8,1147,45,Net 15,89.4,87.1,low
+SUP0212,Jarilo Packaging,packaging,Cologne,DE,West,22.2,406,23,Net 60,69.7,65.8,high
+SUP0213,Corurel Cartons,packaging,Beijing,CN,North,15.3,5014,316,Net 60,84.8,84.2,medium
+SUP0214,Falora Chem,chemicals,Pune,IN,West,22.0,834,85,Net 15,81.4,81.3,medium
+SUP0215,Ulmano Fixings,fasteners,Manchester,GB,North,14.7,1616,97,Net 15,80.2,80.8,medium
+SUP0216,Solanta Steelworks,metals,Beijing,CN,North,14.9,297,38,Net 45,89.2,87.7,low
+SUP0217,Yortrio Circuits,electronics,Tokyo,JP,East,9.3,2181,118,Net 15,88.0,84.7,medium
+SUP0218,Davelle Packaging,packaging,Mexico City,MX,Central,19.5,1315,49,Net 60,92.8,91.6,low
+SUP0219,Rynilo Components,components,Chicago,US,Central,16.9,1613,53,Net 45,81.9,82.8,medium
+SUP0220,Orbelle Chem,chemicals,Bangalore,IN,South,28.9,2072,108,Net 45,80.0,77.4,medium
+SUP0221,Belelle Circuits,electronics,Pune,IN,West,16.5,121,18,Net 60,81.8,80.9,medium
+SUP0222,Keltrio Components,components,Frankfurt,DE,Central,15.5,3552,239,Net 15,85.4,86.3,low
+SUP0223,Yorelle Packaging,packaging,Brasilia,BR,Central,10.8,3022,77,Net 45,88.2,86.0,low
+SUP0224,Solista Metals,metals,Dallas,US,South,27.0,1613,185,Net 60,73.7,73.4,high
+SUP0225,Heltrio Polymers,plastics,London,GB,South,12.3,366,28,Net 15,83.7,82.5,medium
+SUP0226,Yorado Chem,chemicals,Shanghai,CN,East,13.8,846,31,Net 15,84.4,85.9,medium
+SUP0227,Jarenza Precision Parts,components,Hyderabad,IN,South,10.8,477,26,Net 15,94.8,94.3,low
+SUP0228,Yorado Chemicals,chemicals,Los Angeles,US,West,12.7,3769,81,Net 30,94.6,91.2,low
+SUP0229,Solundo Packaging,packaging,Chengdu,CN,West,10.9,653,70,Net 15,72.6,77.4,medium
+SUP0230,Kelanta Packaging,packaging,Wuhan,CN,Central,16.5,369,45,Net 15,80.9,80.0,medium
+SUP0231,Cormark Steelworks,metals,Frankfurt,DE,Central,29.2,720,29,Net 60,73.2,60.7,high
+SUP0232,Kelion Cartons,packaging,Kolkata,IN,East,16.6,178,24,Net 30,81.0,77.7,medium
+SUP0233,Jarelle Circuits,electronics,Dubai,AE,Central,14.8,781,64,Net 30,85.7,85.4,medium
+SUP0234,Jarora Plastics,plastics,Hyderabad,IN,South,14.5,586,45,Net 30,89.9,88.0,low
+SUP0235,Tesex Fixings,fasteners,Rio de Janeiro,BR,East,18.5,859,38,Net 60,79.1,75.9,high
+SUP0236,Ulmona Precision Parts,components,Hyderabad,IN,South,13.3,4192,229,Net 30,76.3,72.4,high
+SUP0237,Yortrio Chem,chemicals,Bangalore,IN,South,24.7,1049,62,Net 30,66.1,50.2,high
+SUP0238,Tarenza Steelworks,metals,Berlin,DE,East,24.8,2026,184,Net 60,84.8,81.4,medium
+SUP0239,Belex Cartons,packaging,Munich,DE,South,14.2,1063,43,Net 15,79.9,69.2,high
+SUP0240,Vayex Polymers,plastics,Munich,DE,South,16.4,8163,81,Net 30,81.8,76.3,medium
+SUP0241,Sarex Precision Parts,components,Frankfurt,DE,Central,12.3,1198,63,Net 45,71.6,69.8,high
+SUP0242,Solelle Circuits,electronics,Guadalajara,MX,West,24.0,241,17,Net 45,78.6,82.4,medium
+SUP0243,Quananta Steelworks,metals,Hamburg,DE,North,22.6,1471,209,Net 60,63.7,60.1,high
+SUP0244,Orbdex Metals,metals,Hamburg,DE,North,16.4,578,59,Net 60,71.3,65.4,high
+SUP0245,Vayvik Metals,metals,Seattle,US,West,12.0,1464,121,Net 30,94.0,92.5,low
+SUP0246,Wexista Cartons,packaging,Mumbai,IN,West,14.1,371,36,Net 60,69.8,71.6,high
+SUP0247,Rynona Precision Parts,components,Shenzhen,CN,South,14.4,775,58,Net 15,78.3,66.7,high
+SUP0248,Tardex Circuits,electronics,Kolkata,IN,East,7.3,1081,33,Net 15,93.5,91.7,low
+SUP0249,Belaro Fasteners,fasteners,Beijing,CN,North,6.9,4496,179,Net 60,94.9,95.8,low
+SUP0250,Solora Polymers,plastics,Mumbai,IN,West,33.8,1057,85,Net 15,76.1,64.7,high
+SUP0251,Solery Polymers,plastics,Monterrey,MX,North,14.1,655,89,Net 30,82.7,72.2,high
+SUP0252,Noranta Plastics,plastics,Hamburg,DE,North,18.8,5177,197,Net 45,86.3,82.6,medium
+SUP0253,Soliva Circuits,electronics,Sao Paulo,BR,South,9.3,2207,168,Net 30,92.4,90.2,low
+SUP0254,Belelle Fasteners,fasteners,Hamburg,DE,North,26.5,698,123,Net 60,76.9,71.6,high
+SUP0255,Istery Metals,metals,Mumbai,IN,West,12.4,404,21,Net 30,82.0,83.5,medium
+SUP0256,Lumelle Packaging,packaging,Rotterdam,NL,West,15.0,854,38,Net 45,87.9,89.8,low
+SUP0257,Vayista Plastics,plastics,Chengdu,CN,West,16.0,116,29,Net 15,83.4,84.7,medium
+SUP0258,Helelle Plastics,plastics,London,GB,South,41.1,1061,119,Net 15,81.3,80.1,medium
+SUP0259,Belado Chem,chemicals,Frankfurt,DE,Central,21.7,968,76,Net 15,83.1,82.9,medium
+SUP0260,Quanion Chem,chemicals,Beijing,CN,North,17.7,408,21,Net 45,64.3,66.8,high
+SUP0261,Quanmark Cartons,packaging,Tokyo,JP,East,22.6,593,57,Net 15,83.3,78.4,medium
+SUP0262,Pelex Electronics,electronics,Beijing,CN,North,37.7,178,20,Net 45,84.6,83.0,medium
+SUP0263,Helista Fasteners,fasteners,Los Angeles,US,West,9.2,1220,63,Net 30,85.1,84.6,medium
+SUP0264,Wexanta Electronics,electronics,Wuhan,CN,Central,14.0,181,17,Net 45,76.6,72.3,high
+SUP0265,Sarvik Cartons,packaging,Wuhan,CN,Central,14.4,1783,101,Net 60,86.5,87.2,low
+SUP0266,Davista Plastics,plastics,Mexico City,MX,Central,12.2,695,90,Net 60,90.0,87.3,low
+SUP0267,Pelery Circuits,electronics,Chicago,US,Central,14.7,2095,306,Net 15,87.5,84.2,medium
+SUP0268,Pelenza Precision Parts,components,Seattle,US,West,10.1,2573,131,Net 60,86.4,83.6,medium
+SUP0269,Keliva Chem,chemicals,Manchester,GB,North,27.5,718,47,Net 60,81.9,80.0,medium
+SUP0270,Sarmark Electronics,electronics,Munich,DE,South,10.3,2733,128,Net 45,86.2,80.3,medium
+SUP0271,Yorenza Polymers,plastics,Dubai,AE,Central,18.0,217,21,Net 15,78.5,72.2,high
+SUP0272,Solex Packaging,packaging,Frankfurt,DE,Central,23.2,271,30,Net 45,86.8,86.4,low
+SUP0273,Quaniva Plastics,plastics,Pune,IN,West,17.1,2313,87,Net 45,84.6,78.5,medium
+SUP0274,Helenza Fixings,fasteners,Dubai,AE,Central,8.3,69,11,Net 45,93.6,93.7,low
+SUP0275,Helora Cartons,packaging,Chennai,IN,South,8.0,1611,64,Net 30,91.7,90.9,low
+SUP0276,Quanex Fixings,fasteners,Hyderabad,IN,South,14.6,756,29,Net 45,85.8,84.4,medium
+SUP0277,Sarado Chemicals,chemicals,Beijing,CN,North,15.0,1490,72,Net 45,79.9,73.1,high
+SUP0278,Ryndex Cartons,packaging,Dubai,AE,Central,22.3,267,28,Net 30,78.3,69.1,high
+SUP0279,Saranta Steelworks,metals,Osaka,JP,West,8.4,832,93,Net 60,90.3,90.5,low
+SUP0280,Norelle Plastics,plastics,Ahmedabad,IN,West,21.6,812,67,Net 45,86.6,86.4,low
+SUP0281,Keltrio Steelworks,metals,Bangalore,IN,South,16.2,1437,204,Net 30,83.9,83.9,medium
+SUP0282,Orbundo Plastics,plastics,Mexico City,MX,Central,24.9,558,67,Net 45,56.0,59.6,high
+SUP0283,Zendex Fixings,fasteners,Chennai,IN,South,23.8,669,36,Net 60,86.6,86.4,low
+SUP0284,Pelundo Precision Parts,components,Hyderabad,IN,South,13.4,1006,54,Net 30,88.4,85.4,medium
+SUP0285,Yorano Precision Parts,components,New York,US,East,16.1,175,22,Net 45,71.8,74.9,high
+SUP0286,Jarurel Circuits,electronics,Cologne,DE,West,15.3,1737,92,Net 15,78.0,75.0,high
+SUP0287,Yorery Electronics,electronics,Osaka,JP,West,15.2,1791,106,Net 30,84.4,84.7,medium
+SUP0288,Jarmark Precision Parts,components,Dubai,AE,Central,16.3,13749,480,Net 45,85.0,81.7,medium
+SUP0289,Zeniva Chem,chemicals,Singapore,SG,Central,13.4,716,40,Net 60,78.7,81.0,medium
+SUP0290,Quantrio Electronics,electronics,Hyderabad,IN,South,8.5,1211,53,Net 45,83.2,77.0,medium
+SUP0291,Norvik Chemicals,chemicals,Chicago,US,Central,14.6,718,42,Net 45,81.8,81.9,medium
+SUP0292,Ulmaro Fixings,fasteners,Hamburg,DE,North,18.8,1736,79,Net 30,87.6,83.9,medium
+SUP0293,Zenundo Chem,chemicals,Chennai,IN,South,13.7,637,90,Net 45,91.1,90.6,low
+SUP0294,Davurel Circuits,electronics,Ahmedabad,IN,West,41.1,798,63,Net 30,50.8,49.9,high
+SUP0295,Coraro Fixings,fasteners,New York,US,East,35.2,2099,159,Net 15,81.2,79.2,medium
+SUP0296,Orbundo Steelworks,metals,Bangalore,IN,South,21.5,477,40,Net 15,84.8,79.8,medium
+SUP0297,Falex Chemicals,chemicals,Shanghai,CN,East,26.1,2454,146,Net 45,85.7,85.1,medium
+SUP0298,Ulmelle Electronics,electronics,Singapore,SG,Central,23.8,1886,102,Net 60,81.2,77.7,medium
+SUP0299,Peldex Polymers,plastics,Mumbai,IN,West,42.4,1081,66,Net 30,61.2,71.5,high
+SUP0300,Helista Cartons,packaging,Hamburg,DE,North,30.6,629,51,Net 60,86.5,84.5,medium
+SUP0301,Istanta Precision Parts,components,London,GB,South,17.4,4324,464,Net 60,93.8,92.0,low
+SUP0302,Coriva Chem,chemicals,Dubai,AE,Central,28.7,792,34,Net 45,65.8,67.5,high
+SUP0303,Quantrio Steelworks,metals,Manchester,GB,North,13.5,1347,84,Net 60,90.2,86.1,low
+SUP0304,Ulmvik Steelworks,metals,Frankfurt,DE,Central,17.8,291,36,Net 30,84.2,79.9,medium
+SUP0305,Jararo Steelworks,metals,Rotterdam,NL,West,15.3,3397,278,Net 30,85.5,81.9,medium
+SUP0306,Quanona Packaging,packaging,Kolkata,IN,East,25.5,760,135,Net 45,73.4,72.4,high
+SUP0307,Quantrio Circuits,electronics,Chicago,US,Central,14.0,521,38,Net 45,81.6,83.4,medium
+SUP0308,Pelenza Chem,chemicals,Hyderabad,IN,South,12.6,1219,100,Net 45,93.1,91.2,low
+SUP0309,Jaranta Fasteners,fasteners,Hamburg,DE,North,6.7,818,81,Net 30,88.2,84.5,medium
+SUP0310,Davundo Fixings,fasteners,Atlanta,US,South,22.7,1308,44,Net 60,91.6,93.6,low
+SUP0311,Orbdex Polymers,plastics,Kolkata,IN,East,12.7,921,122,Net 15,91.1,90.3,low
+SUP0312,Tesiva Precision Parts,components,Dubai,AE,Central,18.4,1744,91,Net 15,87.1,85.9,medium
+SUP0313,Corundo Fixings,fasteners,Los Angeles,US,West,20.7,3174,79,Net 30,91.7,89.9,low
+SUP0314,Belery Plastics,plastics,Ahmedabad,IN,West,17.4,1477,64,Net 15,85.6,83.8,medium
+SUP0315,Lumvik Components,components,Chennai,IN,South,24.3,1246,94,Net 30,87.5,88.4,low
+SUP0316,Quanora Electronics,electronics,Frankfurt,DE,Central,11.6,611,80,Net 45,86.9,75.9,high
+SUP0317,Solaro Fasteners,fasteners,New York,US,East,38.9,470,69,Net 30,80.9,84.0,medium
+SUP0318,Orbtrio Chem,chemicals,Chicago,US,Central,28.2,427,39,Net 15,76.4,72.2,high
+SUP0319,Solion Fixings,fasteners,Kolkata,IN,East,15.3,2464,258,Net 30,86.2,90.2,low
+SUP0320,Tesaro Precision Parts,components,Dubai,AE,Central,34.6,263,28,Net 45,75.2,65.2,high
+SUP0321,Zeniva Packaging,packaging,Rio de Janeiro,BR,East,9.8,1064,93,Net 60,90.9,87.9,low
+SUP0322,Lumurel Electronics,electronics,Berlin,DE,East,15.9,652,51,Net 60,82.6,82.7,medium
+SUP0323,Tesado Chemicals,chemicals,Beijing,CN,North,22.8,4668,272,Net 45,90.9,89.6,low
+SUP0324,Teselle Chem,chemicals,Tokyo,JP,East,7.7,232,32,Net 15,87.7,86.7,low
+SUP0325,Istundo Components,components,Guadalajara,MX,West,14.9,354,37,Net 15,92.0,92.5,low
+SUP0326,Quanion Precision Parts,components,Shenzhen,CN,South,18.0,373,30,Net 30,88.6,86.2,low
+SUP0327,Orbista Cartons,packaging,Osaka,JP,West,44.9,1050,86,Net 15,68.5,65.9,high
+SUP0328,Rynelle Precision Parts,components,Sao Paulo,BR,South,9.9,742,22,Net 45,82.4,80.0,medium
+SUP0329,Ulmmark Packaging,packaging,London,GB,South,36.9,680,45,Net 30,73.7,67.8,high
+SUP0330,Peliva Chemicals,chemicals,Hamburg,DE,North,15.3,66,11,Net 60,80.6,77.4,medium
+SUP0331,Quanora Fixings,fasteners,Mumbai,IN,West,11.1,1328,80,Net 30,90.8,91.4,low
+SUP0332,Corado Polymers,plastics,Delhi,IN,North,9.9,778,44,Net 30,86.0,86.2,low
+SUP0333,Belaro Packaging,packaging,Hamburg,DE,North,13.2,253,20,Net 45,75.0,73.7,high
+SUP0334,Ulmona Cartons,packaging,Berlin,DE,East,23.5,1160,158,Net 15,75.3,63.6,high
+SUP0335,Ulmion Polymers,plastics,Atlanta,US,South,11.5,746,23,Net 60,87.8,80.1,medium
+SUP0336,Ulmmark Fasteners,fasteners,Shanghai,CN,East,27.4,994,126,Net 45,72.8,65.0,high
+SUP0337,Tarona Packaging,packaging,Shanghai,CN,East,15.2,712,38,Net 45,80.2,64.7,high
+SUP0338,Meraro Electronics,electronics,Rotterdam,NL,West,10.5,3571,240,Net 30,86.3,83.4,medium
+SUP0339,Wexaro Electronics,electronics,Bangalore,IN,South,11.5,2200,121,Net 60,91.2,88.7,low
+SUP0340,Corex Metals,metals,Pune,IN,West,17.1,917,29,Net 60,87.9,85.1,medium
+SUP0341,Davista Cartons,packaging,London,GB,South,23.3,571,32,Net 15,60.4,55.3,high
+SUP0342,Kelilo Plastics,plastics,Rotterdam,NL,West,16.3,1100,108,Net 45,88.0,85.1,medium
+SUP0343,Zenaro Fixings,fasteners,Guadalajara,MX,West,21.4,1264,54,Net 60,82.1,83.6,medium
+SUP0344,Helurel Steelworks,metals,Tokyo,JP,East,23.0,570,58,Net 30,88.2,83.9,medium
+SUP0345,Ulmora Fasteners,fasteners,Osaka,JP,West,11.4,2688,184,Net 45,92.3,91.5,low
+SUP0346,Helery Plastics,plastics,Los Angeles,US,West,17.1,254,36,Net 60,54.6,53.7,high
+SUP0347,Yorvik Circuits,electronics,Atlanta,US,South,19.4,570,71,Net 30,76.7,73.2,high
+SUP0348,Helano Chem,chemicals,Ahmedabad,IN,West,18.0,1975,143,Net 45,86.5,84.7,medium
+SUP0349,Sarano Chem,chemicals,Shenzhen,CN,South,13.6,2055,127,Net 45,66.2,64.0,high
+SUP0350,Zenista Components,components,Rio de Janeiro,BR,East,9.5,333,58,Net 15,91.0,91.5,low
+SUP0351,Yorvik Components,components,Los Angeles,US,West,12.4,898,52,Net 15,84.0,82.5,medium
+SUP0352,Lummark Fasteners,fasteners,Shanghai,CN,East,13.6,143,16,Net 45,88.5,86.5,low
+SUP0353,Corery Cartons,packaging,New York,US,East,14.4,715,28,Net 15,83.4,80.8,medium
+SUP0354,Sarmark Cartons,packaging,Hyderabad,IN,South,18.8,971,86,Net 60,89.6,88.0,low
+SUP0355,Davurel Chem,chemicals,Hyderabad,IN,South,8.0,453,59,Net 45,89.2,88.6,low
+SUP0356,Lumex Fixings,fasteners,Mumbai,IN,West,9.4,979,70,Net 45,86.6,82.2,medium
+SUP0357,Wexundo Electronics,electronics,Mexico City,MX,Central,14.5,1303,153,Net 30,82.5,81.9,medium
+SUP0358,Tesion Steelworks,metals,Atlanta,US,South,15.2,635,25,Net 30,85.9,83.5,medium
+SUP0359,Falanta Electronics,electronics,Rotterdam,NL,West,11.9,741,55,Net 30,76.2,71.5,high
+SUP0360,Merurel Cartons,packaging,Singapore,SG,Central,14.1,961,77,Net 45,80.4,80.6,medium
+SUP0361,Helanta Chem,chemicals,Hyderabad,IN,South,15.2,670,37,Net 30,83.2,82.2,medium
+SUP0362,Yoriva Steelworks,metals,Hyderabad,IN,South,13.8,1703,209,Net 30,86.2,85.3,medium
+SUP0363,Falado Chemicals,chemicals,Manchester,GB,North,15.0,968,137,Net 15,88.6,88.5,low
+SUP0364,Quanurel Precision Parts,components,Ahmedabad,IN,West,16.3,1387,84,Net 45,78.4,71.1,high
+SUP0365,Tesmark Cartons,packaging,Sao Paulo,BR,South,29.2,2175,280,Net 45,83.6,84.8,medium
+SUP0366,Zenery Fasteners,fasteners,Chennai,IN,South,15.4,155,20,Net 45,90.9,91.2,low
+SUP0367,Beldex Components,components,Wuhan,CN,Central,14.7,1350,66,Net 30,77.5,74.7,high
+SUP0368,Corenza Precision Parts,components,Manchester,GB,North,20.4,1558,89,Net 15,72.4,74.8,high
+SUP0369,Falelle Chemicals,chemicals,Kolkata,IN,East,17.1,230,32,Net 30,87.9,84.0,medium
+SUP0370,Falona Components,components,Ahmedabad,IN,West,22.3,830,84,Net 30,91.1,86.9,low
+SUP0371,Tesano Components,components,Mexico City,MX,Central,13.7,231,27,Net 15,82.5,84.3,medium
+SUP0372,Tarona Components,components,Ahmedabad,IN,West,17.5,3763,115,Net 60,90.2,91.9,low
+SUP0373,Zenanta Chemicals,chemicals,Frankfurt,DE,Central,14.8,3283,155,Net 30,89.4,88.3,low
+SUP0374,Falvik Steelworks,metals,Frankfurt,DE,Central,24.6,895,82,Net 30,88.5,86.5,low
+SUP0375,Lumenza Plastics,plastics,Ahmedabad,IN,West,24.2,269,15,Net 45,86.4,82.8,medium
+SUP0376,Vayaro Precision Parts,components,London,GB,South,12.0,205,30,Net 60,94.9,93.1,low
+SUP0377,Yorenza Components,components,London,GB,South,16.1,1000,104,Net 30,83.9,83.4,medium
+SUP0378,Norado Packaging,packaging,Dallas,US,South,29.1,951,67,Net 45,59.7,56.9,high
+SUP0379,Beltrio Metals,metals,Rotterdam,NL,West,12.0,118,7,Net 15,91.3,91.0,low
+SUP0380,Tesurel Chem,chemicals,Pune,IN,West,33.2,2308,180,Net 45,82.9,77.4,medium
+SUP0381,Istvik Polymers,plastics,Delhi,IN,North,17.1,1128,74,Net 15,85.1,81.7,medium
+SUP0382,Quanenza Packaging,packaging,Shanghai,CN,East,11.7,476,34,Net 15,91.4,91.1,low
+SUP0383,Ryntrio Chemicals,chemicals,Guadalajara,MX,West,19.3,1824,147,Net 45,65.4,62.7,high
+SUP0384,Rynano Chemicals,chemicals,Delhi,IN,North,13.9,441,38,Net 15,71.9,66.8,high
+SUP0385,Tesundo Electronics,electronics,Pune,IN,West,27.6,413,38,Net 15,69.2,59.1,high
+SUP0386,Istiva Chem,chemicals,Munich,DE,South,14.7,1330,88,Net 15,73.4,76.6,medium
+SUP0387,Yorvik Plastics,plastics,Manchester,GB,North,23.1,4580,277,Net 60,87.7,85.8,medium
+SUP0388,Zenona Steelworks,metals,Bangalore,IN,South,9.8,3628,244,Net 45,87.8,89.7,low
+SUP0389,Sarelle Precision Parts,components,Atlanta,US,South,16.9,657,88,Net 30,88.3,85.2,medium
+SUP0390,Solex Circuits,electronics,Dubai,AE,Central,32.8,784,96,Net 60,72.3,68.1,high
+SUP0391,Orburel Polymers,plastics,Chicago,US,Central,12.1,2054,125,Net 30,51.9,55.0,high
+SUP0392,Heliva Cartons,packaging,Hyderabad,IN,South,34.1,674,24,Net 60,83.8,82.1,medium
+SUP0393,Soldex Fasteners,fasteners,Hyderabad,IN,South,15.9,1613,111,Net 30,78.7,77.9,medium
+SUP0394,Kelista Precision Parts,components,Seattle,US,West,16.4,405,37,Net 15,86.1,88.8,low
+SUP0395,Lumex Cartons,packaging,Hamburg,DE,North,18.3,1295,86,Net 15,85.0,86.5,low
+SUP0396,Norado Polymers,plastics,Tokyo,JP,East,21.4,419,55,Net 30,86.3,84.9,medium
+SUP0397,Orbery Plastics,plastics,Beijing,CN,North,16.3,2565,99,Net 15,90.6,86.4,low
+SUP0398,Helurel Packaging,packaging,Singapore,SG,Central,23.1,1079,73,Net 15,87.3,86.1,low
+SUP0399,Jariva Steelworks,metals,Monterrey,MX,North,18.5,48,5,Net 30,88.4,85.8,medium
+SUP0400,Peliva Packaging,packaging,Seattle,US,West,35.7,941,76,Net 60,80.5,76.1,medium
+SUP0401,Merista Steelworks,metals,Atlanta,US,South,21.1,1148,111,Net 15,82.5,79.8,medium
+SUP0402,Falista Cartons,packaging,Rio de Janeiro,BR,East,32.6,2464,95,Net 15,83.0,83.3,medium
+SUP0403,Kelion Polymers,plastics,Kolkata,IN,East,20.1,742,61,Net 60,86.7,87.9,low
+SUP0404,Falado Metals,metals,Dubai,AE,Central,9.7,3609,248,Net 15,79.7,82.1,medium
+SUP0405,Jarista Metals,metals,Dubai,AE,Central,38.6,1525,85,Net 60,83.6,88.1,low
+SUP0406,Istion Fixings,fasteners,Bangalore,IN,South,14.6,874,94,Net 45,82.7,81.1,medium
+SUP0407,Falilo Chemicals,chemicals,Hamburg,DE,North,29.3,2269,153,Net 60,86.1,81.0,medium
+SUP0408,Falion Steelworks,metals,Pune,IN,West,14.8,1375,89,Net 45,87.5,88.5,low
+SUP0409,Falion Plastics,plastics,Hyderabad,IN,South,35.3,198,32,Net 45,68.5,52.4,high
+SUP0410,Davora Fasteners,fasteners,Hamburg,DE,North,16.9,137,9,Net 15,73.8,68.8,high
+SUP0411,Falelle Fixings,fasteners,New York,US,East,27.6,592,45,Net 45,66.8,68.8,high
+SUP0412,Davaro Fixings,fasteners,London,GB,South,23.7,1753,122,Net 45,54.8,50.2,high
+SUP0413,Ulmdex Precision Parts,components,Sao Paulo,BR,South,33.4,685,50,Net 60,78.8,74.9,high
+SUP0414,Peltrio Polymers,plastics,Manchester,GB,North,17.3,1931,126,Net 15,90.1,86.6,low
+SUP0415,Belona Chemicals,chemicals,Ahmedabad,IN,West,24.8,1971,75,Net 15,81.8,74.4,high
+SUP0416,Orbiva Components,components,Ahmedabad,IN,West,7.7,1389,186,Net 15,83.5,84.8,medium
+SUP0417,Helurel Metals,metals,Ahmedabad,IN,West,13.6,590,52,Net 60,90.2,89.1,low
+SUP0418,Kelano Chem,chemicals,Chennai,IN,South,15.5,1804,96,Net 15,92.0,89.6,low
+SUP0419,Pelex Fasteners,fasteners,Brasilia,BR,Central,18.6,1695,99,Net 60,85.8,81.5,medium
+SUP0420,Solundo Precision Parts,components,Atlanta,US,South,18.7,3744,221,Net 30,92.1,90.8,low
+SUP0421,Tesundo Chemicals,chemicals,Pune,IN,West,14.7,907,17,Net 30,83.9,85.7,medium
+SUP0422,Orbora Fixings,fasteners,Rotterdam,NL,West,20.1,842,46,Net 60,75.7,75.3,high
+SUP0423,Istaro Precision Parts,components,Atlanta,US,South,28.6,3105,131,Net 45,81.0,79.3,medium
+SUP0424,Belery Fasteners,fasteners,Delhi,IN,North,10.0,2644,229,Net 45,76.1,71.5,high
+SUP0425,Zenex Circuits,electronics,Chennai,IN,South,24.5,656,80,Net 60,74.9,75.6,high
+SUP0426,Davelle Plastics,plastics,Beijing,CN,North,16.1,598,52,Net 60,83.1,81.4,medium
+SUP0427,Sarundo Metals,metals,London,GB,South,10.7,2345,122,Net 45,87.9,86.6,low
+SUP0428,Corano Fasteners,fasteners,Pune,IN,West,14.0,2195,133,Net 30,93.3,91.1,low
+SUP0429,Zenion Electronics,electronics,Sao Paulo,BR,South,33.5,824,50,Net 60,73.5,69.9,high
+SUP0430,Belundo Precision Parts,components,Rotterdam,NL,West,22.8,1040,86,Net 45,86.3,85.4,medium
+SUP0431,Vayundo Metals,metals,Rotterdam,NL,West,19.6,1910,171,Net 60,66.1,77.0,medium
+SUP0432,Davion Chem,chemicals,Kolkata,IN,East,21.2,3716,302,Net 60,85.9,86.3,low
+SUP0433,Yordex Steelworks,metals,Mumbai,IN,West,23.6,2321,120,Net 45,82.7,80.0,medium
+SUP0434,Davvik Fixings,fasteners,Tokyo,JP,East,22.9,1414,69,Net 30,61.9,54.7,high
+SUP0435,Peldex Chemicals,chemicals,New York,US,East,11.3,513,63,Net 60,91.5,89.1,low
+SUP0436,Rynora Fixings,fasteners,Beijing,CN,North,15.2,2050,104,Net 60,81.6,73.2,high
+SUP0437,Ulmista Electronics,electronics,Dubai,AE,Central,25.1,583,60,Net 15,84.9,80.9,medium
+SUP0438,Tesano Packaging,packaging,Bangalore,IN,South,20.3,1311,77,Net 45,68.1,74.9,high
+SUP0439,Norora Components,components,London,GB,South,13.3,342,28,Net 45,74.2,73.7,high
+SUP0440,Orbado Precision Parts,components,Rio de Janeiro,BR,East,8.7,5538,188,Net 45,86.2,81.9,medium
+SUP0441,Orbiva Metals,metals,Dubai,AE,Central,23.5,284,26,Net 60,82.3,79.2,medium
+SUP0442,Jararo Chem,chemicals,Frankfurt,DE,Central,13.2,692,47,Net 30,88.5,84.5,medium
+SUP0443,Ulmona Chemicals,chemicals,Tokyo,JP,East,17.9,1313,72,Net 60,86.8,88.2,low
+SUP0444,Belex Packaging,packaging,Cologne,DE,West,20.7,2844,327,Net 45,89.0,92.2,low
+SUP0445,Orbdex Packaging,packaging,Dubai,AE,Central,11.4,610,47,Net 15,81.0,78.7,medium
+SUP0446,Pelery Electronics,electronics,Rotterdam,NL,West,21.8,460,39,Net 45,70.9,66.5,high
+SUP0447,Orbanta Fasteners,fasteners,Dubai,AE,Central,13.2,437,42,Net 15,92.0,90.2,low
+SUP0448,Belvik Steelworks,metals,New York,US,East,20.6,2712,251,Net 60,78.1,78.9,medium
+SUP0449,Pelmark Chem,chemicals,Bangalore,IN,South,21.5,164,7,Net 60,90.4,88.9,low
+SUP0450,Zenora Fasteners,fasteners,Kolkata,IN,East,10.0,289,29,Net 60,89.1,83.0,medium
+SUP0451,Lumtrio Polymers,plastics,Berlin,DE,East,21.2,10580,592,Net 45,84.8,80.6,medium
+SUP0452,Solaro Chemicals,chemicals,Munich,DE,South,22.9,1670,106,Net 30,88.3,82.2,medium
+SUP0453,Sarilo Components,components,Shenzhen,CN,South,11.2,181,27,Net 30,93.5,92.5,low
+SUP0454,Tarado Chemicals,chemicals,Atlanta,US,South,11.1,1117,64,Net 60,93.6,93.0,low
+SUP0455,Yorilo Packaging,packaging,London,GB,South,19.4,465,70,Net 15,85.4,80.2,medium
+SUP0456,Keliva Metals,metals,Sao Paulo,BR,South,18.6,2414,131,Net 60,83.7,85.1,medium
+SUP0457,Belelle Metals,metals,Kolkata,IN,East,17.2,3030,290,Net 30,90.0,84.5,medium
+SUP0458,Tariva Cartons,packaging,Dubai,AE,Central,24.1,1217,90,Net 45,73.4,72.5,high
+SUP0459,Kelion Packaging,packaging,Wuhan,CN,Central,11.4,303,43,Net 45,86.8,83.8,medium
+SUP0460,Quanelle Fixings,fasteners,Cologne,DE,West,24.2,1789,125,Net 15,76.7,80.6,medium
+SUP0461,Corenza Chem,chemicals,Hyderabad,IN,South,24.2,813,38,Net 15,87.0,80.4,medium
+SUP0462,Soltrio Components,components,London,GB,South,21.1,261,29,Net 15,79.1,71.2,high
+SUP0463,Rynano Plastics,plastics,Mexico City,MX,Central,13.4,159,16,Net 60,71.1,69.6,high
+SUP0464,Istex Circuits,electronics,Dubai,AE,Central,23.7,321,19,Net 15,60.3,45.9,high
+SUP0465,Norion Fixings,fasteners,Sao Paulo,BR,South,22.3,548,32,Net 45,78.5,71.4,high
+SUP0466,Helano Plastics,plastics,Monterrey,MX,North,12.4,100,25,Net 15,79.6,77.6,medium
+SUP0467,Helion Chem,chemicals,Chicago,US,Central,15.8,3135,85,Net 60,85.5,82.4,medium
+SUP0468,Quananta Packaging,packaging,Beijing,CN,North,7.3,438,25,Net 60,93.2,92.0,low
+SUP0469,Sarora Chemicals,chemicals,Hamburg,DE,North,17.2,95,5,Net 30,91.7,89.9,low
+SUP0470,Vayano Polymers,plastics,Monterrey,MX,North,21.4,351,28,Net 15,76.4,71.9,high
+SUP0471,Ulmiva Cartons,packaging,Bangalore,IN,South,9.0,240,45,Net 30,85.3,85.1,medium
+SUP0472,Kelmark Cartons,packaging,Seattle,US,West,20.7,774,41,Net 45,74.7,72.8,high
+SUP0473,Merora Steelworks,metals,Tokyo,JP,East,17.5,2273,224,Net 45,84.0,74.0,high
+SUP0474,Coranta Chemicals,chemicals,New York,US,East,19.7,707,40,Net 45,85.5,83.3,medium
+SUP0475,Helion Packaging,packaging,London,GB,South,13.3,1617,134,Net 45,88.9,86.3,low
+SUP0476,Falanta Packaging,packaging,Dallas,US,South,13.7,986,65,Net 45,83.2,80.0,medium
+SUP0477,Rynanta Chemicals,chemicals,Monterrey,MX,North,10.7,585,64,Net 15,90.9,87.3,low
+SUP0478,Orbona Polymers,plastics,Osaka,JP,West,17.3,705,34,Net 15,70.5,71.1,high
+SUP0479,Wexurel Metals,metals,New York,US,East,17.1,468,63,Net 60,85.0,82.9,medium
+SUP0480,Davaro Packaging,packaging,London,GB,South,11.2,1490,36,Net 45,93.5,93.7,low
+SUP0481,Tesenza Circuits,electronics,Los Angeles,US,West,15.3,3133,76,Net 60,84.8,84.7,medium
+SUP0482,Helelle Cartons,packaging,Shenzhen,CN,South,11.3,1675,55,Net 45,92.6,90.6,low
+SUP0483,Tesdex Fixings,fasteners,Chengdu,CN,West,14.8,790,31,Net 30,85.3,85.7,medium
+SUP0484,Yorundo Fixings,fasteners,Rotterdam,NL,West,36.8,1897,147,Net 45,88.8,84.9,medium
+SUP0485,Zendex Plastics,plastics,Delhi,IN,North,13.1,2244,93,Net 45,81.9,76.7,medium
+SUP0486,Jarelle Fixings,fasteners,Pune,IN,West,14.4,590,46,Net 15,85.8,78.8,medium
+SUP0487,Wexundo Circuits,electronics,Singapore,SG,Central,62.0,458,74,Net 30,80.7,69.5,high
+SUP0488,Tararo Chem,chemicals,Shanghai,CN,East,18.2,1770,62,Net 45,87.7,86.6,low
+SUP0489,Quanenza Polymers,plastics,Berlin,DE,East,12.2,781,33,Net 15,74.5,72.8,high
+SUP0490,Orbdex Fasteners,fasteners,Mumbai,IN,West,20.3,928,70,Net 15,86.2,88.1,low
+SUP0491,Tarex Plastics,plastics,Chicago,US,Central,10.2,292,40,Net 15,88.4,89.3,low
+SUP0492,Corion Fixings,fasteners,Tokyo,JP,East,21.9,311,31,Net 45,85.5,83.3,medium
+SUP0493,Falano Metals,metals,Delhi,IN,North,16.6,97,18,Net 15,82.0,79.3,medium
+SUP0494,Orbmark Metals,metals,Atlanta,US,South,13.4,1080,50,Net 30,85.7,87.6,low
+SUP0495,Kelundo Electronics,electronics,Brasilia,BR,Central,31.6,628,104,Net 15,84.0,82.3,medium
+SUP0496,Corona Polymers,plastics,Mumbai,IN,West,17.5,591,38,Net 30,91.6,90.0,low
+SUP0497,Ryntrio Polymers,plastics,Dubai,AE,Central,33.2,4415,500,Net 15,61.6,56.5,high
+SUP0498,Zenion Steelworks,metals,Ahmedabad,IN,West,21.0,891,135,Net 60,83.5,73.2,high
+SUP0499,Rynion Fixings,fasteners,Tokyo,JP,East,20.8,2867,189,Net 30,61.1,48.1,high
+SUP0500,Yorion Fixings,fasteners,Dubai,AE,Central,27.6,1424,125,Net 15,68.2,71.9,high
+SUP0501,Wexvik Chemicals,chemicals,Osaka,JP,West,20.3,5999,293,Net 45,91.1,88.4,low
+SUP0502,Norvik Steelworks,metals,Pune,IN,West,15.2,250,35,Net 60,88.0,86.5,low
+SUP0503,Orbery Fasteners,fasteners,Cologne,DE,West,36.4,74,8,Net 60,75.6,79.3,medium
+SUP0504,Istmark Plastics,plastics,London,GB,South,30.0,188,46,Net 60,67.8,65.9,high
+SUP0505,Yoriva Metals,metals,Kolkata,IN,East,31.2,470,104,Net 30,42.4,40.0,high
+SUP0506,Lumanta Steelworks,metals,Kolkata,IN,East,20.5,2481,75,Net 30,79.3,75.4,high
+SUP0507,Orbano Cartons,packaging,Delhi,IN,North,11.5,3167,83,Net 30,95.0,94.8,low
+SUP0508,Helurel Cartons,packaging,Mexico City,MX,Central,10.1,2694,191,Net 30,87.2,84.1,medium
+SUP0509,Testrio Steelworks,metals,Singapore,SG,Central,18.2,803,90,Net 60,71.8,82.1,medium
+SUP0510,Orbista Precision Parts,components,Beijing,CN,North,16.9,1461,126,Net 15,86.7,85.8,medium
+SUP0511,Istenza Chemicals,chemicals,Dubai,AE,Central,19.5,646,31,Net 60,65.9,58.3,high
+SUP0512,Davista Chem,chemicals,Cologne,DE,West,20.2,281,27,Net 60,83.2,79.4,medium
+SUP0513,Kelvik Circuits,electronics,Hamburg,DE,North,16.8,3669,242,Net 60,82.7,83.8,medium
+SUP0514,Zenaro Precision Parts,components,Frankfurt,DE,Central,22.6,963,72,Net 45,81.8,79.2,medium
+SUP0515,Jarado Metals,metals,Beijing,CN,North,18.6,405,40,Net 60,87.7,85.8,medium
+SUP0516,Istista Components,components,Pune,IN,West,16.9,414,40,Net 15,85.9,82.0,medium
+SUP0517,Falilo Cartons,packaging,Osaka,JP,West,9.3,608,39,Net 60,86.6,85.2,medium
+SUP0518,Norado Components,components,Manchester,GB,North,36.0,306,37,Net 45,74.6,72.1,high
+SUP0519,Lumtrio Metals,metals,Chicago,US,Central,13.8,388,23,Net 60,88.9,86.9,low
+SUP0520,Tardex Metals,metals,Shanghai,CN,East,12.3,213,20,Net 15,92.4,91.1,low
+SUP0521,Mermark Fasteners,fasteners,Chennai,IN,South,18.0,818,57,Net 60,72.4,71.8,high
+SUP0522,Merilo Fasteners,fasteners,Mexico City,MX,Central,16.8,1103,41,Net 45,78.6,73.9,high
+SUP0523,Ulmery Cartons,packaging,Sao Paulo,BR,South,22.9,1993,161,Net 15,92.0,91.5,low
+SUP0524,Quanona Circuits,electronics,Rio de Janeiro,BR,East,28.6,1791,84,Net 45,82.7,82.5,medium
+SUP0525,Tesvik Precision Parts,components,Los Angeles,US,West,15.4,451,82,Net 15,93.1,90.7,low
+SUP0526,Nordex Chemicals,chemicals,Hyderabad,IN,South,17.7,383,36,Net 15,78.4,77.4,medium
+SUP0527,Istiva Components,components,Pune,IN,West,16.2,819,60,Net 45,92.6,88.9,low
+SUP0528,Rynanta Components,components,Bangalore,IN,South,17.0,3135,89,Net 60,85.7,83.1,medium
+SUP0529,Peltrio Fasteners,fasteners,Bangalore,IN,South,15.2,596,118,Net 15,86.1,81.9,medium
+SUP0530,Jarora Polymers,plastics,Mumbai,IN,West,14.4,783,61,Net 30,92.0,89.9,low
+SUP0531,Pelex Polymers,plastics,Monterrey,MX,North,15.5,4407,158,Net 30,81.9,79.4,medium
+SUP0532,Jariva Cartons,packaging,Mumbai,IN,West,22.0,609,67,Net 45,75.8,70.5,high
+SUP0533,Tesdex Electronics,electronics,Chennai,IN,South,19.8,1513,125,Net 15,80.6,78.6,medium
+SUP0534,Pelurel Chemicals,chemicals,Rotterdam,NL,West,19.4,715,45,Net 45,87.6,82.8,medium
+SUP0535,Falex Fasteners,fasteners,Shanghai,CN,East,18.1,221,15,Net 30,70.5,60.7,high
+SUP0536,Solilo Fasteners,fasteners,London,GB,South,19.4,2415,82,Net 60,86.3,88.3,low
+SUP0537,Lumista Cartons,packaging,Beijing,CN,North,13.6,2005,119,Net 30,84.2,76.6,medium
+SUP0538,Istdex Plastics,plastics,Osaka,JP,West,11.3,2746,105,Net 30,90.7,86.9,low
+SUP0539,Kelilo Circuits,electronics,Beijing,CN,North,21.7,1046,93,Net 15,55.6,48.3,high
+SUP0540,Tarano Cartons,packaging,Cologne,DE,West,13.5,465,50,Net 60,76.0,72.9,high
+SUP0541,Jarundo Packaging,packaging,Singapore,SG,Central,32.9,409,34,Net 60,71.3,59.0,high
+SUP0542,Merano Components,components,Frankfurt,DE,Central,14.1,777,103,Net 30,78.1,76.9,medium
+SUP0543,Quanex Chemicals,chemicals,Los Angeles,US,West,12.7,1595,93,Net 30,85.9,82.9,medium
+SUP0544,Wexundo Metals,metals,Hamburg,DE,North,27.2,466,42,Net 60,80.3,83.5,medium
+SUP0545,Davona Chem,chemicals,Hyderabad,IN,South,14.6,1549,161,Net 30,81.3,81.3,medium
+SUP0546,Belanta Steelworks,metals,London,GB,South,16.4,553,32,Net 15,85.1,78.0,medium
+SUP0547,Zenilo Cartons,packaging,Ahmedabad,IN,West,11.5,312,41,Net 15,86.2,82.9,medium
+SUP0548,Istiva Polymers,plastics,Chennai,IN,South,27.3,4869,246,Net 45,72.0,72.7,high
+SUP0549,Ulmtrio Fasteners,fasteners,Kolkata,IN,East,20.1,1410,133,Net 15,89.9,86.2,low
+SUP0550,Meriva Components,components,Rotterdam,NL,West,19.5,1202,50,Net 15,88.2,86.7,low
+SUP0551,Wexdex Electronics,electronics,Los Angeles,US,West,19.1,918,83,Net 15,86.6,84.8,medium
+SUP0552,Pelado Metals,metals,Singapore,SG,Central,15.8,1385,75,Net 60,88.1,84.8,medium
+SUP0553,Wexado Chem,chemicals,Tokyo,JP,East,13.4,103,7,Net 60,80.7,85.6,medium
+SUP0554,Solelle Metals,metals,Mumbai,IN,West,8.9,625,32,Net 60,93.9,92.8,low
+SUP0555,Pelvik Fasteners,fasteners,Dubai,AE,Central,27.1,910,64,Net 30,82.4,82.0,medium
+SUP0556,Vayenza Electronics,electronics,New York,US,East,23.5,293,50,Net 30,83.2,82.9,medium
+SUP0557,Cordex Electronics,electronics,Pune,IN,West,15.3,1806,81,Net 30,76.1,77.4,medium
+SUP0558,Quanora Precision Parts,components,Singapore,SG,Central,20.8,2113,164,Net 45,71.7,65.4,high
+SUP0559,Lumdex Components,components,Sao Paulo,BR,South,19.1,1019,51,Net 15,73.9,67.0,high
+SUP0560,Vayanta Metals,metals,New York,US,East,13.4,532,28,Net 45,76.3,77.1,medium
+SUP0561,Zenado Chem,chemicals,Shanghai,CN,East,18.3,787,86,Net 15,85.2,84.6,medium
+SUP0562,Helado Cartons,packaging,New York,US,East,13.8,435,51,Net 30,88.0,84.7,medium
+SUP0563,Davanta Packaging,packaging,Shanghai,CN,East,12.1,1084,58,Net 30,82.3,78.8,medium
+SUP0564,Ulmano Components,components,Beijing,CN,North,11.6,602,52,Net 45,78.9,75.2,high
+SUP0565,Zenenza Chem,chemicals,Shenzhen,CN,South,8.4,8601,400,Net 60,92.0,86.0,low
+SUP0566,Tarilo Electronics,electronics,Beijing,CN,North,13.1,135,11,Net 45,85.8,86.5,low
+SUP0567,Zenona Chem,chemicals,Chennai,IN,South,17.0,1078,48,Net 30,84.4,79.5,medium
+SUP0568,Davurel Packaging,packaging,Singapore,SG,Central,14.1,1098,66,Net 45,79.2,79.4,medium
+SUP0569,Wexilo Packaging,packaging,Wuhan,CN,Central,19.3,544,35,Net 45,84.8,84.3,medium
+SUP0570,Helundo Cartons,packaging,Singapore,SG,Central,16.1,1519,136,Net 15,85.5,84.1,medium
+SUP0571,Orbundo Components,components,Mumbai,IN,West,27.0,1921,127,Net 60,69.9,61.7,high
+SUP0572,Zenilo Fasteners,fasteners,Frankfurt,DE,Central,16.1,1564,64,Net 60,85.8,83.2,medium
+SUP0573,Sarista Metals,metals,Seattle,US,West,12.3,694,53,Net 15,88.3,83.7,medium
+SUP0574,Vayona Chem,chemicals,Mumbai,IN,West,20.8,1054,60,Net 15,76.5,71.9,high
+SUP0575,Helista Plastics,plastics,Pune,IN,West,10.6,841,61,Net 15,84.7,83.8,medium
+SUP0576,Tarmark Chemicals,chemicals,Frankfurt,DE,Central,26.7,888,62,Net 45,68.1,63.6,high
+SUP0577,Tarmark Chem,chemicals,Dubai,AE,Central,9.6,1817,57,Net 15,91.7,90.4,low
+SUP0578,Keldex Steelworks,metals,Kolkata,IN,East,18.7,1989,81,Net 15,90.9,90.5,low
+SUP0579,Normark Steelworks,metals,Rotterdam,NL,West,15.8,1695,121,Net 45,85.6,75.5,high
+SUP0580,Lumion Fasteners,fasteners,Shanghai,CN,East,23.1,360,24,Net 15,85.6,82.7,medium
+SUP0581,Tarano Fixings,fasteners,Dubai,AE,Central,17.7,265,28,Net 15,51.7,51.4,high
+SUP0582,Vayaro Fixings,fasteners,Hamburg,DE,North,16.5,198,16,Net 15,65.9,67.6,high
+SUP0583,Ryndex Chemicals,chemicals,Berlin,DE,East,20.5,2090,133,Net 45,81.7,81.2,medium
+SUP0584,Orburel Circuits,electronics,Beijing,CN,North,31.1,1669,81,Net 30,76.9,74.7,high
+SUP0585,Istado Metals,metals,Rio de Janeiro,BR,East,26.8,1939,99,Net 30,88.5,85.2,medium
+SUP0586,Faltrio Chem,chemicals,Berlin,DE,East,12.0,162,21,Net 45,93.7,94.0,low
+SUP0587,Merundo Cartons,packaging,Cologne,DE,West,40.0,6100,278,Net 15,71.4,65.8,high
+SUP0588,Istelle Components,components,Shenzhen,CN,South,17.9,515,40,Net 45,76.6,74.5,high
+SUP0589,Belanta Precision Parts,components,Dubai,AE,Central,23.9,625,76,Net 30,87.6,84.2,medium
+SUP0590,Vayvik Electronics,electronics,Mumbai,IN,West,9.1,3467,132,Net 45,93.6,90.8,low
+SUP0591,Tarora Plastics,plastics,Munich,DE,South,24.5,840,30,Net 45,71.4,66.5,high
+SUP0592,Wexundo Chem,chemicals,Hamburg,DE,North,7.2,661,43,Net 45,83.1,85.4,medium
+SUP0593,Coriva Metals,metals,Sao Paulo,BR,South,8.3,1458,76,Net 15,92.9,91.4,low
+SUP0594,Orbelle Packaging,packaging,Berlin,DE,East,26.9,12944,655,Net 15,62.9,61.6,high
+SUP0595,Norona Circuits,electronics,Hamburg,DE,North,13.5,2273,84,Net 45,67.8,72.4,high
+SUP0596,Tariva Chem,chemicals,Mexico City,MX,Central,21.3,4670,241,Net 15,80.0,78.7,medium
+SUP0597,Helora Packaging,packaging,Frankfurt,DE,Central,25.6,1206,174,Net 30,81.7,73.1,high
+SUP0598,Orbiva Steelworks,metals,Hyderabad,IN,South,12.3,3273,89,Net 45,88.6,84.7,medium
+SUP0599,Testrio Plastics,plastics,Pune,IN,West,11.6,688,30,Net 60,83.4,82.4,medium
+SUP0600,Orbora Packaging,packaging,Bangalore,IN,South,19.8,1618,155,Net 45,62.1,65.3,high
+SUP0601,Keldex Fixings,fasteners,Delhi,IN,North,11.0,161,20,Net 60,86.1,84.9,medium
+SUP0602,Yorex Metals,metals,Frankfurt,DE,Central,18.2,4159,240,Net 45,80.4,74.1,high
+SUP0603,Belado Electronics,electronics,London,GB,South,14.0,914,78,Net 30,91.2,88.9,low
+SUP0604,Orbmark Packaging,packaging,Dubai,AE,Central,17.1,127,8,Net 15,79.1,73.8,high
+SUP0605,Yorion Metals,metals,Delhi,IN,North,34.3,976,50,Net 45,78.8,75.0,high
+SUP0606,Wexiva Polymers,plastics,Shanghai,CN,East,12.0,1136,112,Net 60,85.6,86.0,low
+SUP0607,Vayado Electronics,electronics,Chennai,IN,South,24.1,424,55,Net 30,91.4,88.1,low
+SUP0608,Zenundo Plastics,plastics,Brasilia,BR,Central,10.9,1927,118,Net 15,86.9,88.3,low
+SUP0609,Solery Precision Parts,components,Hyderabad,IN,South,23.6,340,33,Net 15,66.2,60.0,high
+SUP0610,Solundo Circuits,electronics,Beijing,CN,North,23.3,333,23,Net 45,89.3,85.6,medium
+SUP0611,Solvik Chemicals,chemicals,Los Angeles,US,West,30.4,426,62,Net 45,72.4,69.3,high
+SUP0612,Sartrio Fasteners,fasteners,Beijing,CN,North,14.1,807,68,Net 15,86.8,86.2,low
+SUP0613,Merenza Cartons,packaging,Seattle,US,West,26.7,962,50,Net 15,70.9,63.1,high
+SUP0614,Davanta Metals,metals,Dubai,AE,Central,18.2,3245,178,Net 45,83.7,81.2,medium
+SUP0615,Sarona Metals,metals,Kolkata,IN,East,16.3,300,33,Net 30,74.0,73.9,high
+SUP0616,Kelurel Fasteners,fasteners,Sao Paulo,BR,South,26.6,638,85,Net 30,69.5,68.2,high
+SUP0617,Helenza Components,components,Berlin,DE,East,28.7,950,70,Net 30,87.9,86.5,low
+SUP0618,Jarvik Chemicals,chemicals,Dubai,AE,Central,19.2,339,19,Net 45,85.9,79.4,medium
+SUP0619,Jariva Packaging,packaging,Rotterdam,NL,West,23.1,379,23,Net 45,73.2,79.0,medium
+SUP0620,Testrio Fixings,fasteners,Guadalajara,MX,West,16.6,698,67,Net 15,90.8,90.4,low
+SUP0621,Merelle Steelworks,metals,Pune,IN,West,11.0,5078,325,Net 15,82.2,80.1,medium
+SUP0622,Helaro Steelworks,metals,New York,US,East,19.9,2996,105,Net 45,86.7,83.4,medium
+SUP0623,Rynaro Fixings,fasteners,Kolkata,IN,East,11.3,239,16,Net 45,84.8,84.1,medium
+SUP0624,Istenza Metals,metals,Ahmedabad,IN,West,15.5,30,5,Net 15,79.0,72.0,high
+SUP0625,Istilo Fixings,fasteners,Shanghai,CN,East,33.3,1774,119,Net 15,89.1,81.9,medium
+SUP0626,Pelilo Cartons,packaging,Guadalajara,MX,West,17.1,2282,61,Net 45,78.6,75.9,high
+SUP0627,Jarelle Precision Parts,components,Monterrey,MX,North,14.1,1174,166,Net 30,81.4,79.3,medium
+SUP0628,Merado Circuits,electronics,Cologne,DE,West,19.9,437,32,Net 15,90.8,86.9,low
+SUP0629,Noriva Components,components,Beijing,CN,North,14.7,1058,88,Net 45,73.1,72.7,high
+SUP0630,Wexista Metals,metals,Tokyo,JP,East,22.4,1850,131,Net 15,55.9,50.2,high
+SUP0631,Belora Electronics,electronics,Rio de Janeiro,BR,East,19.7,683,46,Net 15,91.6,93.0,low
+SUP0632,Faldex Fasteners,fasteners,Pune,IN,West,10.9,1119,47,Net 45,95.2,93.2,low
+SUP0633,Orbion Packaging,packaging,Cologne,DE,West,10.6,955,68,Net 15,81.8,75.7,high
+SUP0634,Kelanta Fixings,fasteners,Rotterdam,NL,West,29.1,2601,102,Net 15,64.1,42.5,high
+SUP0635,Vaytrio Circuits,electronics,New York,US,East,15.6,825,65,Net 60,78.9,82.5,medium
+SUP0636,Wextrio Electronics,electronics,Frankfurt,DE,Central,30.7,1639,145,Net 15,82.4,75.6,high
+SUP0637,Norex Cartons,packaging,Monterrey,MX,North,14.2,443,46,Net 45,79.5,80.2,medium
+SUP0638,Meranta Precision Parts,components,Monterrey,MX,North,30.0,125,23,Net 60,67.3,67.3,high
+SUP0639,Sarelle Chem,chemicals,Sao Paulo,BR,South,28.5,5007,324,Net 60,88.7,88.6,low
+SUP0640,Davano Fixings,fasteners,London,GB,South,11.5,1542,41,Net 60,91.1,83.0,medium
+SUP0641,Istilo Components,components,Ahmedabad,IN,West,20.8,711,42,Net 30,64.5,61.2,high
+SUP0642,Yorion Components,components,Los Angeles,US,West,17.2,1196,63,Net 60,88.8,86.9,low
+SUP0643,Vaymark Cartons,packaging,Shanghai,CN,East,8.7,767,70,Net 15,94.3,92.3,low
+SUP0644,Davurel Polymers,plastics,Shanghai,CN,East,18.1,572,48,Net 30,86.2,84.8,medium
+SUP0645,Rynundo Packaging,packaging,Munich,DE,South,16.7,1432,65,Net 15,82.3,80.5,medium
+SUP0646,Falundo Plastics,plastics,Beijing,CN,North,16.0,2352,64,Net 45,80.1,81.9,medium
+SUP0647,Jarona Packaging,packaging,Atlanta,US,South,15.5,2153,76,Net 60,87.6,89.1,low
+SUP0648,Belista Cartons,packaging,Dubai,AE,Central,23.8,201,10,Net 60,59.3,56.5,high
+SUP0649,Orbilo Cartons,packaging,Los Angeles,US,West,17.5,4111,300,Net 60,84.2,80.7,medium
+SUP0650,Cordex Plastics,plastics,Los Angeles,US,West,14.8,882,59,Net 15,81.6,80.3,medium
+SUP0651,Yorano Fasteners,fasteners,Bangalore,IN,South,10.0,979,106,Net 60,93.4,91.8,low
+SUP0652,Yorona Components,components,Hyderabad,IN,South,16.8,144,22,Net 45,81.5,81.1,medium
+SUP0653,Vayaro Plastics,plastics,Rotterdam,NL,West,12.4,345,45,Net 30,91.7,91.2,low
+SUP0654,Yorelle Circuits,electronics,Frankfurt,DE,Central,17.8,525,38,Net 15,70.4,72.6,high
+SUP0655,Rynano Polymers,plastics,Kolkata,IN,East,17.1,2513,216,Net 15,88.1,87.6,low
+SUP0656,Corona Chem,chemicals,Dubai,AE,Central,8.5,265,41,Net 60,85.8,82.3,medium
+SUP0657,Helundo Electronics,electronics,Shanghai,CN,East,15.4,1612,122,Net 30,74.6,73.6,high
+SUP0658,Zentrio Circuits,electronics,Delhi,IN,North,14.9,448,39,Net 45,85.9,78.8,medium
+SUP0659,Vayaro Polymers,plastics,Los Angeles,US,West,10.1,345,46,Net 60,91.9,89.5,low
+SUP0660,Helery Precision Parts,components,Hyderabad,IN,South,31.9,604,54,Net 30,83.2,81.4,medium
+SUP0661,Tartrio Cartons,packaging,Chengdu,CN,West,23.2,2133,186,Net 15,66.7,55.3,high
+SUP0662,Beldex Packaging,packaging,Ahmedabad,IN,West,18.1,138,14,Net 30,82.5,80.4,medium
+SUP0663,Ulmvik Electronics,electronics,Mumbai,IN,West,16.9,492,23,Net 15,72.1,70.5,high
+SUP0664,Orburel Plastics,plastics,Mumbai,IN,West,18.0,73,14,Net 15,84.1,75.8,high
+SUP0665,Jarundo Electronics,electronics,Shanghai,CN,East,11.3,135,27,Net 60,84.5,82.7,medium
+SUP0666,Zenenza Fasteners,fasteners,Delhi,IN,North,21.8,459,34,Net 30,67.0,61.8,high
+SUP0667,Teselle Fixings,fasteners,Rotterdam,NL,West,16.4,254,18,Net 45,63.6,63.5,high
+SUP0668,Yorundo Components,components,Chennai,IN,South,14.1,610,37,Net 45,87.9,87.6,low
+SUP0669,Tarmark Steelworks,metals,Shenzhen,CN,South,7.6,134,13,Net 45,80.8,77.9,medium
+SUP0670,Solista Steelworks,metals,Frankfurt,DE,Central,18.2,247,29,Net 45,57.2,40.0,high
+SUP0671,Tesona Chemicals,chemicals,Frankfurt,DE,Central,24.6,2334,174,Net 15,88.1,87.0,low
+SUP0672,Merado Fasteners,fasteners,Mumbai,IN,West,21.6,993,92,Net 45,86.1,86.5,low
+SUP0673,Sarmark Steelworks,metals,Manchester,GB,North,30.7,2251,77,Net 60,79.6,79.4,medium
+SUP0674,Rynano Components,components,Osaka,JP,West,35.0,332,29,Net 15,71.9,60.2,high
+SUP0675,Tarurel Metals,metals,Delhi,IN,North,18.5,249,19,Net 15,87.4,87.8,low
+SUP0676,Kelaro Circuits,electronics,Hyderabad,IN,South,13.6,1207,26,Net 45,87.9,85.8,medium
+SUP0677,Orbundo Metals,metals,Sao Paulo,BR,South,7.7,782,64,Net 60,95.0,94.0,low
+SUP0678,Tesiva Fixings,fasteners,Shanghai,CN,East,23.5,2365,133,Net 30,84.6,87.5,low
+SUP0679,Quanion Plastics,plastics,Chennai,IN,South,16.2,2548,137,Net 60,86.4,82.1,medium
+SUP0680,Davdex Chem,chemicals,Pune,IN,West,41.9,2135,110,Net 15,81.3,81.5,medium
+SUP0681,Ulmanta Plastics,plastics,Chengdu,CN,West,12.9,560,36,Net 45,88.4,85.3,medium
+SUP0682,Merilo Plastics,plastics,Dubai,AE,Central,30.3,1009,68,Net 60,88.0,86.3,low
+SUP0683,Quanano Cartons,packaging,Shenzhen,CN,South,12.8,722,51,Net 30,91.3,87.8,low
+SUP0684,Rynora Packaging,packaging,Mexico City,MX,Central,29.8,565,56,Net 45,77.6,76.5,medium
+SUP0685,Orbery Electronics,electronics,Berlin,DE,East,33.3,5387,340,Net 15,77.6,75.7,high
+SUP0686,Rynex Metals,metals,New York,US,East,13.0,594,16,Net 45,77.4,75.7,high
+SUP0687,Ulmado Packaging,packaging,Hamburg,DE,North,12.4,1357,55,Net 45,90.3,86.4,low
+SUP0688,Merilo Circuits,electronics,Chicago,US,Central,9.0,2743,175,Net 60,90.5,90.4,low
+SUP0689,Tartrio Packaging,packaging,Pune,IN,West,12.0,413,20,Net 15,81.2,78.5,medium
+SUP0690,Falenza Circuits,electronics,Mumbai,IN,West,23.2,340,39,Net 30,82.3,72.6,high
+SUP0691,Davanta Fasteners,fasteners,Chicago,US,Central,15.0,508,43,Net 45,86.4,86.0,low
+SUP0692,Sarundo Electronics,electronics,Singapore,SG,Central,18.1,1189,55,Net 60,80.3,79.9,medium
+SUP0693,Kelex Electronics,electronics,Delhi,IN,North,17.4,510,18,Net 15,88.9,88.3,low
+SUP0694,Tesion Plastics,plastics,Frankfurt,DE,Central,13.3,980,107,Net 45,57.3,48.0,high
+SUP0695,Tesvik Steelworks,metals,Chengdu,CN,West,31.0,1195,113,Net 60,74.3,75.2,high
+SUP0696,Yorora Chemicals,chemicals,Shenzhen,CN,South,17.3,4007,100,Net 45,76.9,73.4,high
+SUP0697,Pelanta Chemicals,chemicals,London,GB,South,31.1,466,33,Net 30,57.6,49.9,high
+SUP0698,Lumaro Metals,metals,Manchester,GB,North,25.1,2379,71,Net 15,77.3,77.0,medium
+SUP0699,Zenano Fasteners,fasteners,Singapore,SG,Central,32.4,478,32,Net 30,74.6,72.8,high
+SUP0700,Corado Plastics,plastics,Bangalore,IN,South,17.0,777,51,Net 15,82.7,82.7,medium
+SUP0701,Pelona Steelworks,metals,Hamburg,DE,North,6.6,4311,373,Net 15,91.8,91.1,low
+SUP0702,Tesado Polymers,plastics,Shenzhen,CN,South,18.1,1531,71,Net 30,80.2,79.6,medium
+SUP0703,Yordex Polymers,plastics,Kolkata,IN,East,22.0,664,25,Net 15,76.0,69.7,high
+SUP0704,Vayaro Packaging,packaging,Delhi,IN,North,12.0,618,77,Net 15,80.1,80.3,medium
+SUP0705,Lummark Plastics,plastics,Pune,IN,West,14.8,248,22,Net 45,91.6,88.0,low
+SUP0706,Norora Precision Parts,components,Frankfurt,DE,Central,17.9,532,25,Net 15,75.7,77.9,medium
+SUP0707,Kelista Packaging,packaging,Seattle,US,West,12.5,353,28,Net 15,77.8,77.0,medium
+SUP0708,Orbtrio Chemicals,chemicals,Hyderabad,IN,South,19.4,484,46,Net 45,88.9,82.3,medium
+SUP0709,Mertrio Cartons,packaging,Rotterdam,NL,West,14.5,3145,141,Net 60,83.3,82.5,medium
+SUP0710,Davdex Fixings,fasteners,Rio de Janeiro,BR,East,13.1,2455,105,Net 45,85.2,85.5,medium
+SUP0711,Quanaro Polymers,plastics,Pune,IN,West,14.5,1086,101,Net 15,83.6,83.3,medium
+SUP0712,Belex Electronics,electronics,Rio de Janeiro,BR,East,23.1,404,27,Net 15,89.4,86.7,low
+SUP0713,Nordex Cartons,packaging,Delhi,IN,North,20.2,316,43,Net 45,79.5,73.4,high
+SUP0714,Norista Fasteners,fasteners,Rio de Janeiro,BR,East,17.5,706,82,Net 45,86.9,80.6,medium
+SUP0715,Testrio Metals,metals,Mexico City,MX,Central,15.1,573,40,Net 30,83.5,79.9,medium
+SUP0716,Solaro Components,components,Delhi,IN,North,24.9,725,53,Net 60,74.4,70.5,high
+SUP0717,Solvik Fixings,fasteners,Dubai,AE,Central,36.1,780,94,Net 60,68.5,67.9,high
+SUP0718,Falado Fixings,fasteners,Mexico City,MX,Central,18.9,471,50,Net 45,91.1,86.3,low
+SUP0719,Yoranta Circuits,electronics,Sao Paulo,BR,South,23.0,624,79,Net 45,81.5,81.8,medium
+SUP0720,Pelona Plastics,plastics,Mexico City,MX,Central,25.3,4023,238,Net 60,71.3,70.0,high
+SUP0721,Isttrio Packaging,packaging,Shanghai,CN,East,10.7,292,58,Net 15,79.7,74.2,high
+SUP0722,Zenion Polymers,plastics,Mumbai,IN,West,10.2,1388,171,Net 45,92.3,87.3,low
+SUP0723,Lumiva Fasteners,fasteners,Rotterdam,NL,West,23.9,552,104,Net 60,59.4,45.2,high
+SUP0724,Davona Chemicals,chemicals,Shenzhen,CN,South,17.3,332,20,Net 15,71.7,65.1,high
+SUP0725,Lumona Cartons,packaging,Shenzhen,CN,South,13.8,148,27,Net 15,75.3,78.4,medium
+SUP0726,Istion Plastics,plastics,Seattle,US,West,6.8,465,34,Net 30,92.8,92.0,low
+SUP0727,Quanurel Fixings,fasteners,Shanghai,CN,East,10.1,1009,33,Net 30,82.8,81.5,medium
+SUP0728,Keliva Fixings,fasteners,Chennai,IN,South,13.5,1927,62,Net 60,88.6,88.4,low
+SUP0729,Tesion Chemicals,chemicals,Dubai,AE,Central,20.4,595,109,Net 30,73.7,72.4,high
+SUP0730,Norvik Components,components,Mumbai,IN,West,15.8,2845,182,Net 45,67.9,70.8,high
+SUP0731,Pelaro Electronics,electronics,Dubai,AE,Central,16.1,698,85,Net 60,86.9,87.0,low
+SUP0732,Tarilo Packaging,packaging,Rotterdam,NL,West,14.5,341,46,Net 60,83.6,84.9,medium
+SUP0733,Coriva Polymers,plastics,Hamburg,DE,North,22.6,153,12,Net 45,88.6,86.0,low
+SUP0734,Pelanta Electronics,electronics,Munich,DE,South,16.6,1742,70,Net 60,85.2,82.4,medium
+SUP0735,Taranta Packaging,packaging,New York,US,East,20.6,1236,68,Net 45,86.9,85.5,medium
+SUP0736,Rynundo Polymers,plastics,Mexico City,MX,Central,17.7,725,77,Net 15,80.6,84.7,medium
+SUP0737,Davado Plastics,plastics,Dubai,AE,Central,9.0,6876,359,Net 45,87.8,86.5,low
+SUP0738,Daviva Circuits,electronics,Chicago,US,Central,14.2,785,179,Net 30,88.5,87.8,low
+SUP0739,Norenza Steelworks,metals,Hyderabad,IN,South,14.8,1146,124,Net 30,70.5,63.5,high
+SUP0740,Rynelle Steelworks,metals,Pune,IN,West,24.5,268,30,Net 45,50.9,46.8,high
+SUP0741,Helex Plastics,plastics,Hamburg,DE,North,10.9,616,44,Net 30,91.3,88.7,low
+SUP0742,Jardex Chemicals,chemicals,Brasilia,BR,Central,15.7,742,61,Net 15,92.2,89.8,low
+SUP0743,Tesora Plastics,plastics,Dubai,AE,Central,12.8,439,35,Net 60,76.3,69.9,high
+SUP0744,Yorado Fixings,fasteners,Pune,IN,West,23.9,1221,99,Net 45,53.3,55.0,high
+SUP0745,Noranta Fixings,fasteners,Tokyo,JP,East,20.4,1198,88,Net 45,80.8,83.1,medium
+SUP0746,Jarex Steelworks,metals,Dallas,US,South,19.8,476,27,Net 60,90.0,88.0,low
+SUP0747,Belvik Precision Parts,components,Rotterdam,NL,West,9.4,2510,173,Net 45,93.4,92.7,low
+SUP0748,Merundo Metals,metals,Kolkata,IN,East,15.6,841,72,Net 45,89.6,87.1,low
+SUP0749,Quanado Circuits,electronics,Beijing,CN,North,19.4,263,16,Net 60,80.9,76.7,medium
+SUP0750,Orbora Circuits,electronics,Rio de Janeiro,BR,East,34.3,1302,64,Net 30,75.6,71.6,high
+SUP0751,Ulmilo Steelworks,metals,Ahmedabad,IN,West,10.1,846,83,Net 60,82.5,81.1,medium
+SUP0752,Sarenza Precision Parts,components,Singapore,SG,Central,13.0,1895,145,Net 45,79.6,78.7,medium
+SUP0753,Wexiva Steelworks,metals,Monterrey,MX,North,54.5,1203,50,Net 15,75.3,71.4,high
+SUP0754,Zenex Polymers,plastics,Chennai,IN,South,10.7,1001,129,Net 15,93.2,92.2,low
+SUP0755,Solenza Chem,chemicals,Bangalore,IN,South,6.4,2556,77,Net 60,93.4,91.0,low
+SUP0756,Wexista Circuits,electronics,Wuhan,CN,Central,11.3,159,23,Net 60,89.8,88.0,low
+SUP0757,Jarano Packaging,packaging,Los Angeles,US,West,7.6,238,21,Net 60,77.2,73.1,high
+SUP0758,Lumista Circuits,electronics,Mumbai,IN,West,15.9,1365,163,Net 15,88.5,85.5,medium
+SUP0759,Pelilo Packaging,packaging,Hamburg,DE,North,20.1,6955,173,Net 60,87.4,86.1,low
+SUP0760,Wexundo Packaging,packaging,Dubai,AE,Central,11.4,900,86,Net 60,86.8,84.1,medium
+SUP0761,Sarion Cartons,packaging,New York,US,East,11.5,2306,220,Net 60,90.0,89.4,low
+SUP0762,Corundo Metals,metals,Los Angeles,US,West,20.9,1734,155,Net 30,90.0,86.1,low
+SUP0763,Quantrio Fixings,fasteners,Rotterdam,NL,West,8.1,1624,115,Net 45,89.9,88.2,low
+SUP0764,Sarmark Plastics,plastics,Munich,DE,South,9.5,366,32,Net 30,88.4,85.3,medium
+SUP0765,Tarona Steelworks,metals,Rotterdam,NL,West,14.8,3351,266,Net 15,88.5,78.3,medium
+SUP0766,Vayurel Cartons,packaging,Frankfurt,DE,Central,18.0,235,102,Net 45,66.0,61.6,high
+SUP0767,Vayery Circuits,electronics,Mexico City,MX,Central,15.1,665,48,Net 15,85.3,82.5,medium
+SUP0768,Ulmion Components,components,Chengdu,CN,West,12.1,530,39,Net 15,76.0,78.1,medium
+SUP0769,Kelano Fixings,fasteners,Bangalore,IN,South,23.1,1833,81,Net 15,71.0,69.8,high
+SUP0770,Vaymark Chem,chemicals,Osaka,JP,West,11.9,440,17,Net 30,91.5,89.8,low
+SUP0771,Tarenza Polymers,plastics,Berlin,DE,East,15.1,1422,116,Net 15,92.4,92.4,low
+SUP0772,Quanista Polymers,plastics,Chennai,IN,South,14.3,628,31,Net 60,91.9,90.8,low
+SUP0773,Ulmtrio Plastics,plastics,Chennai,IN,South,17.5,691,89,Net 60,85.5,86.7,low
+SUP0774,Davista Circuits,electronics,Singapore,SG,Central,8.0,850,43,Net 60,90.5,91.0,low
+SUP0775,Yorilo Components,components,Mumbai,IN,West,20.2,536,53,Net 30,81.6,85.4,medium
+SUP0776,Belex Components,components,New York,US,East,14.6,268,36,Net 15,85.6,82.3,medium
+SUP0777,Meranta Components,components,Chennai,IN,South,19.5,712,58,Net 45,78.5,58.8,high
+SUP0778,Corilo Precision Parts,components,Frankfurt,DE,Central,22.8,8190,302,Net 45,89.1,85.6,medium
+SUP0779,Quanery Components,components,Seattle,US,West,13.1,2963,201,Net 15,85.0,85.7,medium
+SUP0780,Sarelle Fixings,fasteners,Cologne,DE,West,34.5,2504,88,Net 60,78.3,64.0,high
+SUP0781,Istado Circuits,electronics,New York,US,East,28.4,602,65,Net 30,79.7,83.1,medium
+SUP0782,Merion Packaging,packaging,Delhi,IN,North,22.4,2978,131,Net 60,82.2,78.2,medium
+SUP0783,Tarilo Metals,metals,Shenzhen,CN,South,8.7,1594,164,Net 15,93.4,92.3,low
+SUP0784,Lumona Metals,metals,Chicago,US,Central,6.7,512,34,Net 30,90.6,88.8,low
+SUP0785,Tarado Fixings,fasteners,Chengdu,CN,West,24.7,930,62,Net 30,82.0,82.5,medium
+SUP0786,Merista Fixings,fasteners,Bangalore,IN,South,16.9,281,15,Net 15,87.5,82.4,medium
+SUP0787,Tesdex Packaging,packaging,Delhi,IN,North,13.0,2488,163,Net 45,86.1,82.8,medium
+SUP0788,Sarion Fixings,fasteners,Kolkata,IN,East,26.6,3228,347,Net 60,84.0,81.4,medium
+SUP0789,Sarona Electronics,electronics,Frankfurt,DE,Central,15.3,1485,71,Net 45,73.6,71.4,high
+SUP0790,Merelle Metals,metals,Atlanta,US,South,15.1,384,12,Net 30,81.6,83.5,medium
+SUP0791,Falundo Components,components,Manchester,GB,North,23.4,1086,108,Net 45,74.2,73.6,high
+SUP0792,Tesora Packaging,packaging,Dallas,US,South,14.4,172,32,Net 30,68.2,74.5,high
+SUP0793,Corora Cartons,packaging,Cologne,DE,West,14.9,674,39,Net 30,87.3,86.4,low
+SUP0794,Orbanta Cartons,packaging,Shenzhen,CN,South,23.2,1255,110,Net 60,84.8,83.5,medium
+SUP0795,Yorurel Steelworks,metals,Delhi,IN,North,25.2,1021,81,Net 45,67.0,58.3,high
+SUP0796,Zenmark Fixings,fasteners,Munich,DE,South,26.9,800,45,Net 30,86.4,79.6,medium
+SUP0797,Quanora Fasteners,fasteners,Los Angeles,US,West,21.1,418,39,Net 30,90.6,88.6,low
+SUP0798,Rynurel Plastics,plastics,Seattle,US,West,14.1,859,73,Net 60,91.0,87.1,low
+SUP0799,Ulmvik Chem,chemicals,Bangalore,IN,South,6.2,615,48,Net 45,90.7,87.3,low
+SUP0800,Yormark Polymers,plastics,London,GB,South,11.5,758,27,Net 15,86.0,81.3,medium
+SUP0801,Lumvik Precision Parts,components,Brasilia,BR,Central,25.9,697,51,Net 60,77.9,70.6,high
+SUP0802,Orbvik Plastics,plastics,Delhi,IN,North,12.0,631,87,Net 45,71.9,67.9,high
+SUP0803,Istiva Cartons,packaging,Shenzhen,CN,South,14.3,422,57,Net 30,83.2,85.4,medium
+SUP0804,Ulmurel Steelworks,metals,Dubai,AE,Central,17.9,303,21,Net 60,89.0,87.1,low
+SUP0805,Corado Cartons,packaging,New York,US,East,22.6,1125,147,Net 60,92.3,89.4,low
+SUP0806,Rynista Chemicals,chemicals,London,GB,South,11.4,43,7,Net 60,91.1,88.3,low
+SUP0807,Jariva Plastics,plastics,Beijing,CN,North,13.9,851,46,Net 30,81.4,78.2,medium
+SUP0808,Ulmmark Electronics,electronics,Rio de Janeiro,BR,East,20.9,758,40,Net 60,72.7,71.8,high
+SUP0809,Quanelle Metals,metals,Monterrey,MX,North,20.4,840,75,Net 60,83.1,81.4,medium
+SUP0810,Lumtrio Fixings,fasteners,Delhi,IN,North,15.5,1622,104,Net 60,84.2,82.8,medium
+SUP0811,Falenza Chemicals,chemicals,Frankfurt,DE,Central,25.5,2426,164,Net 45,80.3,80.5,medium
+SUP0812,Wexvik Cartons,packaging,Shanghai,CN,East,14.3,673,37,Net 30,79.3,81.4,medium
+SUP0813,Wexanta Cartons,packaging,Chennai,IN,South,16.9,1931,106,Net 15,87.1,83.2,medium
+SUP0814,Ulmilo Packaging,packaging,Los Angeles,US,West,21.8,282,77,Net 60,79.3,81.9,medium
+SUP0815,Belilo Fasteners,fasteners,Monterrey,MX,North,16.5,191,16,Net 45,79.4,78.7,medium
+SUP0816,Rynmark Steelworks,metals,Delhi,IN,North,21.6,5320,305,Net 60,86.5,81.6,medium
+SUP0817,Zenado Fixings,fasteners,Frankfurt,DE,Central,19.3,230,21,Net 45,82.0,73.2,high
+SUP0818,Lumery Steelworks,metals,Rotterdam,NL,West,21.4,1275,93,Net 45,84.0,86.1,low
+SUP0819,Meranta Chemicals,chemicals,Los Angeles,US,West,17.3,1783,91,Net 15,85.4,84.7,medium
+SUP0820,Solundo Polymers,plastics,Hamburg,DE,North,23.8,1164,83,Net 30,69.7,69.8,high
+SUP0821,Solex Precision Parts,components,Monterrey,MX,North,14.9,1259,44,Net 45,76.7,72.3,high
+SUP0822,Sarmark Metals,metals,Hamburg,DE,North,10.5,3051,129,Net 15,91.1,91.1,low
+SUP0823,Quananta Plastics,plastics,Chennai,IN,South,32.2,241,19,Net 15,74.6,71.3,high
+SUP0824,Heltrio Circuits,electronics,Mumbai,IN,West,31.1,768,63,Net 45,53.0,43.8,high
+SUP0825,Mervik Electronics,electronics,Brasilia,BR,Central,16.6,136,42,Net 15,60.9,60.2,high
+SUP0826,Orbano Fixings,fasteners,Ahmedabad,IN,West,18.0,435,38,Net 45,78.4,80.6,medium
+SUP0827,Quaniva Fixings,fasteners,Berlin,DE,East,7.4,636,93,Net 30,83.6,85.1,medium
+SUP0828,Lumelle Chem,chemicals,Bangalore,IN,South,14.2,2361,157,Net 30,81.7,81.4,medium
+SUP0829,Coranta Plastics,plastics,Seattle,US,West,19.1,727,50,Net 15,90.4,91.5,low
+SUP0830,Noraro Chem,chemicals,Rio de Janeiro,BR,East,26.3,2364,124,Net 30,47.4,47.2,high
+SUP0831,Kelista Metals,metals,Berlin,DE,East,16.5,1868,69,Net 45,87.0,83.3,medium
+SUP0832,Rynista Packaging,packaging,Mexico City,MX,Central,4.5,425,32,Net 45,91.8,91.1,low
+SUP0833,Lumvik Chemicals,chemicals,Ahmedabad,IN,West,18.2,2274,54,Net 30,71.7,71.2,high
+SUP0834,Faldex Fixings,fasteners,Munich,DE,South,20.5,786,52,Net 15,78.2,80.5,medium
+SUP0835,Yorilo Chemicals,chemicals,Tokyo,JP,East,22.9,266,38,Net 60,76.7,75.4,high
+SUP0836,Norex Chemicals,chemicals,Frankfurt,DE,Central,28.0,945,93,Net 60,77.4,72.1,high
+SUP0837,Rynvik Cartons,packaging,New York,US,East,16.7,894,80,Net 60,82.2,76.5,medium
+SUP0838,Tarenza Fixings,fasteners,Tokyo,JP,East,12.4,326,18,Net 30,92.8,93.1,low
+SUP0839,Tesora Steelworks,metals,Dallas,US,South,7.7,143,17,Net 45,91.5,92.9,low
+SUP0840,Testrio Components,components,Cologne,DE,West,16.8,1079,93,Net 15,82.6,78.7,medium
+SUP0841,Vayaro Cartons,packaging,Monterrey,MX,North,7.8,422,34,Net 60,92.4,92.5,low
+SUP0842,Orbado Polymers,plastics,Hyderabad,IN,South,8.8,904,84,Net 15,83.7,81.4,medium
+SUP0843,Ulmvik Components,components,New York,US,East,8.5,2505,124,Net 30,92.5,91.6,low
+SUP0844,Solenza Packaging,packaging,Delhi,IN,North,29.3,445,24,Net 60,83.5,81.9,medium
+SUP0845,Zenenza Metals,metals,Atlanta,US,South,15.1,507,21,Net 45,86.3,84.1,medium
+SUP0846,Tarery Fixings,fasteners,Pune,IN,West,17.2,2898,254,Net 60,87.9,85.2,medium
+SUP0847,Kelilo Electronics,electronics,Singapore,SG,Central,8.0,2162,88,Net 30,95.3,95.1,low
+SUP0848,Zenona Cartons,packaging,Hyderabad,IN,South,7.8,320,47,Net 15,88.9,88.8,low
+SUP0849,Davion Precision Parts,components,Wuhan,CN,Central,26.8,208,31,Net 15,74.8,75.4,high
+SUP0850,Lumado Chem,chemicals,Ahmedabad,IN,West,6.7,323,44,Net 15,87.8,88.1,low
+SUP0851,Lumtrio Plastics,plastics,Chicago,US,Central,14.9,338,25,Net 15,82.1,74.5,high
+SUP0852,Rynundo Cartons,packaging,Chicago,US,Central,18.2,3316,135,Net 30,79.0,78.4,medium
+SUP0853,Orbilo Metals,metals,Singapore,SG,Central,15.6,349,35,Net 15,89.3,86.6,low
+SUP0854,Tesex Chem,chemicals,Hamburg,DE,North,13.1,1687,159,Net 15,86.3,79.4,medium
+SUP0855,Orbundo Cartons,packaging,Chicago,US,Central,8.5,580,48,Net 30,86.2,84.2,medium
+SUP0856,Wexano Electronics,electronics,Tokyo,JP,East,12.8,502,28,Net 45,82.9,82.6,medium
+SUP0857,Zenano Chemicals,chemicals,Shanghai,CN,East,12.3,498,47,Net 45,87.0,85.1,medium
+SUP0858,Solilo Chemicals,chemicals,Pune,IN,West,12.0,82,8,Net 15,87.3,85.6,medium
+SUP0859,Zenurel Fixings,fasteners,Sao Paulo,BR,South,33.8,412,60,Net 60,62.5,52.3,high
+SUP0860,Corex Circuits,electronics,Los Angeles,US,West,9.9,587,58,Net 45,84.7,86.3,low
+SUP0861,Zenona Fasteners,fasteners,Delhi,IN,North,22.5,3105,128,Net 30,80.0,71.2,high
+SUP0862,Corurel Chem,chemicals,Berlin,DE,East,23.3,197,14,Net 30,67.5,69.9,high
+SUP0863,Helanta Polymers,plastics,Bangalore,IN,South,24.0,1562,168,Net 60,84.1,83.5,medium
+SUP0864,Mermark Packaging,packaging,Kolkata,IN,East,16.0,3197,128,Net 30,85.7,77.6,medium
+SUP0865,Ulmado Chemicals,chemicals,Dubai,AE,Central,25.4,1819,181,Net 15,78.9,75.9,high
+SUP0866,Merona Components,components,Chennai,IN,South,13.8,1725,63,Net 30,88.1,88.7,low
+SUP0867,Belenza Metals,metals,Manchester,GB,North,25.2,4074,150,Net 15,68.1,60.9,high
+SUP0868,Keltrio Electronics,electronics,Rio de Janeiro,BR,East,10.8,277,20,Net 15,80.4,77.6,medium
+SUP0869,Wexion Fasteners,fasteners,Shenzhen,CN,South,7.5,745,117,Net 30,76.3,74.9,high
+SUP0870,Wexmark Plastics,plastics,Singapore,SG,Central,19.6,1480,35,Net 15,81.0,81.9,medium
+SUP0871,Cormark Components,components,Singapore,SG,Central,18.8,278,17,Net 30,84.4,84.7,medium
+SUP0872,Cormark Cartons,packaging,Guadalajara,MX,West,24.1,309,27,Net 15,76.4,72.2,high
+SUP0873,Orbundo Circuits,electronics,Los Angeles,US,West,12.4,1433,66,Net 45,87.7,89.0,low
+SUP0874,Davista Electronics,electronics,Chennai,IN,South,28.3,650,34,Net 15,83.5,82.7,medium
+SUP0875,Zenurel Cartons,packaging,Munich,DE,South,20.3,2334,90,Net 15,66.0,56.3,high
+SUP0876,Sarurel Metals,metals,Cologne,DE,West,28.0,145,15,Net 60,68.0,45.7,high
+SUP0877,Sarado Precision Parts,components,Hyderabad,IN,South,21.0,189,12,Net 15,87.4,81.7,medium
+SUP0878,Belurel Circuits,electronics,Shenzhen,CN,South,32.3,1481,199,Net 30,82.2,85.0,medium
+SUP0879,Istado Components,components,Delhi,IN,North,15.5,2574,137,Net 45,82.6,81.4,medium
+SUP0880,Heliva Steelworks,metals,Rio de Janeiro,BR,East,13.6,373,28,Net 30,85.9,74.7,high
+SUP0881,Davvik Circuits,electronics,Ahmedabad,IN,West,9.7,1023,66,Net 30,83.6,82.0,medium
+SUP0882,Pelmark Steelworks,metals,Delhi,IN,North,24.7,1877,150,Net 15,89.4,89.3,low
+SUP0883,Vayista Metals,metals,Bangalore,IN,South,24.1,1104,93,Net 30,69.0,68.1,high
+SUP0884,Belery Chem,chemicals,Kolkata,IN,East,24.6,654,75,Net 60,71.7,72.1,high
+SUP0885,Orbmark Chemicals,chemicals,Ahmedabad,IN,West,61.6,3198,160,Net 45,77.0,75.0,high
+SUP0886,Quanex Cartons,packaging,Delhi,IN,North,18.1,1049,37,Net 60,85.2,84.8,medium
+SUP0887,Zenex Packaging,packaging,New York,US,East,8.6,693,68,Net 45,90.1,89.6,low
+SUP0888,Tarano Electronics,electronics,Hyderabad,IN,South,17.2,1154,65,Net 60,81.8,82.5,medium
+SUP0889,Lumaro Electronics,electronics,Dallas,US,South,19.0,886,53,Net 30,58.5,51.7,high
+SUP0890,Yorilo Steelworks,metals,Dallas,US,South,20.1,649,48,Net 45,65.1,61.2,high
+SUP0891,Istanta Metals,metals,Los Angeles,US,West,17.2,439,70,Net 45,79.4,75.1,high
+SUP0892,Zenelle Circuits,electronics,Los Angeles,US,West,15.3,478,68,Net 60,76.5,75.7,high
+SUP0893,Pelista Chem,chemicals,Bangalore,IN,South,11.2,255,28,Net 45,81.7,81.3,medium
+SUP0894,Zendex Cartons,packaging,Delhi,IN,North,29.5,582,126,Net 30,80.7,80.7,medium
+SUP0895,Wextrio Chemicals,chemicals,Pune,IN,West,20.0,817,30,Net 15,85.7,82.0,medium
+SUP0896,Kelona Chem,chemicals,Dubai,AE,Central,13.0,906,56,Net 60,89.9,86.3,low
+SUP0897,Solery Cartons,packaging,Monterrey,MX,North,25.0,690,52,Net 30,74.3,80.1,medium
+SUP0898,Tarora Cartons,packaging,Rio de Janeiro,BR,East,23.4,396,88,Net 60,78.8,76.7,medium
+SUP0899,Ryniva Chem,chemicals,Berlin,DE,East,17.2,65,12,Net 45,87.3,84.7,medium
+SUP0900,Quanenza Metals,metals,Cologne,DE,West,28.5,1829,136,Net 15,69.6,56.1,high
+SUP0901,Sarilo Chem,chemicals,Los Angeles,US,West,16.6,1370,38,Net 45,87.6,84.3,medium
+SUP0902,Corona Circuits,electronics,London,GB,South,21.1,1671,176,Net 30,84.3,81.6,medium
+SUP0903,Peldex Packaging,packaging,Dubai,AE,Central,22.7,933,45,Net 15,85.4,80.7,medium
+SUP0904,Tarundo Precision Parts,components,Rotterdam,NL,West,13.5,678,64,Net 30,92.3,92.2,low
+SUP0905,Jarelle Chem,chemicals,Osaka,JP,West,17.6,4263,308,Net 45,77.5,77.5,medium
+SUP0906,Helelle Circuits,electronics,Frankfurt,DE,Central,20.0,1310,53,Net 15,93.8,93.8,low
+SUP0907,Falona Plastics,plastics,London,GB,South,15.0,2027,179,Net 45,84.3,82.9,medium
+SUP0908,Vaydex Electronics,electronics,Manchester,GB,North,24.5,648,68,Net 60,67.8,66.4,high
+SUP0909,Ulmex Steelworks,metals,New York,US,East,19.4,2517,92,Net 15,83.1,84.8,medium
+SUP0910,Mermark Metals,metals,Rio de Janeiro,BR,East,16.7,964,70,Net 15,77.1,69.6,high
+SUP0911,Tesilo Components,components,Bangalore,IN,South,14.7,3044,131,Net 15,80.8,78.4,medium
+SUP0912,Lumtrio Components,components,Guadalajara,MX,West,14.0,363,38,Net 45,88.1,84.4,medium
+SUP0913,Helanta Cartons,packaging,London,GB,South,12.9,816,30,Net 60,86.7,86.8,low
+SUP0914,Zenelle Plastics,plastics,Bangalore,IN,South,11.4,618,40,Net 60,78.1,71.8,high
+SUP0915,Yoriva Polymers,plastics,Chengdu,CN,West,11.3,1205,72,Net 15,88.7,88.0,low
+SUP0916,Pelvik Polymers,plastics,Delhi,IN,North,15.2,791,55,Net 30,90.9,87.6,low
+SUP0917,Vaytrio Cartons,packaging,London,GB,South,20.4,1223,117,Net 15,92.5,91.4,low
+SUP0918,Istilo Precision Parts,components,London,GB,South,18.8,2543,189,Net 30,85.9,85.7,medium
+SUP0919,Ulmona Fasteners,fasteners,Shenzhen,CN,South,5.4,324,30,Net 30,91.9,91.3,low
+SUP0920,Vayano Circuits,electronics,Tokyo,JP,East,29.9,805,37,Net 45,61.9,60.1,high
+SUP0921,Tesora Chemicals,chemicals,Bangalore,IN,South,14.8,255,21,Net 60,84.7,79.9,medium
+SUP0922,Merundo Precision Parts,components,Ahmedabad,IN,West,23.3,2153,338,Net 60,77.9,75.6,high
+SUP0923,Davex Chem,chemicals,Seattle,US,West,16.6,494,85,Net 15,82.9,85.3,medium
+SUP0924,Solery Steelworks,metals,Delhi,IN,North,17.6,551,97,Net 15,81.0,80.4,medium
+SUP0925,Soliva Precision Parts,components,Frankfurt,DE,Central,16.9,403,22,Net 30,81.0,85.4,medium
+SUP0926,Zentrio Plastics,plastics,Ahmedabad,IN,West,12.0,500,66,Net 30,94.8,93.2,low
+SUP0927,Daviva Packaging,packaging,Atlanta,US,South,28.1,1564,100,Net 30,83.9,79.1,medium
+SUP0928,Mervik Chemicals,chemicals,Seattle,US,West,15.7,778,54,Net 45,87.0,87.7,low
+SUP0929,Norista Electronics,electronics,Osaka,JP,West,25.9,2047,157,Net 45,78.1,83.0,medium
+SUP0930,Belilo Chem,chemicals,Ahmedabad,IN,West,23.3,7091,423,Net 60,86.6,78.4,medium
+SUP0931,Heldex Cartons,packaging,Osaka,JP,West,21.4,452,31,Net 45,82.7,83.4,medium
+SUP0932,Tarilo Components,components,Seattle,US,West,8.4,101,29,Net 30,85.2,84.7,medium
+SUP0933,Merano Chem,chemicals,Los Angeles,US,West,20.4,378,33,Net 15,91.3,88.5,low
+SUP0934,Wexvik Steelworks,metals,Berlin,DE,East,10.8,4013,241,Net 30,92.7,90.7,low
+SUP0935,Noriva Chemicals,chemicals,Seattle,US,West,20.7,4678,153,Net 60,85.8,87.0,low
+SUP0936,Ulmenza Precision Parts,components,Ahmedabad,IN,West,10.9,1846,59,Net 60,89.7,86.6,low
+SUP0937,Merora Packaging,packaging,Berlin,DE,East,13.8,463,68,Net 30,74.6,75.1,high
+SUP0938,Ulmano Chem,chemicals,Chennai,IN,South,34.5,384,34,Net 15,80.6,74.9,high
+SUP0939,Jarmark Polymers,plastics,Chicago,US,Central,10.3,831,135,Net 15,88.8,90.3,low
+SUP0940,Vaymark Plastics,plastics,Shanghai,CN,East,21.7,1411,49,Net 15,89.4,89.2,low
+SUP0941,Jarex Chemicals,chemicals,Seattle,US,West,17.1,1206,54,Net 45,85.3,85.6,medium
+SUP0942,Norado Precision Parts,components,Rotterdam,NL,West,12.5,1733,108,Net 45,88.5,89.9,low
+SUP0943,Norado Plastics,plastics,Ahmedabad,IN,West,15.3,834,57,Net 45,85.9,83.0,medium
+SUP0944,Vayano Electronics,electronics,Mexico City,MX,Central,8.7,1477,55,Net 15,91.3,86.0,low
+SUP0945,Ulmex Chem,chemicals,London,GB,South,16.1,1653,67,Net 30,83.1,85.1,medium
+SUP0946,Jardex Components,components,Mexico City,MX,Central,12.4,3027,126,Net 15,78.0,82.0,medium
+SUP0947,Quandex Chemicals,chemicals,Rotterdam,NL,West,13.9,4196,248,Net 30,85.1,88.2,low
+SUP0948,Tarenza Cartons,packaging,Chennai,IN,South,39.8,1198,106,Net 45,45.9,40.0,high
+SUP0949,Beliva Plastics,plastics,Cologne,DE,West,17.3,2490,126,Net 30,88.1,85.4,medium
+SUP0950,Zenista Plastics,plastics,Hyderabad,IN,South,19.5,1134,56,Net 45,40.0,40.0,high
+SUP0951,Kelundo Precision Parts,components,Rotterdam,NL,West,31.2,453,37,Net 30,65.0,59.9,high
+SUP0952,Noraro Metals,metals,Shenzhen,CN,South,15.6,1265,112,Net 45,89.4,84.6,medium
+SUP0953,Meraro Packaging,packaging,Ahmedabad,IN,West,12.9,1803,76,Net 30,86.3,84.9,medium
+SUP0954,Vayano Cartons,packaging,Rio de Janeiro,BR,East,27.2,650,21,Net 30,68.5,70.8,high
+SUP0955,Merery Metals,metals,Bangalore,IN,South,18.2,472,51,Net 15,76.4,78.3,medium
+SUP0956,Lumdex Polymers,plastics,Shanghai,CN,East,8.8,732,62,Net 45,92.0,89.5,low
+SUP0957,Jarista Electronics,electronics,Singapore,SG,Central,35.4,706,44,Net 60,81.9,77.6,medium
+SUP0958,Vayona Cartons,packaging,Mumbai,IN,West,11.3,3744,218,Net 45,94.0,92.7,low
+SUP0959,Wexmark Chem,chemicals,Shenzhen,CN,South,16.5,1006,97,Net 45,84.3,80.2,medium
+SUP0960,Merenza Steelworks,metals,Manchester,GB,North,13.7,6906,200,Net 60,86.0,87.4,low
+SUP0961,Norundo Fasteners,fasteners,Mumbai,IN,West,19.2,1363,82,Net 15,91.7,92.7,low
+SUP0962,Kelex Steelworks,metals,Munich,DE,South,13.8,1247,71,Net 60,82.8,84.5,medium
+SUP0963,Istmark Steelworks,metals,Ahmedabad,IN,West,11.9,1006,31,Net 15,78.1,75.1,high
+SUP0964,Helora Fasteners,fasteners,Wuhan,CN,Central,13.7,721,67,Net 45,82.7,79.3,medium
+SUP0965,Taranta Precision Parts,components,Bangalore,IN,South,27.2,863,67,Net 60,84.4,80.9,medium
+SUP0966,Yortrio Electronics,electronics,Rio de Janeiro,BR,East,29.1,158,22,Net 60,70.8,62.0,high
+SUP0967,Tarora Steelworks,metals,Osaka,JP,West,16.3,531,43,Net 30,80.1,78.8,medium
+SUP0968,Wexanta Plastics,plastics,Hyderabad,IN,South,31.4,326,51,Net 60,74.9,74.2,high
+SUP0969,Quanaro Fasteners,fasteners,Los Angeles,US,West,18.7,1800,92,Net 45,87.5,86.3,low
+SUP0970,Zenora Precision Parts,components,Shenzhen,CN,South,15.4,1595,96,Net 15,83.4,81.3,medium
+SUP0971,Wexmark Packaging,packaging,Singapore,SG,Central,16.9,481,41,Net 15,82.1,79.4,medium
+SUP0972,Pelion Electronics,electronics,Frankfurt,DE,Central,19.4,1242,97,Net 60,83.7,77.4,medium
+SUP0973,Kelano Components,components,Chennai,IN,South,12.2,1123,57,Net 60,88.2,83.5,medium
+SUP0974,Lumundo Steelworks,metals,Bangalore,IN,South,15.2,46,6,Net 60,85.8,86.9,low
+SUP0975,Heliva Electronics,electronics,Guadalajara,MX,West,22.7,671,45,Net 30,75.9,74.5,high
+SUP0976,Corora Polymers,plastics,Frankfurt,DE,Central,11.4,3018,158,Net 30,72.8,68.7,high
+SUP0977,Davurel Plastics,plastics,Tokyo,JP,East,13.0,94,17,Net 60,89.4,87.3,low
+SUP0978,Kelvik Electronics,electronics,Hamburg,DE,North,16.5,1365,72,Net 15,83.4,78.5,medium
+SUP0979,Tesano Metals,metals,Rio de Janeiro,BR,East,31.4,1382,237,Net 60,72.9,60.2,high
+SUP0980,Zenilo Plastics,plastics,Bangalore,IN,South,8.2,457,36,Net 45,84.2,88.4,low
+SUP0981,Orbanta Steelworks,metals,Bangalore,IN,South,13.7,497,66,Net 45,86.6,85.5,medium
+SUP0982,Corelle Plastics,plastics,Rio de Janeiro,BR,East,18.9,633,23,Net 30,70.3,64.3,high
+SUP0983,Wexelle Chem,chemicals,Brasilia,BR,Central,22.8,1850,245,Net 60,85.8,85.1,medium
+SUP0984,Istmark Polymers,plastics,Los Angeles,US,West,14.7,366,62,Net 45,86.9,82.8,medium
+SUP0985,Jarano Cartons,packaging,Chicago,US,Central,29.8,993,69,Net 15,84.9,84.9,medium
+SUP0986,Corado Chem,chemicals,Frankfurt,DE,Central,19.1,2157,197,Net 45,89.9,87.1,low
+SUP0987,Jarvik Chem,chemicals,Seattle,US,West,19.0,717,113,Net 60,63.4,66.0,high
+SUP0988,Solvik Polymers,plastics,Hyderabad,IN,South,17.4,578,33,Net 15,84.5,87.8,low
+SUP0989,Vayiva Cartons,packaging,Sao Paulo,BR,South,15.9,194,39,Net 45,82.0,81.2,medium
+SUP0990,Ulmenza Polymers,plastics,Ahmedabad,IN,West,25.1,794,99,Net 15,82.8,74.8,high
+SUP0991,Merista Polymers,plastics,Singapore,SG,Central,9.1,404,40,Net 45,87.7,88.7,low
+SUP0992,Noriva Metals,metals,Mumbai,IN,West,9.8,241,12,Net 60,91.3,91.6,low
+SUP0993,Wexaro Precision Parts,components,Delhi,IN,North,14.4,1621,63,Net 30,94.0,90.6,low
+SUP0994,Quanundo Cartons,packaging,Chengdu,CN,West,20.6,467,20,Net 15,91.4,88.3,low
+SUP0995,Wexex Fixings,fasteners,Los Angeles,US,West,8.0,3018,242,Net 15,75.5,79.9,medium
+SUP0996,Coranta Precision Parts,components,Chengdu,CN,West,25.8,304,76,Net 45,86.3,85.5,medium
+SUP0997,Beliva Components,components,Bangalore,IN,South,14.1,524,32,Net 60,89.6,87.6,low
+SUP0998,Quanmark Plastics,plastics,Mexico City,MX,Central,8.6,1067,38,Net 30,86.6,84.5,medium
+SUP0999,Istona Fasteners,fasteners,Dubai,AE,Central,5.8,349,14,Net 60,81.3,84.9,medium
+SUP1000,Falenza Packaging,packaging,Tokyo,JP,East,8.6,458,27,Net 30,87.8,89.0,low
+SUP1001,Vayex Fixings,fasteners,Chennai,IN,South,17.1,1114,150,Net 15,80.5,82.8,medium
+SUP1002,Sarista Chem,chemicals,Los Angeles,US,West,18.9,4110,397,Net 45,77.1,77.9,medium
+SUP1003,Solurel Polymers,plastics,Chicago,US,Central,22.9,4213,119,Net 60,77.6,82.0,medium
+SUP1004,Heldex Electronics,electronics,Cologne,DE,West,12.5,404,61,Net 30,89.1,86.1,low
+SUP1005,Isturel Precision Parts,components,New York,US,East,11.5,356,47,Net 60,83.7,81.5,medium
+SUP1006,Ryniva Metals,metals,Mumbai,IN,West,13.8,669,31,Net 45,85.8,81.1,medium
+SUP1007,Solelle Polymers,plastics,Chicago,US,Central,15.2,3755,346,Net 30,86.0,87.7,low
+SUP1008,Jararo Electronics,electronics,Ahmedabad,IN,West,19.7,425,57,Net 45,80.3,77.9,medium
+SUP1009,Jarex Metals,metals,Dallas,US,South,11.3,10463,362,Net 30,89.4,86.7,low
+SUP1010,Ulmaro Components,components,Hyderabad,IN,South,21.8,3442,203,Net 15,86.4,85.3,medium
+SUP1011,Rynanta Fasteners,fasteners,Ahmedabad,IN,West,17.1,178,16,Net 60,77.2,65.7,high
+SUP1012,Tarery Metals,metals,Beijing,CN,North,9.7,296,39,Net 30,93.7,89.7,low
+SUP1013,Sarano Electronics,electronics,Dallas,US,South,15.4,1462,39,Net 45,77.9,76.5,medium
+SUP1014,Yorery Fasteners,fasteners,Los Angeles,US,West,33.4,825,62,Net 45,67.8,63.2,high
+SUP1015,Rynvik Components,components,Cologne,DE,West,19.6,1706,63,Net 15,75.2,72.4,high
+SUP1016,Peliva Steelworks,metals,London,GB,South,16.0,15407,732,Net 45,72.0,75.8,high
+SUP1017,Tarurel Plastics,plastics,Dallas,US,South,23.3,291,28,Net 30,81.5,84.0,medium
+SUP1018,Corilo Steelworks,metals,Shenzhen,CN,South,37.8,833,80,Net 45,80.7,81.1,medium
+SUP1019,Falvik Fasteners,fasteners,Mexico City,MX,Central,19.4,3025,109,Net 30,76.5,81.7,medium
+SUP1020,Solano Chemicals,chemicals,Cologne,DE,West,23.4,1846,66,Net 60,87.1,85.6,medium
+SUP1021,Tesery Circuits,electronics,Sao Paulo,BR,South,23.0,379,72,Net 15,85.8,82.2,medium
+SUP1022,Lumdex Chem,chemicals,London,GB,South,13.0,496,28,Net 15,85.7,86.0,low
+SUP1023,Kelery Packaging,packaging,Mumbai,IN,West,15.9,912,72,Net 30,88.6,84.5,medium
+SUP1024,Norelle Fixings,fasteners,Frankfurt,DE,Central,9.7,803,100,Net 15,86.4,88.0,low
+SUP1025,Istelle Electronics,electronics,Singapore,SG,Central,23.1,1320,86,Net 15,69.2,55.2,high
+SUP1026,Solmark Components,components,Monterrey,MX,North,14.6,720,105,Net 45,82.4,80.5,medium
+SUP1027,Norano Polymers,plastics,Frankfurt,DE,Central,21.9,2197,206,Net 60,57.2,48.4,high
+SUP1028,Wexenza Components,components,Bangalore,IN,South,13.0,1273,141,Net 45,85.7,83.7,medium
+SUP1029,Vayelle Components,components,Shanghai,CN,East,15.4,734,70,Net 30,84.8,79.6,medium
+SUP1030,Falery Steelworks,metals,Bangalore,IN,South,17.0,338,26,Net 60,87.5,89.1,low
+SUP1031,Belery Electronics,electronics,Dubai,AE,Central,13.2,332,41,Net 30,89.3,90.2,low
+SUP1032,Vayano Fasteners,fasteners,Munich,DE,South,8.5,1626,55,Net 15,86.5,85.9,medium
+SUP1033,Corona Metals,metals,Dubai,AE,Central,14.3,1396,81,Net 60,81.1,76.8,medium
+SUP1034,Norona Steelworks,metals,Tokyo,JP,East,9.2,1486,45,Net 45,89.0,83.9,medium
+SUP1035,Yoriva Cartons,packaging,Beijing,CN,North,20.4,385,31,Net 30,77.9,76.4,medium
+SUP1036,Orbaro Precision Parts,components,Shenzhen,CN,South,20.3,256,25,Net 45,84.5,76.4,medium
+SUP1037,Quanurel Fasteners,fasteners,Dubai,AE,Central,15.6,551,17,Net 45,91.9,86.3,low
+SUP1038,Rynora Cartons,packaging,Rotterdam,NL,West,14.3,555,55,Net 15,79.2,77.7,medium
+SUP1039,Davado Steelworks,metals,Tokyo,JP,East,16.0,246,20,Net 15,88.3,87.9,low
+SUP1040,Corilo Chemicals,chemicals,Delhi,IN,North,12.8,560,29,Net 45,86.8,86.0,low
+SUP1041,Davora Polymers,plastics,Shanghai,CN,East,13.6,348,48,Net 15,75.6,75.0,high
+SUP1042,Davenza Steelworks,metals,Pune,IN,West,18.5,423,22,Net 45,90.1,86.6,low
+SUP1043,Belelle Cartons,packaging,Tokyo,JP,East,20.0,1622,90,Net 30,85.2,86.3,low
+SUP1044,Lumona Electronics,electronics,Chengdu,CN,West,23.3,3048,120,Net 15,84.7,82.3,medium
+SUP1045,Tesiva Chemicals,chemicals,Seattle,US,West,15.8,882,42,Net 45,75.4,72.5,high
+SUP1046,Wexmark Steelworks,metals,Hyderabad,IN,South,30.0,1212,47,Net 30,77.9,67.4,high
+SUP1047,Solona Polymers,plastics,Los Angeles,US,West,15.8,1300,102,Net 30,77.9,76.6,medium
+SUP1048,Tarano Components,components,Singapore,SG,Central,19.4,324,37,Net 15,89.5,86.1,low
+SUP1049,Davilo Metals,metals,Pune,IN,West,16.9,1353,35,Net 45,76.7,66.8,high
+SUP1050,Istora Fixings,fasteners,Bangalore,IN,South,14.5,1086,173,Net 60,88.6,83.4,medium
+SUP1051,Corion Plastics,plastics,Osaka,JP,West,9.1,891,135,Net 45,74.0,69.7,high
+SUP1052,Istery Components,components,Dubai,AE,Central,15.9,1911,107,Net 15,79.6,80.3,medium
+SUP1053,Zenmark Components,components,Hyderabad,IN,South,17.2,4217,139,Net 60,85.8,82.5,medium
+SUP1054,Vayelle Electronics,electronics,New York,US,East,9.5,192,13,Net 15,94.2,93.7,low
+SUP1055,Wexaro Fixings,fasteners,Mexico City,MX,Central,40.3,4349,196,Net 30,64.3,71.6,high
+SUP1056,Nortrio Plastics,plastics,Singapore,SG,Central,8.7,452,91,Net 15,91.8,92.3,low
+SUP1057,Istona Circuits,electronics,Shenzhen,CN,South,13.6,1563,149,Net 60,83.1,84.9,medium
+SUP1058,Davtrio Steelworks,metals,New York,US,East,11.5,475,90,Net 15,85.8,86.7,low
+SUP1059,Orbvik Precision Parts,components,New York,US,East,13.7,1372,69,Net 45,84.6,84.2,medium
+SUP1060,Merery Cartons,packaging,Delhi,IN,North,22.5,329,53,Net 15,85.7,84.1,medium
+SUP1061,Wexora Chemicals,chemicals,Dubai,AE,Central,29.3,633,89,Net 15,78.6,81.1,medium
+SUP1062,Keldex Chem,chemicals,Delhi,IN,North,10.2,888,51,Net 45,92.3,90.4,low
+SUP1063,Jarona Fixings,fasteners,Delhi,IN,North,14.3,3045,133,Net 60,82.5,80.9,medium
+SUP1064,Falora Steelworks,metals,Dubai,AE,Central,9.2,224,18,Net 15,91.5,89.8,low
+SUP1065,Merora Metals,metals,Mexico City,MX,Central,30.2,770,43,Net 15,75.9,74.2,high
+SUP1066,Lumvik Plastics,plastics,Dubai,AE,Central,25.4,6025,342,Net 30,81.2,80.1,medium
+SUP1067,Istdex Precision Parts,components,Hamburg,DE,North,19.9,484,40,Net 60,75.7,73.3,high
+SUP1068,Solona Metals,metals,Hamburg,DE,North,9.6,428,55,Net 15,89.9,85.0,medium
+SUP1069,Istion Steelworks,metals,Frankfurt,DE,Central,8.3,571,32,Net 15,92.3,87.8,low
+SUP1070,Jarery Cartons,packaging,Los Angeles,US,West,18.3,1592,87,Net 30,82.3,81.4,medium
+SUP1071,Tarona Metals,metals,Munich,DE,South,21.3,779,37,Net 30,82.7,81.9,medium
+SUP1072,Vayion Plastics,plastics,Frankfurt,DE,Central,10.1,897,57,Net 15,73.0,70.9,high
+SUP1073,Belurel Metals,metals,Shenzhen,CN,South,15.8,983,131,Net 45,83.3,79.8,medium
+SUP1074,Davano Circuits,electronics,Sao Paulo,BR,South,39.9,723,38,Net 45,63.0,63.8,high
+SUP1075,Tesaro Metals,metals,Guadalajara,MX,West,18.6,1682,125,Net 15,74.9,73.0,high
+SUP1076,Davelle Precision Parts,components,Mumbai,IN,West,27.5,1354,128,Net 45,84.5,86.3,low
+SUP1077,Tarora Components,components,Dallas,US,South,16.8,1801,155,Net 15,91.0,91.1,low
+SUP1078,Quandex Packaging,packaging,Hyderabad,IN,South,7.0,706,74,Net 45,95.2,95.0,low
+SUP1079,Davenza Chemicals,chemicals,Chicago,US,Central,17.1,18709,891,Net 30,78.0,77.0,medium
+SUP1080,Zenista Fasteners,fasteners,New York,US,East,12.6,1027,155,Net 15,92.5,91.2,low
+SUP1081,Corvik Steelworks,metals,Hyderabad,IN,South,11.7,705,86,Net 15,85.0,84.2,medium
+SUP1082,Kelista Polymers,plastics,Dubai,AE,Central,12.4,377,33,Net 60,81.2,80.6,medium
+SUP1083,Tesona Polymers,plastics,Berlin,DE,East,26.6,1840,61,Net 45,84.9,83.5,medium
+SUP1084,Vayado Polymers,plastics,Sao Paulo,BR,South,11.9,4744,208,Net 45,83.6,82.7,medium
+SUP1085,Falora Metals,metals,Delhi,IN,North,24.3,1547,261,Net 15,86.4,82.0,medium
+SUP1086,Solanta Fasteners,fasteners,Mumbai,IN,West,15.7,5742,217,Net 15,82.6,79.7,medium
+SUP1087,Vayilo Polymers,plastics,Atlanta,US,South,21.7,3278,124,Net 15,71.5,63.8,high
+SUP1088,Pelion Precision Parts,components,Mumbai,IN,West,27.3,180,24,Net 30,67.2,62.3,high
+SUP1089,Quanundo Steelworks,metals,Ahmedabad,IN,West,12.3,374,98,Net 30,88.2,85.1,medium
+SUP1090,Lumery Plastics,plastics,Monterrey,MX,North,21.8,312,24,Net 60,84.2,77.8,medium
+SUP1091,Cortrio Fasteners,fasteners,Pune,IN,West,9.2,472,20,Net 60,81.7,74.7,high
+SUP1092,Jarenza Metals,metals,Hyderabad,IN,South,19.8,2387,80,Net 30,87.6,82.3,medium
+SUP1093,Norilo Fixings,fasteners,Shanghai,CN,East,6.2,880,101,Net 30,92.3,87.0,low
+SUP1094,Ulmdex Circuits,electronics,Berlin,DE,East,15.2,4429,137,Net 30,85.5,81.1,medium
+SUP1095,Vayilo Fasteners,fasteners,Shanghai,CN,East,25.8,438,99,Net 45,71.6,77.6,medium
+SUP1096,Istista Plastics,plastics,Dallas,US,South,17.0,1142,102,Net 45,88.6,90.4,low
+SUP1097,Tesado Steelworks,metals,Rotterdam,NL,West,8.1,328,30,Net 45,93.0,91.0,low
+SUP1098,Falex Circuits,electronics,Chennai,IN,South,10.3,1461,61,Net 15,87.0,84.9,medium
+SUP1099,Ulmery Fasteners,fasteners,Frankfurt,DE,Central,11.2,490,19,Net 30,91.3,89.5,low
+SUP1100,Soldex Steelworks,metals,Singapore,SG,Central,14.5,282,13,Net 60,92.2,89.8,low
+SUP1101,Tesaro Cartons,packaging,Tokyo,JP,East,6.8,822,120,Net 30,91.7,89.3,low
+SUP1102,Tarista Electronics,electronics,Chicago,US,Central,15.2,746,36,Net 15,88.2,89.5,low
+SUP1103,Quanmark Components,components,Shanghai,CN,East,17.0,2327,134,Net 15,88.0,86.6,low
+SUP1104,Ulmelle Packaging,packaging,Mumbai,IN,West,14.0,940,161,Net 15,86.9,86.0,low
+SUP1105,Lumundo Components,components,Hyderabad,IN,South,24.9,192,40,Net 60,71.6,71.1,high
+SUP1106,Lumista Steelworks,metals,Mumbai,IN,West,16.2,2398,106,Net 15,88.8,84.4,medium
+SUP1107,Corora Steelworks,metals,Dubai,AE,Central,18.0,480,39,Net 45,70.4,71.4,high
+SUP1108,Lumano Plastics,plastics,New York,US,East,10.0,106,15,Net 30,79.9,76.7,medium
+SUP1109,Kelanta Plastics,plastics,Dubai,AE,Central,14.1,886,73,Net 15,92.4,92.7,low
+SUP1110,Ulmdex Fasteners,fasteners,Mumbai,IN,West,10.5,727,45,Net 60,90.8,88.4,low
+SUP1111,Tarado Precision Parts,components,Tokyo,JP,East,10.6,594,46,Net 45,91.1,91.2,low
+SUP1112,Vayado Fixings,fasteners,Rotterdam,NL,West,21.1,2002,323,Net 60,82.6,80.9,medium
+SUP1113,Ryndex Circuits,electronics,Bangalore,IN,South,34.4,657,19,Net 60,78.5,65.5,high
+SUP1114,Davora Chem,chemicals,Delhi,IN,North,17.5,2002,90,Net 60,82.3,77.8,medium
+SUP1115,Rynex Precision Parts,components,Mumbai,IN,West,20.3,342,30,Net 45,86.8,82.6,medium
+SUP1116,Sardex Packaging,packaging,Tokyo,JP,East,10.1,1592,137,Net 45,81.2,83.4,medium
+SUP1117,Vayaro Components,components,Kolkata,IN,East,15.1,1354,84,Net 45,91.0,87.8,low
+SUP1118,Soliva Packaging,packaging,Shanghai,CN,East,17.8,689,90,Net 30,79.6,78.9,medium
+SUP1119,Vayanta Electronics,electronics,Frankfurt,DE,Central,24.5,490,31,Net 15,84.4,86.1,low
+SUP1120,Solanta Packaging,packaging,London,GB,South,16.8,249,36,Net 30,77.7,77.1,medium
+SUP1121,Merora Fasteners,fasteners,Berlin,DE,East,14.4,1820,140,Net 30,86.8,86.1,low
+SUP1122,Tarex Polymers,plastics,Berlin,DE,East,24.6,2057,274,Net 15,82.9,80.3,medium
+SUP1123,Davery Circuits,electronics,Monterrey,MX,North,18.8,747,97,Net 60,77.3,66.9,high
+SUP1124,Jarion Steelworks,metals,Chennai,IN,South,12.0,981,32,Net 60,81.4,79.8,medium
+SUP1125,Belvik Fixings,fasteners,Rotterdam,NL,West,42.9,1207,87,Net 30,85.2,82.2,medium
+SUP1126,Tesvik Components,components,Mumbai,IN,West,12.2,6930,464,Net 30,80.7,82.4,medium
+SUP1127,Coranta Fixings,fasteners,Hamburg,DE,North,12.1,355,72,Net 60,93.2,91.3,low
+SUP1128,Kelelle Electronics,electronics,Osaka,JP,West,19.5,2138,214,Net 30,82.6,84.8,medium
+SUP1129,Belion Polymers,plastics,Wuhan,CN,Central,19.5,610,36,Net 45,80.1,78.5,medium
+SUP1130,Rynista Fasteners,fasteners,Singapore,SG,Central,23.2,950,64,Net 45,55.4,49.0,high
+SUP1131,Kelmark Plastics,plastics,Ahmedabad,IN,West,18.7,500,109,Net 30,75.1,71.6,high
+SUP1132,Solano Plastics,plastics,Seattle,US,West,16.4,1359,91,Net 60,80.5,80.3,medium
+SUP1133,Yorora Packaging,packaging,Chicago,US,Central,13.0,582,36,Net 15,76.3,73.8,high
+SUP1134,Quanona Steelworks,metals,Munich,DE,South,28.1,870,34,Net 15,89.7,90.1,low
+SUP1135,Zenvik Steelworks,metals,Hamburg,DE,North,16.2,1426,147,Net 45,82.8,82.3,medium
+SUP1136,Jararo Fasteners,fasteners,Los Angeles,US,West,16.6,755,172,Net 45,90.9,87.4,low
+SUP1137,Zenanta Circuits,electronics,New York,US,East,15.0,1824,223,Net 60,82.6,83.2,medium
+SUP1138,Norundo Electronics,electronics,Kolkata,IN,East,14.9,2194,282,Net 45,85.2,80.6,medium
+SUP1139,Lumundo Chemicals,chemicals,Chicago,US,Central,14.7,1440,74,Net 15,85.8,86.0,low
+SUP1140,Vayanta Fixings,fasteners,Chennai,IN,South,9.9,177,51,Net 60,83.1,79.1,medium
+SUP1141,Corelle Polymers,plastics,Tokyo,JP,East,11.8,2109,196,Net 30,92.8,90.1,low
+SUP1142,Tesaro Plastics,plastics,Shenzhen,CN,South,22.4,3213,117,Net 15,60.7,48.7,high
+SUP1143,Sarmark Packaging,packaging,Chennai,IN,South,36.7,405,30,Net 45,58.2,52.6,high
+SUP1144,Quananta Circuits,electronics,Singapore,SG,Central,12.3,611,29,Net 15,75.7,75.4,high
+SUP1145,Solora Chem,chemicals,Rotterdam,NL,West,13.9,581,98,Net 30,86.9,83.4,medium
+SUP1146,Merona Electronics,electronics,Kolkata,IN,East,11.0,344,57,Net 30,86.7,85.9,medium
+SUP1147,Ulmaro Fasteners,fasteners,Chennai,IN,South,25.9,1795,65,Net 15,90.5,86.8,low
+SUP1148,Yormark Fasteners,fasteners,Delhi,IN,North,13.4,2224,157,Net 60,81.9,80.1,medium
+SUP1149,Corion Steelworks,metals,Mumbai,IN,West,17.2,1730,122,Net 45,87.4,87.0,low
+SUP1150,Yorora Chem,chemicals,Dubai,AE,Central,19.8,1486,193,Net 60,90.3,87.3,low
+SUP1151,Pelano Chem,chemicals,Monterrey,MX,North,15.6,198,14,Net 30,85.1,84.8,medium
+SUP1152,Vayenza Precision Parts,components,Mumbai,IN,West,8.8,615,81,Net 45,88.6,89.3,low
+SUP1153,Quanilo Packaging,packaging,Dubai,AE,Central,10.0,2827,116,Net 60,88.5,85.3,medium
+SUP1154,Tesanta Fixings,fasteners,Mumbai,IN,West,25.4,1001,19,Net 15,79.2,74.7,high
+SUP1155,Merista Packaging,packaging,Shenzhen,CN,South,9.6,669,39,Net 60,88.2,88.3,low
+SUP1156,Vayado Plastics,plastics,Dubai,AE,Central,19.1,333,34,Net 15,81.0,82.1,medium
+SUP1157,Zentrio Cartons,packaging,Chicago,US,Central,17.7,254,67,Net 60,86.2,80.3,medium
+SUP1158,Ulmista Metals,metals,Delhi,IN,North,14.9,1421,245,Net 45,92.1,90.8,low
+SUP1159,Ulmurel Precision Parts,components,Shenzhen,CN,South,31.2,9843,336,Net 45,56.9,40.0,high
+SUP1160,Tarion Polymers,plastics,Monterrey,MX,North,15.8,274,34,Net 15,73.3,67.2,high
+SUP1161,Pelado Fasteners,fasteners,Ahmedabad,IN,West,15.0,1130,101,Net 45,68.7,70.1,high
+SUP1162,Tarano Precision Parts,components,Hyderabad,IN,South,23.3,1943,104,Net 45,81.1,81.1,medium
+SUP1163,Norona Metals,metals,Bangalore,IN,South,14.3,2543,90,Net 60,83.2,77.2,medium
+SUP1164,Meranta Electronics,electronics,Shanghai,CN,East,8.5,1109,91,Net 60,70.4,67.6,high
+SUP1165,Tarilo Plastics,plastics,Shenzhen,CN,South,25.5,935,85,Net 30,76.7,70.8,high
+SUP1166,Falado Chem,chemicals,London,GB,South,13.8,3586,257,Net 30,77.7,73.7,high
+SUP1167,Solora Packaging,packaging,Dubai,AE,Central,12.9,1584,161,Net 30,95.5,94.8,low
+SUP1168,Falurel Steelworks,metals,Osaka,JP,West,20.0,283,28,Net 30,93.1,92.6,low
+SUP1169,Zenora Chem,chemicals,Manchester,GB,North,18.4,2084,126,Net 15,81.6,74.4,high
+SUP1170,Zenion Chemicals,chemicals,Kolkata,IN,East,25.7,2009,136,Net 15,82.8,78.3,medium
+SUP1171,Davelle Chem,chemicals,Shanghai,CN,East,22.1,3322,85,Net 60,72.7,73.3,high
+SUP1172,Isttrio Fixings,fasteners,New York,US,East,41.8,2750,164,Net 30,61.1,55.9,high
+SUP1173,Beliva Polymers,plastics,Los Angeles,US,West,12.0,1843,77,Net 30,84.2,81.4,medium
+SUP1174,Quanelle Packaging,packaging,Rio de Janeiro,BR,East,20.3,615,78,Net 45,75.4,57.3,high
+SUP1175,Jarado Electronics,electronics,Singapore,SG,Central,21.8,1278,73,Net 45,78.5,80.6,medium
+SUP1176,Davurel Cartons,packaging,Monterrey,MX,North,21.2,122,13,Net 30,57.6,64.7,high
+SUP1177,Kelista Steelworks,metals,Seattle,US,West,29.2,1017,62,Net 60,80.1,69.9,high
+SUP1178,Noriva Chem,chemicals,Cologne,DE,West,14.2,741,39,Net 15,86.6,86.5,low
+SUP1179,Orbdex Chem,chemicals,Berlin,DE,East,32.8,345,25,Net 30,88.1,84.6,medium
+SUP1180,Yorista Electronics,electronics,Bangalore,IN,South,33.1,9422,210,Net 15,84.9,81.0,medium
+SUP1181,Wexona Chemicals,chemicals,Kolkata,IN,East,23.8,2722,99,Net 45,72.4,67.8,high
+SUP1182,Tesanta Metals,metals,Cologne,DE,West,17.7,1577,65,Net 15,88.8,90.0,low
+SUP1183,Solilo Fixings,fasteners,Mumbai,IN,West,29.8,829,42,Net 60,70.9,75.4,high
+SUP1184,Solvik Components,components,Rio de Janeiro,BR,East,10.0,2731,84,Net 45,88.0,83.9,medium
+SUP1185,Sarion Electronics,electronics,Bangalore,IN,South,10.8,965,147,Net 15,82.5,81.1,medium
+SUP1186,Merenza Polymers,plastics,Hyderabad,IN,South,33.8,908,34,Net 45,68.4,69.8,high
+SUP1187,Jarano Polymers,plastics,London,GB,South,19.8,541,66,Net 30,82.8,80.9,medium
+SUP1188,Zentrio Chem,chemicals,Bangalore,IN,South,14.7,1350,133,Net 45,84.6,85.7,medium
+SUP1189,Helano Packaging,packaging,Sao Paulo,BR,South,15.3,250,14,Net 15,89.0,85.7,medium
+SUP1190,Sarundo Fixings,fasteners,Dubai,AE,Central,7.6,1571,63,Net 45,80.0,77.5,medium
+SUP1191,Jarmark Chemicals,chemicals,Mumbai,IN,West,12.1,355,47,Net 15,92.5,89.7,low
+SUP1192,Davdex Electronics,electronics,Singapore,SG,Central,10.9,615,59,Net 15,90.4,87.9,low
+SUP1193,Tarurel Chemicals,chemicals,Beijing,CN,North,24.6,622,44,Net 45,84.2,82.8,medium
+SUP1194,Zenundo Metals,metals,Dubai,AE,Central,21.0,908,74,Net 45,89.8,89.0,low
+SUP1195,Istista Chem,chemicals,Rotterdam,NL,West,14.7,6397,310,Net 30,93.6,92.0,low
+SUP1196,Rynaro Metals,metals,Singapore,SG,Central,13.7,3827,51,Net 15,95.1,93.7,low
+SUP1197,Corvik Metals,metals,Shenzhen,CN,South,12.6,1395,84,Net 30,73.0,69.6,high
+SUP1198,Zenery Components,components,Los Angeles,US,West,24.7,3058,328,Net 60,77.2,71.7,high
+SUP1199,Vayilo Circuits,electronics,Singapore,SG,Central,16.2,296,42,Net 45,91.0,92.0,low
+SUP1200,Quanona Polymers,plastics,Mexico City,MX,Central,31.8,3250,284,Net 15,72.9,74.4,high

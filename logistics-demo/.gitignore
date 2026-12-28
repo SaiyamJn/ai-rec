@@ -1,0 +1,7 @@
+node_modules
+.airec-key
+.next
+.env
+.env.*
+!.env.example
+*.log
