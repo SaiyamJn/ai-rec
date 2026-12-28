@@ -78,8 +78,25 @@ services:
     restart: unless-stopped
     networks: [default, edge]
 
+  # No login either: the reverse proxy asks for a password.
+  logistics-demo:
+    image: ai-rec-logistics-demo:latest
+    build:
+      context: ./logistics-demo
+      args:
+        NEXT_PUBLIC_AIREC_DASHBOARD_URL: ${FRONTEND_URL:?set it in .env}
+    environment:
+      AIREC_WEBHOOK_URL: http://webhooks:3001
+    volumes:
+      - logistics-demo-data:/data
+    depends_on:
+      - webhooks
+    restart: unless-stopped
+    networks: [default, edge]
+
 volumes:
   webhook-demo-data:
+  logistics-demo-data:
 
 networks:
   edge:
